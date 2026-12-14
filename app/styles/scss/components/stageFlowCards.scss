@@ -1,0 +1,70 @@
+.contine-learn {
+  width: 49.5%;
+  .stage-flow-cards-header {
+    .stage-flow-cards-header-text {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.25px;
+      text-align: left;
+      color: var(--blackTextColor);
+    }
+  }
+  .stage-flow-cards-header {
+    color: var(--cardTitleColor);
+    .go-to-learn-link-stage-flow-cards {
+      text-decoration: none;
+      color: var(--primaryButtonTextColor);
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0.15px;
+    }
+    .go-to-learn-container-stage-flow-cards {
+      align-items: center;
+    }
+
+    .continue-learning-text-stage-flow-cards {
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0.15px;
+      color: var(--cardTitleColor);
+    }
+  }
+  .stage-flow-cards-main-container {
+    flex-direction: column;
+    padding: 16px;
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    background-color: var(--analyticsCalenderSelectedTextColor);
+    height: 400px;
+    overflow-y: auto;
+  }
+  .stage-flow-cards-main-container-no-data {
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    background-color: var(--analyticsCalenderSelectedTextColor);
+    height: 400px;
+    span {
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.4px;
+      color: var(--secondaryTextColor);
+    }
+    .stage-flow-start-learning-container {
+      a {
+        text-decoration: none;
+        color: var(--primaryButtonTextColor);
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.4px;
+      }
+    }
+  }
+}

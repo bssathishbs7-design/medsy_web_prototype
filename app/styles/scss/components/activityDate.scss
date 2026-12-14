@@ -1,0 +1,44 @@
+.activity-date-main {
+  width: 49.2%;
+  //   height: calc(100vh - 476px);
+  height: 424px;
+  .activity-date-header {
+    .activity-date-header-text {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.25px;
+      text-align: left;
+      color: var(--blackTextColor);
+    }
+  }
+  .activity-date-body {
+    justify-content: space-between;
+    width: 100%;
+    // height: calc(100vh - 500px);
+    height: 400px;
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    background-color: var(--primaryBackgroundColor);
+    padding: 16px;
+    .activity-date-body-bottom {
+      height: 56px;
+      border-radius: 8px;
+      padding: 16px;
+      border: 1px solid var(--primaryBorderColor);
+      justify-content: space-between;
+      .activity-date-bottom-text {
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 100%;
+        color: var(--commonBlackTextColor);
+      }
+      .activity-day-bottom-text {
+        font-weight: 800;
+        font-size: 16px;
+        line-height: 100%;
+        color: var(--primaryButtonTextColor);
+      }
+    }
+  }
+}

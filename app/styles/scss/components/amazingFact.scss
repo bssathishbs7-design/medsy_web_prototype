@@ -1,0 +1,26 @@
+.fact-main-container {
+  background-color: var(--commonContainerBackground);
+  width: 100%;
+  .fact-main-title {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.5px;
+    color: var(--amazingFactTitleColor);
+  }
+  .fact-container {
+    width: 100%;
+    span {
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 24px;
+      letter-spacing: 0.15px;
+      text-align: left;
+      color: var(--commonBlackTextColor);
+      text-wrap: auto;
+      white-space: normal;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+  }
+}

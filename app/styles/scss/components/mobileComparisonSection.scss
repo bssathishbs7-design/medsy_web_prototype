@@ -1,0 +1,184 @@
+.marketing-mobile-comparison-container {
+  padding: 20px 16px 60px;
+  // overflow: auto;
+  // height: calc(100vh - 70px);
+
+  .marketing-comparison-badge {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 12px;
+
+    .marketing-comparison-badge-text {
+      display: flex;
+      height: 32px;
+      padding: 10px;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      border-radius: 50px;
+      border: 1px solid #ffefb0;
+      background: #fff9e3;
+      color: #e1970f;
+      text-align: center;
+      font-family: Inter;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: normal;
+    }
+  }
+
+  .marketing-comparison-title {
+    color: #000;
+    text-align: center;
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin-bottom: 8px;
+  }
+
+  .marketing-comparison-heading {
+    color: #0e6844;
+    text-align: center;
+    font-family: Inter;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-bottom: -12px;
+  }
+
+  .comparison-heading {
+    color: #000;
+    text-align: center;
+    font-family: Inter;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 48px;
+    margin-bottom: 14px;
+  }
+
+  .comparison-header {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 2px;
+
+    .without-header {
+      flex: 1;
+      color: #fff;
+      padding: 10px;
+      text-align: center;
+      font-weight: 600;
+      border: 1px solid #d4183d;
+      background: #d4183d;
+    }
+
+    .with-header {
+      flex: 1;
+      border: 1px solid #0e6844;
+      background: #0e6844;
+      color: #fff;
+      padding: 10px;
+      text-align: center;
+      font-weight: 600;
+    }
+  }
+
+  .comparison-row {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 3px;
+
+    .without-col {
+      width: 50%;
+      background: #fff;
+      color: #d71f28;
+      display: flex;
+      flex-direction: row;
+      gap: 2px;
+    }
+
+    .with-col {
+      width: 50%;
+      background: #fff;
+      color: #1f6f4a;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 2px;
+    }
+
+    .cross-icon {
+      display: flex;
+      padding: 5px;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #ffe5e5;
+      background: #fff;
+      width: 15%;
+    }
+
+    .check-icon {
+      border: 1px solid #c7fae5;
+      background: #fff;
+      display: flex;
+      width: 15%;
+      padding: 5px;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .without-text {
+      padding: 6.5px 10px;
+      border: 1px solid #ffe5e5;
+      background: #fff4f4;
+      width: 85%;
+    }
+
+    .with-text {
+      border: 1px solid #c7fae5;
+      background: #e6fff5;
+      display: flex;
+      padding: 5px 10px;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      width: 85%;
+    }
+  }
+
+  .feature-badges-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 14px;
+    margin-bottom: 20px;
+
+    .feature-badges {
+      display: flex;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .badge {
+      padding: 11.5px 10px;
+      text-align: center;
+      border-radius: 5px;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 18px;
+      display: flex;
+      align-items: center;
+    }
+  }
+}

@@ -1,0 +1,124 @@
+.marketing-mobile-features-container {
+  padding: 20px 16px 60px;
+  // overflow: auto;
+  // height: calc(100vh - 70px);
+
+  .marketing-feature-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .marketing-feature-badge-text {
+      display: inline-flex;
+      height: 32px;
+      padding: 10px;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      color: #009acd;
+      text-align: center;
+      font-family: Inter;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: normal;
+      border-radius: 50px;
+      border: 1px solid #c6f1ff;
+      background: #e9faff;
+      margin-bottom: 13px;
+    }
+  }
+
+  .marketing-feature-heading {
+    color: #5fe8b2;
+    font-family: Inter;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    margin-bottom: 19px;
+    text-align: center;
+
+    span {
+      color: #0e6844;
+      text-align: center;
+      font-family: Inter;
+      font-size: 24px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+    }
+  }
+
+  .mobile-features-heading {
+    color: #000;
+    text-align: center;
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 19px;
+    margin-bottom: 12px;
+    padding: 0 32px;
+  }
+
+  .features-wrapper {
+    gap: 3px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+
+    .feature-item {
+      border: 1px solid #ededed;
+      background: #f9f9f9;
+      overflow: hidden;
+      background: #f5f5f5;
+    }
+
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feature-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 15px 8px 15px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .feature-description {
+      padding: 10px 15px;
+      color: #212529;
+      font-family: Inter;
+      font-size: 11px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 15px; /* 136.364% */
+    }
+
+    .feature-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      color: #6f6f6f;
+      font-family: Inter;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 19px;
+    }
+
+    .arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .arrow.rotate {
+      transform: rotate(180deg);
+    }
+  }
+}

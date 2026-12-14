@@ -1,0 +1,55 @@
+.deep-dive-summarize-modal-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .deep-dive-summarize-main-container {
+    width: 60%;
+    height: 70vh;
+    padding: 16px;
+    border-radius: 8px;
+    text-wrap: wrap;
+    .deep-dive-summarize-inner-container {
+      padding: 10px 20px;
+    }
+    .language-markdown {
+      text-wrap: wrap;
+    }
+
+    .deep-dive-summarize-header {
+      padding: 8px 16px;
+      span {
+        font-weight: 600;
+        font-size: 20px;
+        line-height: 24px;
+        letter-spacing: 0.5px;
+        color: var(--commonBlackTextColor);
+      }
+    }
+    background-color: var(--primaryBackgroundColor);
+    .deep-dive-summarize-container {
+      background-color: var(--primaryBackgroundColor);
+      // border: 1px solid var(--popupBorderColor);
+      outline: none;
+      overflow-y: auto;
+      border-radius: 8px;
+
+      .deep-dive-summarize-inner-question {
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0.15px;
+        color: var(--lessonNotesTitleColor);
+        padding: 16px;
+        position: relative;
+      }
+      .deep-dive-summarize-inner-answer {
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 21px;
+        letter-spacing: -2%;
+        padding: 0px 16px;
+      }
+    }
+  }
+}

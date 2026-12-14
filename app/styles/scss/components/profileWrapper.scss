@@ -1,0 +1,120 @@
+.profile-wrapper {
+  width: 100%;
+
+  .user-options-selector {
+    padding: 24px 32px;
+    overflow-x: auto;
+
+    .option-item {
+      .user-option {
+        min-width: max-content;
+
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 21px;
+        letter-spacing: 0%;
+        color: var(--popNormalTextColor);
+        border: none;
+        background-color: transparent;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        &:hover {
+          background-color: var(--commonContainerBackground);
+          color: var(--primaryButtonTextColor);
+          border: 1px solid var(--primaryBorderColor);
+        }
+      }
+      .active {
+        background-color: var(--commonContainerBackground);
+        color: var(--primaryButtonTextColor);
+        border: 1px solid var(--primaryBorderColor);
+      }
+    }
+    .sign-out-div {
+      display: flex;
+      justify-self: flex-end;
+      margin-left: 10px;
+      .sign-out {
+        min-width: max-content;
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 18px;
+        letter-spacing: 0%;
+        padding: 6px 24px;
+        color: var(--primaryButtonTextColor);
+        background-color: var(--commonContainerBackground);
+        border: 1px solid var(--primaryBorderColor);
+        border-radius: 8px;
+        justify-content: center;
+      }
+    }
+  }
+
+
+
+  .user-options-selector::-webkit-scrollbar {
+    width: 5px !important;
+    background-color: var(--secondaryBackgroundColor);
+    border-radius: 8px;
+    height: 5px !important;
+    margin: 0 32px;
+  }
+  .user-options-selector::-webkit-scrollbar-track {
+    width: 1px !important;
+    background-color: var(--scrollTrackBackgroundColor);
+    border-radius: 8px;
+    margin: 0 32px;
+  }
+  .user-options-selector::-webkit-scrollbar-thumb {
+    width: 1px;
+    background-color: var(--primaryBorderColor);
+    border-radius: 8px;
+  }
+  .profile-component {
+    width: 100%;
+    height: calc(100vh - 200px) !important;
+    overflow-y: auto;
+    align-items: center;
+    padding: 12px 0px;
+  }
+  @media (max-width: 984px) {
+    .profile-component {
+      height: calc(100vh - 230px) !important;
+    }
+  }
+
+  @media (max-width: 920px) {
+    .profile-component {
+      height: calc(100vh - 200px) !important;
+    }
+  }
+  @media (max-width: 750px) {
+    .profile-component {
+      height: calc(100vh - 172px) !important;
+    }
+  }
+  @media (max-width: 625px) {
+    .profile-component {
+      height: calc(100vh - 180px) !important;
+    }
+  }
+  @media (max-width: 768px) {
+    .profile-component {
+      height: calc(100vh - 180px) !important;
+      display: flex;
+        align-items: center;
+        justify-content: center;
+        /* padding: 0 25px; */
+        width: 100%;
+    }
+    .preference-container{
+      width: calc(100vw - 50px) !important;
+    }
+    ::-webkit-scrollbar {
+      display: none !important;
+    }
+  
+  }
+}
+

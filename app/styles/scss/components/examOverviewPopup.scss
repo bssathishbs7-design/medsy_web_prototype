@@ -1,0 +1,42 @@
+.exam-overview-popup-container {
+  --overview-surface: var(--primaryBackgroundColor, #fff);
+  --overview-ink: var(--commonBlackTextColor, #16342d);
+  --overview-line: var(--primaryBorderColor, #dce8e3);
+  --overview-green: var(--primaryButtonTextColor, #008260);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.exam-overview-popup-container .exam-overview-popup-sub-container {
+  box-sizing: border-box; width: 500px; max-width: 100%; max-height: calc(100dvh - 40px);
+  overflow-y: auto; padding: 22px; border: 1px solid var(--overview-line); border-radius: 18px;
+  background: var(--overview-surface); color: var(--overview-ink); box-shadow: 0 24px 80px #102f342b;
+}
+.exam-overview-popup-sub-container * { box-sizing: border-box; }
+.exam-overview-top-content { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--overview-line); }
+.exam-overview-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: var(--overview-green); }
+.exam-overview-top-content .exam-overview-text { margin: 4px 0 6px; font-size: 22px; line-height: 1.25; font-weight: 700; color: var(--overview-ink); overflow-wrap: anywhere; }
+.exam-overview-top-content p { margin: 0; font-size: 13px; line-height: 1.5; opacity: .65; }
+.exam-overview-close { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; padding: 0; border: 1px solid var(--overview-line); border-radius: 50%; background: var(--overview-surface); color: var(--overview-ink); cursor: pointer; }
+.exam-overview-popup-sub-container .topic-container { padding: 16px 0; }
+.exam-overview-popup-sub-container .topic-header-text, .exam-overview-popup-sub-container .question-formate-text { margin: 0 0 10px; font-size: 13px; line-height: 1.5; font-weight: 600; }
+.exam-overview-popup-sub-container .topic-section { display: flex; flex-wrap: wrap; gap: 8px; max-height: 180px; overflow-y: auto; }
+.exam-overview-popup-sub-container .single-topic-chip { max-width: 100%; padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--overview-green) 18%, var(--overview-line)); border-radius: 10px; background: color-mix(in srgb, var(--overview-green) 6%, var(--overview-surface)); }
+.exam-overview-popup-sub-container .chip-name { font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; color: var(--overview-ink); }
+.exam-overview-popup-sub-container .all-topic-chip { width: 100%; }
+.exam-overview-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.exam-overview-popup-sub-container .mcq-questions-card { display: grid; grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: 12px; row-gap: 3px; padding: 14px; border: 1px solid var(--overview-line); border-radius: 14px; background: color-mix(in srgb, var(--overview-green) 4%, var(--overview-surface)); }
+.exam-overview-popup-sub-container .mcq-questions-card strong { grid-row: 1 / 3; display: grid; place-items: center; min-height: 48px; border-radius: 10px; background: color-mix(in srgb, var(--overview-green) 10%, var(--overview-surface)); color: var(--overview-green); font-size: 24px; font-weight: 700; line-height: 1.2; }
+.exam-overview-popup-sub-container .mcq-questions-card span { grid-column: 2; align-self: end; font-size: 13px; font-weight: 600; }
+.exam-overview-popup-sub-container .mcq-questions-card small { grid-column: 2; align-self: start; font-size: 11px; line-height: 1.5; opacity: .65; }
+.exam-overview-popup-sub-container .mcq-questions-card.is-descriptive { background: var(--overview-surface); }
+.exam-overview-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--overview-line); }
+.exam-overview-bottom-text { margin: 0; max-width: 300px; font-size: 12px; line-height: 1.6; opacity: .65; }
+.exam-overview-done { flex-shrink: 0; min-height: 42px; padding: 10px 22px; border: 0; border-radius: 10px; color: #fff; background: var(--overview-green); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.exam-overview-popup-sub-container button:focus-visible { outline: 2px solid var(--overview-green); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .exam-overview-popup-container { padding: 16px; }
+  .exam-overview-popup-container .exam-overview-popup-sub-container { padding: 20px; max-height: calc(100dvh - 32px); border-radius: 18px; }
+  .exam-overview-counts { grid-template-columns: minmax(0, 1fr); }
+  .exam-overview-counts > :only-child { grid-column: 1 / -1; }
+  .exam-overview-popup-sub-container .mcq-questions-card { padding: 12px; }
+  .exam-overview-footer { gap: 12px; }
+}

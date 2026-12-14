@@ -1,0 +1,44 @@
+.dashboard-ctc-single-card-wrapper {
+  width: 100%;
+  padding: 18px 16px;
+  border: 1px solid var(--yearCardIconBorderColor);
+  border-radius: 16px;
+  box-shadow: 0px 7px 14px 0px #00000005, 0px 26px 26px 0px #00000005,
+    0px 59px 35px 0px #00000003, 0px 104px 42px 0px #00000000,
+    0px 163px 46px 0px #00000000;
+  background-color: var(--conversationAIBackGroundColor);
+
+  .dashboard-ctc-single-card {
+    display: flex;
+    gap: 8px;
+
+    .card-right-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 70%;
+
+      .ctc-component-name {
+        font-weight: bold;
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--secondaryTextColor);
+        width: 100%;
+      }
+
+      .ctc-compoenent-count {
+        font-weight: 400;
+        font-size: 22px;
+        line-height: 28px;
+        letter-spacing: 0;
+        color: var(--savedDropDownTextColor);
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-ctc-single-card-wrapper {
+    width: 100%;
+  }
+}

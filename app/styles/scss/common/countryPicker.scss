@@ -1,0 +1,189 @@
+.country-picker {
+  &-container {
+    gap: 2px;
+    display: flex;
+    height: 47px;
+    position: relative;
+    // border-radius: 11px;
+    // border: 1px solid var(--input-border);
+
+    & .selected-value {
+      gap: 3px;
+      display: flex;
+      align-items: center;
+      font-size: 16px !important;
+      font-weight: 400;
+      color: #494949 !important;
+    }
+
+    &.disabled {
+      & .selected-value {
+        color: var(--input-placeholder);
+      }
+    }
+    &.singup {
+      .selected-value {
+        font-size: 12px !important;
+        margin-bottom: 5px;
+      }
+    }
+    &.linked {
+      height: 35px !important;
+      padding: 20px 0px;
+      border-radius: 8px;
+      border: 1px solid var(--primaryBorderColor);
+      align-items: center;
+
+      input {
+        width: 100%;
+        border-bottom-right-radius: 8px;
+        border-top-right-radius: 8px;
+        border: none !important;
+        border-left: 1px solid var(--scrollTrackBackgroundColor) !important;
+        /* border-radius: 8px; */
+        height: 40px;
+        outline: none;
+        background-color: var(--commonContainerBackground);
+        color: var(--cardTitleColor);
+      }
+    }
+  }
+
+  &-label {
+    top: -25%;
+    left: 5.5%;
+    z-index: 10;
+    padding-left: 4px;
+    padding-right: 4px;
+    font-weight: 500;
+    position: absolute;
+    font-size: 13px !important;
+    color: var(--input-label);
+    background-color: var(--white);
+
+    &-error {
+      color: var(--text-field-error);
+    }
+
+    &-focus {
+      color: var(--input-focus);
+    }
+  }
+
+  &-focus {
+    border-color: var(--input-focus);
+  }
+
+  &-error {
+    border-color: var(--text-field-error);
+  }
+
+  &-input {
+    width: 100%;
+    // padding-left: 10px;
+    // border-radius: 12px;
+    color: var(--cardTitleColor);
+    box-shadow: 0px 1px 4px 0px var(--signinInputShadowColor) !important;
+    background-color: var(--phoneInputBackgroundColor) !important;
+    // border-width: 0 !important;
+  }
+
+  &-input:disabled {
+    background-color: white;
+    color: var(--input-placeholder);
+  }
+
+  &-input::-webkit-inner-spin-button,
+  .no-spin::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none !important;
+  }
+
+  &-input:focus-visible {
+    outline: none;
+  }
+
+  &-dropdown {
+    .MuiOutlinedInput-notchedOutline,
+    .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline,
+    .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+      outline: none !important;
+      border: 0 !important;
+    }
+
+    .MuiInputBase-input {
+      padding: 12px 5px 12px 12px !important;
+    }
+
+    border-radius: 0 !important;
+    padding-right: 12px;
+    border-right: 1px solid var(--input-border) !important;
+
+    &-focus {
+      border-right: 1px solid var(--input-focus) !important;
+    }
+
+    &-error {
+      border-right: 1px solid var(--text-field-error) !important;
+    }
+  }
+}
+
+.country-picker-dial-code {
+  margin-left: auto;
+}
+
+.country-picker-dropdown-container {
+  gap: 10px;
+  width: 100%;
+  display: flex;
+
+  & .selected-dial-code {
+    gap: 5px;
+    display: flex;
+    align-items: center;
+  }
+}
+.country-picker-input-signup {
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  border-top-left-radius: 0px !important;
+  border-bottom-left-radius: 0px !important;
+  border-left: 1px solid var(--mobileInputColor);
+  font-size: 12px !important;
+  font-weight: 400;
+  color: #494949 !important;
+  border-bottom-right-radius: 8px;
+  border-top-right-radius: 8px;
+  height: 38px !important ;
+  border-top-left-radius: 0px !important;
+  border-bottom-left-radius: 0px !important;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.country-picker-icon-container {
+  margin-bottom: 11px;
+}
+.responsive-country-menu {
+  width: 380px !important;
+  max-height: 200px !important;
+
+  // ul{
+  //   width: 100% !important;
+  // }
+}
+
+@media (max-width: 999px) {
+  .responsive-country-menu {
+    width: 300px !important;
+  }
+}

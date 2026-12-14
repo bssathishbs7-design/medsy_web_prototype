@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/themes.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/base.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/components.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/styles.css">
+  <link rel="stylesheet" href="site.css?v=20261202">
+  <style>
+    /* Link colour, inline and first. It is declared properly in site.css, but that
+       is an external stylesheet: until it arrives, every anchor on the page paints
+       at the UA default — and on these pages the loudest anchors are the on-dark
+       hero CTAs, so the flash is #0000EE on deep forest, about 1.4:1. An inline
+       rule in the parent helmet applies at first paint, so there is no window in
+       which a link is unstyled. Kept to the two declarations that cause the flash;
+       site.css still owns hover, focus and every component treatment. */
+    a { color: var(--text-brand); text-decoration: none; }
+    .btn-onDark, [data-band="deep"] a.btn, footer a.btn { color: var(--on-dark-text, #fff); }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/_ds_bundle.js"></script>
+  <style>
+    .pl-wrap { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: clamp(30px, 4vw, 68px); align-items: start; }
+    /* The rail is sticky only where it has a column of its own. Below 900px it
+       becomes a two-up index at the top of the document — a sticky rail there
+       would eat a third of a phone screen for the whole read. */
+    .pl-toc { position: sticky; top: 96px; max-height: calc(100vh - 128px); overflow-y: auto;
+      padding-right: 6px; scrollbar-width: thin; }
+    @media (max-width: 899px) { .pl-wrap { grid-template-columns: minmax(0, 1fr); }
+      .pl-toc { position: static; max-height: none; overflow: visible; padding: 20px;
+        background: var(--surface-mist); border-radius: var(--r); } }
+    .pl-toclist { display: flex; flex-direction: column; gap: 1px; }
+    /* Two-up, DECLARED. The comment above this block already calls it "a two-up
+       index at the top of the document" — but a 200px track minimum resolved to
+       THREE columns at iPad-portrait width, which both cramped the longer clause
+       titles and left the last entry alone on a row of three. Clause counts vary
+       per policy (10, 12, 16); only a declared step balances all of them. */
+    @media (max-width: 899px) { .pl-toclist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; } }
+    @media (max-width: 519px) { .pl-toclist { grid-template-columns: minmax(0, 1fr); } }
+    .pl-tocl { position: relative; display: flex; align-items: flex-start; gap: 10px;
+      min-height: var(--tap, 34px); padding: 7px 10px 7px 12px; border-radius: 8px;
+      font-size: 13.5px; line-height: 1.4; color: var(--text-muted);
+      transition: color var(--dur-hover) var(--ease-standard), background var(--dur-hover) var(--ease-standard); }
+    .pl-tocl::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px;
+      border-radius: 2px; background: var(--forest); transform: scaleY(0); transform-origin: center;
+      transition: transform var(--dur-control) var(--ease-standard); }
+    .pl-tocl:hover { color: var(--text-brand); background: var(--mint-50); }
+    .pl-tocl[aria-current="true"] { color: var(--text-strong); font-weight: 650; background: var(--mint-50); }
+    .pl-tocl[aria-current="true"]::before { transform: scaleY(1); }
+    /* Tabular figures, because these numbers hold a column. Inter's proportional
+       "1" is ~5px narrower than its "0", so 01-16 rendered at fourteen different
+       widths and the clause titles beside them started at fourteen different x
+       positions — a visibly ragged left edge down a stacked index. The design
+       system's own rule ("any number that shares a column needs .figs") and its
+       own helper; Inter ships real tabular figures, so the brand face holds the
+       column with no change of typeface. */
+    .pl-tocn { flex: 0 0 auto; font-family: var(--f-caps); font-size: 11px; letter-spacing: .08em;
+      font-weight: 700; color: var(--text-faint); padding-top: 2px;
+      font-variant-numeric: tabular-nums; }
+    .pl-tocl[aria-current="true"] .pl-tocn { color: var(--text-brand); }
+    .pl-clause { scroll-margin-top: 104px; padding-top: clamp(24px, 3vw, 34px); }
+    .pl-clause + .pl-clause { border-top: 1px solid var(--line-soft); margin-top: clamp(24px, 3vw, 34px); }
+    .pl-tbc { display: inline-flex; align-items: flex-start; gap: 7px; padding: 6px 12px;
+      border-radius: var(--r-pill); background: rgba(251,241,194,.5); border: 1px solid var(--warn-line);
+      font-family: var(--f-caps); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+      font-weight: 700; color: var(--warn-ink); line-height: 1.5; }
+    .pl-rel { display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      background: var(--surface-card); border: 1px solid var(--line-soft); border-radius: var(--r);
+      padding: 16px 18px; box-shadow: var(--shadow-sm); color: var(--text-strong);
+      transition: transform var(--dur-hover) var(--ease-standard), box-shadow var(--dur-hover) var(--ease-standard), border-color var(--dur-hover) var(--ease-standard); }
+    .pl-rel:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--line-mint); color: var(--text-brand); }
+    .pl-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-family: var(--f-caps);
+      font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+    .pl-eyebrow::before { content: ''; width: 30px; height: 2px; border-radius: 2px; background: currentColor; opacity: .75; }
+  </style>
+</helmet>
+
+<dc-import name="Site Header" title="Cancellation policy" description="How Medsy subscriptions and institutional agreements can be cancelled, and what happens to access and data afterwards. Working draft, clause structure." skip-to="#main" hint-size="100%,72px"></dc-import>
+
+<main id="main" style="display:block;">
+
+  <section data-band="deep" style="position:relative;overflow:hidden;background:var(--grad-deep);color:var(--on-dark-text);padding:clamp(44px,5.5vw,76px) clamp(16px,4vw,64px) clamp(44px,5.5vw,72px);">
+    <div aria-hidden="true" style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:26px 26px;opacity:.45;pointer-events:none;"></div>
+    <div aria-hidden="true" class="sp-slow" style="position:absolute;top:-240px;right:-170px;width:560px;height:560px;border-radius:50%;border:1px dashed rgba(95,232,177,.13);pointer-events:none;"></div>
+    <div style="position:relative;max-width:1180px;margin:0 auto;">
+      <nav aria-label="Breadcrumb" style="margin-bottom:clamp(20px,2.6vw,30px);">
+        <ol style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:13px;color:var(--on-dark-muted);">
+          <li><a href="/" style="color:var(--on-dark-muted);" target="_top">Home</a></li>
+          <li aria-hidden="true" style="opacity:.5;">&rsaquo;</li>
+          <li aria-current="page" style="color:var(--mint);font-weight:650;">{{ pageTitle }}</li>
+        </ol>
+      </nav>
+      <span class="pl-eyebrow" style="color:var(--mint);animation:riseIn var(--dur-entrance) var(--ease-spring) both;">Legal</span>
+      <h1 style="margin:15px 0 0;font-family:var(--f-display);font-size:clamp(30px,4.6vw,52px);line-height:1.05;letter-spacing:-.035em;font-weight:850;color:var(--white);max-width:15em;text-wrap:pretty;animation:riseIn calc(var(--dur-entrance)*1.2) var(--ease-spring) .08s both;">{{ pageTitle }}</h1>
+      <p style="margin:18px 0 0;font-size:clamp(15px,1.9vw,18px);line-height:1.62;color:var(--on-dark-muted);max-width:36em;text-wrap:pretty;animation:riseIn calc(var(--dur-entrance)*1.2) var(--ease-spring) .16s both;">{{ pageDek }}</p>
+      <div style="margin-top:clamp(24px,3vw,32px);display:flex;flex-wrap:wrap;gap:10px 26px;animation:riseIn calc(var(--dur-entrance)*1.2) var(--ease-spring) .24s both;">
+        <sc-for list="{{ metaRows }}" as="m" hint-placeholder-count="3">
+          <div style="min-width:0;">
+            <div style="font-family:var(--f-caps);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--mint);margin-bottom:6px;">{{ m.label }}</div>
+            <div style="font-size:14px;line-height:1.5;color:var(--on-dark-text);">{{ m.value }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:clamp(28px,3.4vw,44px) clamp(16px,4vw,64px) 0;background:var(--surface);">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div role="note" style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px;border-radius:var(--r);background:var(--butter);border:1px solid var(--warn-line);padding:18px 20px;">
+        <span aria-hidden="true" style="display:flex;flex-shrink:0;margin-top:1px;color:var(--warn-ink);">
+          <x-import component-from-global-scope="VerdantDesignSystem_000710.Icon" name="flag" size="{{ 19 }}" hint-size="19px,19px"></x-import>
+        </span>
+        <div style="flex:1 1 300px;min-width:0;">
+          <div style="font-family:var(--f-display);font-size:16.5px;font-weight:750;letter-spacing:-.015em;color:var(--warn-ink);margin-bottom:7px;">Working draft &mdash; clause structure only.</div>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:var(--warn-ink);text-wrap:pretty;">This page sets out the clauses this policy will contain and what each one governs. It is not the executed agreement, carries no legal effect, and every clause requires drafting and review by qualified counsel before publication. Items marked <strong style="font-weight:750;">To be confirmed</strong> need a commercial or legal decision from Blue Silicon Infotech Private Limited.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:clamp(34px,4.4vw,60px) clamp(16px,4vw,64px) clamp(48px,6vw,86px);background:var(--surface);">
+    <div style="max-width:1180px;margin:0 auto;" class="pl-wrap">
+      <nav class="pl-toc" id="pl-toc" aria-label="On this page">
+        <div style="font-family:var(--f-caps);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--text-faint);margin-bottom:12px;padding-left:12px;">On this page</div>
+        <div class="pl-toclist">
+          <sc-for list="{{ clauses }}" as="c" hint-placeholder-count="8">
+            <a class="pl-tocl" href="#{{ c.id }}" aria-current="false"><span class="pl-tocn">{{ c.n }}</span><span style="min-width:0;">{{ c.title }}</span></a>
+          </sc-for>
+        </div>
+      </nav>
+
+      <div>
+        <sc-for list="{{ clauses }}" as="c" hint-placeholder-count="8">
+          <section class="pl-clause" id="{{ c.id }}" data-rv="">
+            <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin-bottom:11px;">
+              <span class="figs" style="font-family:var(--f-caps);font-size:11px;letter-spacing:.14em;font-weight:700;color:var(--text-brand);">{{ c.n }}</span>
+              <h2 style="margin:0;font-family:var(--f-display);font-size:clamp(19px,2.3vw,24px);line-height:1.2;letter-spacing:-.024em;font-weight:800;color:var(--text-strong);text-wrap:pretty;">{{ c.title }}</h2>
+            </div>
+            <p style="margin:0;font-size:15.5px;line-height:1.68;color:var(--text-body);max-width:44em;text-wrap:pretty;">{{ c.body }}</p>
+            <sc-if value="{{ c.hasTbc }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:15px;display:flex;flex-wrap:wrap;gap:8px;">
+                <sc-for list="{{ c.tbc }}" as="t" hint-placeholder-count="2">
+                  <span class="pl-tbc"><span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:var(--warn-ink);flex-shrink:0;margin-top:5px;"></span>To confirm &middot; {{ t }}</span>
+                </sc-for>
+              </div>
+            </sc-if>
+          </section>
+        </sc-for>
+
+        <div style="margin-top:clamp(34px,4vw,52px);padding-top:clamp(26px,3vw,36px);border-top:2px solid var(--line);">
+          <div style="font-family:var(--f-caps);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--text-brand);margin-bottom:14px;">Questions about this policy</div>
+          <p style="margin:0 0 18px;font-size:15.5px;line-height:1.68;color:var(--text-body);max-width:44em;text-wrap:pretty;">Write to Blue Silicon Infotech Private Limited at <a href="mailto:info@medsy.ai">info@medsy.ai</a>, or call +91 996 200 1111. Registered office: No. 8/11, 3rd Floor, Platinum Tower-1, Old Trunk Road, Pallavaram, Chennai &ndash; 600 043, India.</p>
+          <div data-rv-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;">
+            <sc-for list="{{ related }}" as="r" hint-placeholder-count="3">
+              <a class="pl-rel" href="{{ r.href }}" target="_top">
+                <span style="min-width:0;font-size:14.5px;font-weight:650;line-height:1.35;">{{ r.label }}</span>
+                <span aria-hidden="true" style="display:flex;flex-shrink:0;color:var(--text-brand);">
+                  <x-import component-from-global-scope="VerdantDesignSystem_000710.Icon" name="arrow-right" size="{{ 17 }}" hint-size="17px,17px"></x-import>
+                </span>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<dc-import name="Site Footer" current="cancellation" hint-size="100%,420px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    import('./site-motion.js?v=20261202').then((m) => m.initToc('#pl-toc', '.pl-clause')).catch(() => {});
+  }
+  renderVals() {
+    const CLAUSES = [
+      { id: 'scope', title: 'What this policy covers', body: 'Identifies the plans it applies to \u2014 the free trial, individual student subscriptions of 3, 6, 12 and 15 months, and institutional agreements \u2014 and how it sits alongside the refund policy.', tbc: [] },
+      { id: 'trial', title: 'Cancelling during the free trial', body: 'Covers the seven-day free trial: how to end it before it converts, what happens if no action is taken, and confirmation that no card is required to begin.', tbc: ['Whether a reminder is sent before conversion'] },
+      { id: 'how', title: 'How to cancel a subscription', body: 'Sets out the routes available \u2014 from within the account, or by written request to the support address \u2014 and what information is needed to identify the subscription.', tbc: ['Whether self-serve cancellation is available in-product'] },
+      { id: 'effect', title: 'When cancellation takes effect', body: 'States the point at which a cancellation is recognised and whether it ends the current billing period immediately or at its scheduled end.', tbc: ['Immediate termination or end-of-term'] },
+      { id: 'access', title: 'Access after cancelling', body: 'Describes what remains available between the cancellation request and the end of the paid term, and what happens to modules and results at the end of it.', tbc: [] },
+      { id: 'renewal', title: 'Auto-renewal', body: 'Explains whether a plan renews automatically, the notice given before a renewal charge, and how renewal is switched off without cancelling immediately.', tbc: ['Whether plans auto-renew', 'Pre-renewal notice period'] },
+      { id: 'institutional', title: 'Institutional agreements', body: 'Covers cancellation and non-renewal of a college or university agreement, the written notice required from either party, and treatment of the balance of a contracted term.', tbc: ['Notice period for institutional cancellation', 'Mid-term exit terms'] },
+      { id: 'data', title: 'Your data after cancellation', body: 'Explains what happens to a learner\u2019s history and an institution\u2019s reporting after cancellation, the window in which data can be exported, and the point at which it is deleted. Read alongside the privacy policy.', tbc: ['Export window after cancellation'] },
+      { id: 'reinstate', title: 'Reinstating an account', body: 'Describes whether a cancelled account can be restored, within what period, and whether previous progress and analytics return with it.', tbc: ['Reinstatement window'] },
+      { id: 'contact', title: 'Contact', body: 'Gives the channel for cancellation requests and the office that processes them.', tbc: [] }
+    ];
+    return {
+      pageTitle: 'Cancellation policy',
+      pageDek: 'How a Medsy subscription or institutional agreement is cancelled, when it takes effect, and what happens to access afterwards.',
+      metaRows: [
+        { label: 'Entity', value: 'Blue Silicon Infotech Private Limited' },
+        { label: 'Applies to', value: 'Individual subscriptions and institutional agreements' },
+        { label: 'Status', value: 'Draft skeleton \u00b7 pending legal review' }
+      ],
+      clauses: CLAUSES.map((c, i) => ({
+        id: c.id, title: c.title, body: c.body, tbc: c.tbc,
+        n: String(i + 1).padStart(2, '0'),
+        hasTbc: c.tbc.length > 0
+      })),
+      related: [
+        { label: 'Terms and conditions', href: '/terms-and-conditions' },
+        { label: 'Privacy policy', href: '/privacy-policy' },
+        { label: 'Refund policy', href: '/refundpolicy' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

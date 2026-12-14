@@ -1,0 +1,42 @@
+.test-series-main-container {
+  background-color: var(--primaryBackgroundColor);
+  height: fit-content;
+  min-height: 59vh;
+  padding: 24px;
+  flex-wrap: wrap;
+  color: var(--commonBlackTextColor);
+  .mcq-body-container {
+    .mcq-score-container {
+      top: 60%;
+      left: 50%;
+    }
+  }
+
+  .test-series-card {
+    background-color: var(--commonContainerBackground);
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    padding: 56px;
+    display: flex;
+    text-align: center;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+    min-height: 76px;
+    box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+      0px 26px 26px 0px var(--cardShadow2), 0px 59px 35px 0px var(--cardShadow3),
+      0px 104px 42px 0px var(--cardShadow4),
+      0px 163px 46px 0px var(--cardShadow5);
+    cursor: pointer;
+    height: fit-content;
+    width: 49%;
+
+    span {
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 28px;
+      letter-spacing: 0;
+      color: var(--cardTitleColor);
+    }
+  }
+}

@@ -1,0 +1,25 @@
+.course-container {
+  padding: 24px;
+  height: calc(100dvh - 108px);
+  background-color: var(--secondaryBackgroundColor);
+  .learn-container {
+    overflow-y: auto;
+    padding-right: 5px;
+  }
+  .second-header-right-container {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .learn-container {
+    .mobile-view-btn-container {
+      display: none !important;
+    }
+  }
+
+  .course-container .learn-container .second-header-right-container,
+  .year-main-container .second-header .second-header-right-container {
+    display: none !important;
+  }
+}

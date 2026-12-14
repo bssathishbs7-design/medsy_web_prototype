@@ -1,0 +1,50 @@
+.stage-flow-cards-container {
+  background-color: var(--commonContainerBackground);
+  border: 1px solid var(--collapseBorderColor);
+  width: 100%;
+  border-radius: 8px;
+  padding: 16px;
+
+  border-width: 1px;
+
+  .topic-text {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+    color: var(--secondaryTextColor);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    max-width: fit-content;
+    white-space: normal;
+  }
+  .go-to-loacation-container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    .subtopic-text {
+      word-break: break-word;
+      overflow-wrap: break-word;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0%;
+      /* display: -webkit-box; */
+      /* -webkit-line-clamp: 1; */
+      /* -webkit-box-orient: vertical; */
+      /* text-overflow: ellipsis; */
+      white-space: normal;
+      max-width: 64%;
+      overflow: hidden;
+      color: var(--cardTitleColor);
+      min-height: fit-content;
+    }
+    .go-to-location-link {
+      text-decoration: none;
+      color: var(--primaryButtonTextColor);
+    }
+  }
+}

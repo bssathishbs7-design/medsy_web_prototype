@@ -1,0 +1,431 @@
+// Modal Overlay
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease-out;
+  overflow: auto;
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+// Modal Container
+.modal-container {
+  background: var(--background-color);
+  padding: 19px;
+
+  .modal-container-wrapper {
+    min-width: 1033px;
+    max-width: 800px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    overflow: auto;
+  }
+
+  .exam-phase-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 10px 30px;
+    border-right: 1px solid var(--guide-line-popup-border-color);
+    border-left: 1px solid var(--guide-line-popup-border-color);
+  }
+
+  .exam-phase-card {
+    border: 1px solid #e6e6e6;
+    border-radius: 10px;
+    padding: 16px;
+    background: #ffffff;
+  }
+
+  .exam-phase-card-title {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+    color: #111;
+  }
+
+  .exam-phase-card-points {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14px;
+      line-height: 20px;
+      color: #222;
+      margin-bottom: 8px;
+    }
+  }
+
+  .point-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2e7d32;
+    margin-top: 6px;
+    flex: 0 0 8px;
+  }
+
+  .important-exam-guidelines {
+    // padding: 32px 37px 16px 37px;
+    padding: 16px 30px;
+    border-right: 1px solid var(--guide-line-popup-border-color);
+    border-left: 1px solid var(--guide-line-popup-border-color);
+  }
+
+  .important-exam-guidelines-title {
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.8px;
+    color: #2e7d32;
+    display: flex;
+    gap: 10px;
+    background: #eef7ef;
+    padding: 10px;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .guideline-item-wrapper {
+    display: flex;
+    gap: 10px;
+  }
+
+  .important-exam-guidelines-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+    padding: 24px;
+    background: #eef7ef;
+    border-radius: 0 0 10px 10px;
+  }
+
+  .guideline-item-title {
+    font-weight: 700;
+    color: #2e7d32;
+    display: inline;
+    margin-right: 6px;
+  }
+
+  .guideline-item-text {
+    display: inline;
+    color: #222;
+    font-weight: 500;
+  }
+
+  .modal-header {
+    padding: 19px 22px 22px 22px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--guide-line-popup-border-color);
+    border-bottom: unset;
+    border-radius: unset;
+    position: sticky;
+    top: 0;
+    background: var(--background-color);
+
+    h2 {
+      color: var(--primaryGreenBtnColor);
+      font-size: 24px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+      text-align: center;
+      width: 100%;
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: background-color 0.2s;
+      flex-shrink: 0;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+    }
+  }
+
+  .instruction-body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-content {
+    padding: 0 35px 14px 64px;
+    border: 1px solid var(--guide-line-popup-border-color);
+    border-top: unset;
+    border-bottom: unset;
+
+    .description {
+      margin-top: 20px;
+    }
+
+    .content-section {
+      margin-bottom: 15px;
+
+      &:last-of-type {
+        margin-bottom: 0;
+      }
+    }
+
+    .instruction-text {
+      color: var(--blackTextColor);
+      text-align: justify;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+    }
+
+    .section-title {
+      color: var(--blackTextColor);
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+      padding-bottom: 10px;
+    }
+
+    .instructions-list {
+      list-style-type: none;
+      padding-left: 0;
+
+      li {
+        position: relative;
+        color: var(--blackTextColor);
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 27px;
+        &:before {
+          content: "•";
+          position: absolute;
+          left: -25px;
+          color: var(--secondaryBorderColor);
+          font-size: 2.5rem;
+          font-weight: bold;
+          top: -2px;
+        }
+      }
+    }
+  }
+
+  .modal-divider {
+    height: 1px;
+    background-color: var(--guide-line-popup-border-color);
+    margin: 2px 0 2px 0;
+    border: none;
+  }
+
+  .agreement-section-wrapper {
+    border: 1px solid var(--guide-line-popup-border-color);
+    border-top: unset;
+    position: sticky;
+    bottom: 0;
+    background: white;
+
+    .agreement-section {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      border-top: 1px solid var(--guide-line-popup-border-color);
+      margin: 0 21px 0px 21px;
+      padding: 10px 0 17px 0;
+
+      .checkbox-container {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+
+        .modal-checkbox {
+          width: 20px;
+          height: 20px;
+          margin-right: 12px;
+          cursor: pointer;
+          accent-color: var(--secondaryBorderColor);
+
+          :hover {
+            accent-color: var(--secondaryBorderColor);
+          }
+        }
+
+        .modal-checkbox-label {
+          color: var(--checkbox-border-color);
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: normal;
+
+          &.green-text {
+            color: var(--primaryButtonTextColor);
+          }
+        }
+      }
+
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        flex-wrap: wrap;
+
+        .modal-secondary-btn {
+          background-color: #f5f5f5;
+          color: #333;
+          border: 1px solid #ddd;
+          padding: 12px 24px;
+          font-size: 1rem;
+          font-weight: 500;
+          border-radius: 4px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          min-width: 120px;
+        }
+
+        .modal-primary-btn {
+          background-color: var(--checkbox-border-color);
+          color: var(--background-color);
+          border: none;
+          padding: 12px 24px;
+          text-align: center;
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 500;
+          line-height: normal;
+          cursor: not-allowed;
+          transition: all 0.3s ease;
+          min-width: 180px;
+          border-radius: 5px;
+
+          &.active {
+            background-color: var(--secondaryBorderColor);
+            cursor: pointer;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive styles
+@media (max-width: 768px) {
+  .modal-container {
+    max-height: 90vh;
+    max-width: 95%;
+  }
+
+  .modal-header {
+    padding: 16px;
+
+    h2 {
+      font-size: 1.3rem;
+    }
+  }
+
+  .modal-content {
+    padding: 20px;
+
+    .agreement-section {
+      .modal-actions {
+        flex-direction: column;
+        width: 100%;
+
+        .modal-secondary-btn,
+        .modal-primary-btn {
+          width: 100%;
+          min-width: auto;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 10px;
+  }
+
+  .modal-header {
+    h2 {
+      font-size: 1.1rem;
+    }
+  }
+
+  .modal-content {
+    padding: 16px;
+
+    .section-title {
+      font-size: 1.1rem;
+    }
+
+    .agreement-section {
+      .checkbox-container {
+        .modal-checkbox-label {
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+}
+
+.modal-container {
+  .hard-code-instructions {
+    padding: 10px 10px 10px 56px;
+    border-right: 1px solid var(--guide-line-popup-border-color);
+    border-left: 1px solid var(--guide-line-popup-border-color);
+
+    .instruction-header-text {
+      color: var(--blackTextColor);
+      text-align: start;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+    }
+
+    ul {
+      padding: 10px;
+      li {
+        color: var(--blackTextColor);
+        text-align: start;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 27px;
+      }
+    }
+  }
+}

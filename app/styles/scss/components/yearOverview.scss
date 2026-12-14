@@ -1,0 +1,52 @@
+.year-overview-main {
+  width: 100%;
+  //   height: calc(100vh - 476px);
+  //   height: 424px;
+  .year-overview-header {
+    .year-overview-header-text {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.25px;
+      text-align: left;
+      color: var(--blackTextColor);
+    }
+  }
+  .year-overview-body {
+    width: 100%;
+    // height: calc(100vh - 500px);
+    // height: 400px;
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    background-color: var(--primaryBackgroundColor);
+    padding: 16px;
+    .year-overview-body-bottom {
+      .react-activity-calendar__legend-month,
+      .react-activity-calendar__legend-weekday,
+      .react-activity-calendar__legend-colors {
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 100%;
+        letter-spacing: 0%;
+        text-align: right;
+        color: var(--secondaryTextColor);
+      }
+      .react-activity-calendar__calendar {
+        height: 180px !important;
+        margin-right: 20px;
+      }
+      rect {
+        height: 16px !important;
+        width: 16px !important;
+      }
+      rect[data-level="0"] {
+        height: 16px !important;
+        width: 16px !important;
+        fill: #faf9f9;
+        border-radius: 3px;
+        // stroke-width: 1px;
+        stroke: #dbe4e6 !important;
+      }
+    }
+  }
+}

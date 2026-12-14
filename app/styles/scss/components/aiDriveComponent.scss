@@ -1,0 +1,164 @@
+.landing-institution-page {
+  // background: url("/assests/svg/aiDriveImage.svg") white 50% / cover no-repeat;
+  // height: 585px;
+  // max-width: var(--screen-width);
+  // background-size: contain;
+  // width: 100%;
+
+  // width: 100%;
+  // position: relative;
+  // min-height: 585px;
+  // background: url("/assests/svg/aiDriveImage.svg") white no-repeat center top;
+  // background-size: 100% 100%;
+
+  // width: 100%;
+  // height: 585px;
+  // background-image: url("/assests/svg/aiDriveImage.svg");
+  // background-size: 100% auto;
+  // background-size: contain;
+  // background-position: center;
+  // background-repeat: no-repeat;
+  // aspect-ratio: 1/1;
+
+  width: var(--screen-width);
+  min-height: 535px;
+  background: url("/assests/svg/aiDriveImage.svg") center bottom no-repeat;
+  background-size: cover;
+  background-color: white;
+  overflow: auto;
+
+  .landing-page-ai-drive-section {
+    // padding: 71px 26% 26px 26%;
+    padding: unset;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .ai-drive-header-text {
+      color: var(--ai-drive-text);
+      font-size: 60px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 76px;
+      position: relative;
+      text-align: center;
+      width: 638px;
+      padding-bottom: 26px;
+
+      .ai-drive-underline-image {
+        position: absolute;
+        left: 30px;
+        top: 63px;
+      }
+
+      .dark-ai-drive-text {
+        color: var(--primaryGreenBtnColor);
+        text-align: center;
+        font-size: 60px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 76px;
+      }
+    }
+
+    .ai-drive-content {
+      color: var(--primaryBlackTextColor);
+      text-align: center;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      width: 801px;
+    }
+
+    .request-camp-btn-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 26px;
+
+      .request-camp-btn {
+        display: flex;
+        width: 226px;
+        height: 50px;
+        padding: 10px;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+        border-radius: 50px;
+        outline: unset;
+        border: unset;
+        background: var(--primaryGreenBtnColor);
+        color: var(--background-color);
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        cursor: pointer;
+        text-transform: none;
+
+        &:hover {
+          background: var(--background-color);
+          color: var(--primaryGreenBtnColor);
+          border: 1px solid var(--primaryGreenBtnColor);
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-institution-page {
+    background: unset;
+    height: auto;
+
+    .landing-page-ai-drive-section {
+      padding: 0 0px 51px 0px;
+
+      .mobile-view-ai-drive-section {
+        background: url("/assests/svg/aiDriveMobileImage.svg") lightgray 50% /
+          cover no-repeat;
+        height: 490px;
+      }
+
+      .ai-drive-header-text {
+        width: unset;
+        color: var(--ai-drive-text);
+        font-size: 48px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 63px;
+        padding: 0 25px 37px 25px;
+        margin-top: 71px;
+      }
+
+      .dark-ai-drive-text {
+        width: unset;
+        color: var(--primaryGreenBtnColor);
+        text-align: center;
+        font-size: 48px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 63px;
+      }
+
+      .ai-drive-content {
+        width: unset;
+        padding: 0 48px;
+      }
+
+      .request-camp-btn-container {
+        padding-top: 37px;
+      }
+
+      .mobile-view-image-section {
+        background: url("/assests/svg/aiDriveMobileImage.svg") lightgray 50% /
+          cover no-repeat;
+        width: 100%;
+        height: 200px;
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+.privacy-policy-main-wrapper {
+  padding: 0 14.5%;
+  background-color: var(--cardSubTitle);
+
+  .privacy-policy-content-main-wrapper {
+    width: 100%;
+
+    .term-condition-header {
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 26px;
+      letter-spacing: 0;
+      color: var(--darkGreenTextColor);
+      padding-top: 28px;
+      text-align: center;
+      padding-bottom: 14px;
+    }
+
+    .privacy-content-main-wrapper {
+      .privacy-content-heading {
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 26px;
+        letter-spacing: 0;
+        color: var(--primaryBlackTextColor);
+      }
+      .privacy-content {
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 26px;
+        letter-spacing: 0;
+        color: var(--primaryBlackTextColor);
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .privacy-policy-main-wrapper {
+    padding: 0 25px !important;
+  }
+}
+
+.inner-main-container:has(.landing-page-footer-container) {
+  background-color: var(--cardSubTitle) !important;
+}
+
+.inner-main-container:has(.privacy-policy-main-wrapper) {
+  height: 100vh !important;
+  overflow: auto !important;
+}

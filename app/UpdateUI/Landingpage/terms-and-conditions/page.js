@@ -1,0 +1,13 @@
+import LandingFrame from '../LandingFrame';
+import { createPageMetadata, landingPageSeo } from '../../../seoMetadata';
+
+export const metadata = createPageMetadata(landingPageSeo.terms);
+
+export default function TermsLandingPage() {
+  return (
+    <LandingFrame
+      title="Medsy terms and conditions"
+      src="/UpdateUI/Landingpage/render/Terms%20and%20Conditions.dc.html"
+    />
+  );
+}

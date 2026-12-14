@@ -1,0 +1,484 @@
+.common-markdown-renderer-container {
+  .ctc-main-container {
+    box-shadow: none !important;
+    background-color: unset !important;
+    padding: 0 !important;
+    .mark-down-container {
+      margin: 0 !important;
+    }
+    .mark-down-container1 {
+      margin: 0 !important;
+    }
+  }
+  .hide-first-child > h1:first-child,
+  .hide-first-child > h2:first-child,
+  .hide-first-child > h3:first-child,
+  .hide-first-child > h4:first-child,
+  .hide-first-child > h5:first-child,
+  .hide-first-child > h6:first-child,
+  .hide-first-child > strong:first-child,
+  .hide-first-child > p:first-child,
+  .hide-first-child > a:first-child {
+    display: none;
+  }
+
+  .hide-first-child
+    > :is(h1, h2, h3, h4, h5, h6, p, a, strong):first-child::before {
+    content: none;
+  }
+
+  .mark-down-container > h1:first-child,
+  .mark-down-container > h2:first-child,
+  .mark-down-container > h3:first-child,
+  .mark-down-container > h4:first-child,
+  .mark-down-container > h5:first-child,
+  .mark-down-container > h6:first-child,
+  .mark-down-container > strong:first-child,
+  .mark-down-container > p:first-child,
+  .mark-down-container > a:first-child {
+    color: var(--commonBlackTextColor);
+    font-weight: 600;
+
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0.5px;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  .type-amazing_fact {
+    border: 1px solid var(--amazingFactTitleColor);
+  }
+  .type-ctc {
+    border: 1px solid var(--primaryButtonTextColor);
+  }
+
+  .mark-down-container
+    > :is(h1, h2, h3, h4, h5, h6, p, a, strong):first-child::before {
+    content: url("../../../../public//assests/svg/titleIcon.svg");
+    padding-right: 8px;
+  }
+  // .mark-down-container1 {
+  //   padding: 24px;
+  //   margin-bottom: 16px;
+  //   border-radius: 8px;
+  //   background-color: var(--commonContainerBackground);
+  //   box-shadow: 0px 1px 3px 0px var(--lessonNotesCardShadow1),
+  //     0px 5px 5px 0px var(--lessonNotesCardShadow2),
+  //     0px 11px 7px 0px var(--lessonNotesCardShadow3),
+  //     0px 20px 8px 0px var(--lessonNotesCardShadow4);
+  //   margin-right: 5px;
+  // }
+
+  .mark-down-container {
+    pre {
+      text-wrap: auto;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+    a {
+      position: relative;
+      display: inline-block;
+      color: var(--toolTipTextColor);
+      font-weight: 500;
+      font-size: 18px;
+      line-height: 100%;
+      letter-spacing: -2%;
+      text-decoration: underline !important;
+    }
+
+    a img {
+      width: 15px;
+    }
+
+    a::after {
+      content: attr(data-title);
+      position: absolute;
+      top: 125%;
+      left: 64%;
+      z-index: 1000;
+      transform: translateX(-35%);
+      background: var(--primaryBackgroundColor);
+      color: var(--commonBlackTextColor);
+      padding: 4px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      width: 200px;
+      text-wrap: wrap;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 16px;
+      letter-spacing: 0.5px;
+      box-shadow: 0px 1px 2px 0px #2b2b2b12, 0px 3px 3px 0px #2b2b2b0f,
+        0px 7px 4px 0px #2b2b2b0a, 0px 13px 5px 0px #2b2b2b03,
+        0px 20px 6px 0px #2b2b2b00;
+    }
+
+    a:hover::after {
+      opacity: 1;
+    }
+
+    padding: 24px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background-color: var(--commonContainerBackground);
+    box-shadow: 0px 1px 3px 0px var(--lessonNotesCardShadow1),
+      0px 5px 5px 0px var(--lessonNotesCardShadow2),
+      0px 11px 7px 0px var(--lessonNotesCardShadow3),
+      0px 20px 8px 0px var(--lessonNotesCardShadow4);
+    margin-right: 5px;
+    color: var(--commonBlackTextColor);
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: break-word;
+
+      thead {
+        color: var(--lessonNotesTitleColor);
+      }
+      td {
+        border: 1px solid var(--primaryBorderColor);
+        padding: 8px;
+        font-size: 18px !important;
+      }
+      th {
+        max-width: 100px;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+        border: 1px solid var(--primaryBorderColor);
+        padding: 8px;
+        font-size: 18px !important;
+        font-weight: 600 !important;
+        span {
+          text-overflow: ellipsis;
+          overflow: hidden;
+          white-space: nowrap;
+        }
+      }
+      strong {
+        font-weight: 600 !important;
+      }
+      tbody {
+        color: var(--commonBlackTextColor);
+      }
+    }
+    h2,
+    h3,
+    h4,
+    h5 {
+      text-transform: capitalize;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 24px;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      letter-spacing: 0.5px;
+      text-align: left;
+      color: var(--lessonNotesTitleColor);
+    }
+    h1 {
+      text-transform: capitalize;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 24px;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      letter-spacing: 0.5px;
+      text-align: left;
+      color: var(--lessonNotesTitleColor);
+    }
+    p {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 35px;
+      letter-spacing: -0.02em;
+      text-align: left;
+      /* white-space: normal; */
+      color: var(--commonBlackTextColor);
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: normal;
+      max-width: 100%;
+      // background-color: var(--commonContainerBackground);
+    }
+    ul,
+    ol {
+      padding: 0px 20px;
+
+      li {
+        // list-style: none
+        padding: 8px 0;
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 35px;
+        letter-spacing: -0.02em;
+        white-space: normal;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        text-align: left;
+        color: var(--commonTertiaryTextColor);
+        strong {
+          font-weight: 600 !important;
+        }
+      }
+    }
+    hr {
+      display: none;
+    }
+  }
+}
+
+.mark-down-container .save-btn-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 10px;
+
+  .save-btn {
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--collapseBorderColor);
+    background-color: var(--commonContainerBackground);
+    color: var(--progressBarColor);
+    padding: 8px 12px 8px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    &:hover {
+      border: 1px solid var(--primaryButtonTextColor);
+      transform: scale(1.01);
+      box-shadow: -1px 4px 12px rgba(0, 0, 0, 0.1);
+    }
+  }
+  .disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+.common-markdown-renderer-container-study-mode {
+  gap: 0 !important;
+  .mark-down-container {
+    border-radius: 0 !important;
+    margin-bottom: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    .ctf-container {
+      gap: 0 !important;
+      .mark-down-container {
+        box-shadow: none !important;
+        gap: 0 !important;
+      }
+    }
+  }
+}
+
+@media (max-width: 525px) {
+  .mark-down-container {
+    pre {
+      text-wrap: auto;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+    a {
+      position: relative;
+      display: inline-block;
+      color: var(--toolTipTextColor);
+      font-weight: 500;
+      font-size: 18px;
+      line-height: 100%;
+      letter-spacing: -2%;
+      text-decoration: underline !important;
+    }
+
+    a img {
+      width: 15px;
+    }
+
+    a::after {
+      content: attr(data-title);
+      position: absolute;
+      top: 125%;
+      left: 50%;
+      z-index: 1000;
+      transform: translateX(-35%);
+      background: var(--primaryBackgroundColor);
+      color: var(--commonBlackTextColor);
+      padding: 4px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      width: 200px;
+      text-wrap: wrap;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 16px;
+      letter-spacing: 0.5px;
+      box-shadow: 0px 1px 2px 0px #2b2b2b12, 0px 3px 3px 0px #2b2b2b0f,
+        0px 7px 4px 0px #2b2b2b0a, 0px 13px 5px 0px #2b2b2b03,
+        0px 20px 6px 0px #2b2b2b00;
+    }
+
+    a:hover::after {
+      opacity: 1;
+    }
+
+    padding: 24px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    background-color: var(--commonContainerBackground);
+    box-shadow: 0px 1px 3px 0px var(--lessonNotesCardShadow1),
+      0px 5px 5px 0px var(--lessonNotesCardShadow2),
+      0px 11px 7px 0px var(--lessonNotesCardShadow3),
+      0px 20px 8px 0px var(--lessonNotesCardShadow4);
+    margin-right: 5px;
+    color: var(--commonBlackTextColor);
+    table {
+      display: block; // Required to enable scrolling
+      // max-height: 300px; // Adjust height as needed
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+
+      border-collapse: separate;
+      border-spacing: 0;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: break-word;
+
+      scrollbar-width: thin;
+      scrollbar-color: var(--primaryBorderColor) transparent;
+
+      &::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: var(--primaryBorderColor);
+        border-radius: 4px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      thead {
+        color: var(--lessonNotesTitleColor);
+      }
+
+      td {
+        border: 1px solid var(--primaryBorderColor);
+        padding: 8px;
+        font-size: 18px !important;
+      }
+
+      th {
+        max-width: 100px;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+        border: 1px solid var(--primaryBorderColor);
+        padding: 8px;
+        font-size: 18px !important;
+        font-weight: 600 !important;
+
+        span {
+          text-overflow: ellipsis;
+          overflow: hidden;
+          white-space: nowrap;
+        }
+      }
+
+      strong {
+        font-weight: 600 !important;
+      }
+
+      tbody {
+        color: var(--commonBlackTextColor);
+      }
+    }
+
+    h2,
+    h3,
+    h4,
+    h5 {
+      text-transform: capitalize;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 24px;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      letter-spacing: 0.5px;
+      text-align: left;
+      color: var(--lessonNotesTitleColor);
+    }
+    h1 {
+      text-transform: capitalize;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 24px;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      letter-spacing: 0.5px;
+      text-align: left;
+      color: var(--lessonNotesTitleColor);
+    }
+    p {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 35px;
+      letter-spacing: -0.02em;
+      text-align: left;
+      /* white-space: normal; */
+      color: var(--commonBlackTextColor);
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: normal;
+      max-width: 100%;
+      // background-color: var(--commonContainerBackground);
+    }
+    ul,
+    ol {
+      padding: 0px 20px;
+
+      li {
+        // list-style: none
+        padding: 8px 0;
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 35px;
+        letter-spacing: -0.02em;
+        white-space: normal;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        text-align: left;
+        color: var(--commonTertiaryTextColor);
+        strong {
+          font-weight: 600 !important;
+        }
+      }
+    }
+    hr {
+      display: none;
+    }
+  }
+}

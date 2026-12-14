@@ -1,0 +1,159 @@
+.personal-detail-container {
+  height: max-content;
+  background-color: var(--commonContainerBackground);
+  border-radius: 8px;
+  box-shadow: 0px 1px 3px 0px var(--cardShadow1),
+    0px 5px 5px 0px var(--cardShadow2), 0px 11px 7px 0px var(--cardShadow3),
+    0px 20px 8px 0px var(--cardShadow4), 0px 32px 9px 0px var(--cardShadow5);
+  .edit-container {
+    padding: 0px 40px;
+    padding-top: 20px;
+    justify-content: flex-end;
+    background-color: var(--commonContainerBackground);
+    .edit-btn {
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 18px;
+      letter-spacing: 0%;
+      padding: 6px 24px;
+      background-color: var(--commonContainerBackground);
+      border: 1px solid var(--primaryBorderColor);
+      border-radius: 8px;
+      justify-content: center;
+      color: var(--cardTitleColor);
+      &:hover {
+        border: 1px solid var(--primaryButtonTextColor);
+        transform: scale(1.01);
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+      }
+    }
+  }
+  .user-details-form {
+    padding: 48px 120px;
+    align-items: center;
+    .details-form {
+      // gap: 24px;
+      width: 320px;
+      position: relative;
+
+      .input-control-file {
+        padding: 8px 12px;
+        border: 1px solid var(--primaryBorderColor);
+        border-radius: 8px;
+
+        .profile {
+          width: 78%;
+          display: flex;
+          justify-content: space-between;
+        }
+
+        .file-upload {
+          font-weight: 500;
+          font-size: 12px;
+          line-height: 18px;
+          letter-spacing: 0%;
+          color: var(--savedDropDownTextColor);
+          padding: 4px 8px;
+          background-color: var(--commonContainerBackground);
+          border: 1px solid var(--primaryBorderColor);
+          border-radius: 8px;
+          width: fit-content;
+          max-width: 64%;
+        }
+        input {
+          display: none;
+        }
+        margin-bottom: 24px;
+      }
+      .input-control {
+        margin-bottom: 24px;
+        label {
+          font-weight: 500;
+          font-size: 12px;
+          line-height: 16px;
+          letter-spacing: 0.5px;
+          color: var(--popNormalTextColor);
+        }
+        input {
+          border: 1px solid var(--primaryBorderColor);
+          outline: none;
+          border-radius: 8px;
+          font-weight: 500;
+          font-size: 12px;
+          line-height: 18px;
+          letter-spacing: 0%;
+          padding: 0px 8px;
+          background-color: var(--commonContainerBackground);
+          height: 32px;
+          color: var(--cardTitleColor);
+        }
+        .error-value {
+          font-size: 10px;
+          color: var(--deleteButtonText);
+          padding: 0px 8px;
+        }
+        input::placeholder {
+          color: var(--popNormalTextColor);
+          font-weight: 400;
+        }
+        input:disabled {
+          color: var(--popNormalTextColor);
+        }
+        .submit-details {
+          font-weight: 500;
+          font-size: 12px;
+          line-height: 18px;
+          letter-spacing: 0%;
+          color: var(--primaryButtonTextColor);
+          height: 32px;
+          background-color: var(--commonContainerBackground);
+          border: 1px solid var(--primaryBorderColor);
+          border-radius: 8px;
+          justify-content: center;
+          &:hover {
+            border: 1px solid var(--primaryButtonTextColor);
+            transform: scale(1.01);
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+          }
+        }
+      }
+
+      .error-value-text {
+        font-size: 10px;
+        color: var(--deleteButtonText);
+        padding: 0px 8px;
+        position: absolute;
+        top: 68px;
+      }
+    }
+  }
+
+  .remove-profile-btn {
+    background-color: var(--cardSubTitle);
+    padding: 4px 8px;
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .personal-detail-container {
+    height: 100%;
+    // .user-details-form {
+    //   padding: 24px 60px;
+    // }
+  }
+}
+
+@media (max-width: 600px) {
+  .personal-detail-container {
+    height:100%;
+    height: 100%;
+    overflow: auto;
+    .user-details-form {
+      padding: 24px 30px;
+      width: 100%;
+    }
+  }
+}
+

@@ -1,0 +1,323 @@
+.mcq-question-container {
+  max-height: 67.5vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  .mcq-header-container {
+    width: 100%;
+    padding: 16px 16px 0px 16px;
+    .category-container {
+      width: 100%;
+      display: flex;
+      justify-content: end;
+
+      .category-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 2.5px 16px 2.5px 8px;
+        border-radius: 20px;
+
+        .question-category {
+          color: var(--category-text-color);
+        }
+      }
+    }
+
+    .reasoning-category-wrapper {
+      background-color: var(--light-violet-color);
+    }
+
+    .direct-category-wrapper {
+      background-color: var(--mastery-card-light-blue);
+    }
+
+    .application-category-wrapper {
+      background-color: var(--mastery-card-light-green);
+    }
+
+    .critical_thinking-category-wrapper {
+      background-color: var(--light-sandle-color);
+    }
+
+    .back-button {
+      display: flex;
+      align-items: center;
+      align-self: flex-start;
+      font-size: 16px;
+    }
+  }
+  .mcq-explanation-bottom-scroll-container {
+    padding-top: 16px;
+  }
+  .mcq-explanation-container {
+    align-self: flex-start;
+    background-color: var(--conversationUserBackGroundColor);
+    margin: 16px;
+    padding: 16px;
+    border-radius: 8px;
+    width: calc(100% - 32px);
+    .mcq-explanation-title {
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 20px;
+      letter-spacing: 0.1px;
+      color: var(--cardTitleColor);
+      padding: 0 16px;
+    }
+    .mcq-explanation-content {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.1px;
+      padding: 16px 16px 8px 16px;
+    }
+  }
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0px 1px 3px 0px var(--imagesContainerShadow1),
+    0px 5px 5px 0px var(--imagesContainerShadow2),
+    0px 11px 7px 0px var(--imagesContainerShadow3),
+    0px 20px 8px 0px var(--imagesContainerShadow4),
+    32px 9px 0px var(--imagesContainerShadow5);
+  border-radius: 8px;
+  background-color: var(--commonContainerBackground);
+  overflow-y: auto;
+  color: var(--commonBlackTextColor);
+  .disabled {
+    pointer-events: none;
+  }
+  .result-container {
+    display: flex;
+    align-self: flex-start;
+    padding: 24px;
+    border-radius: 8px;
+    margin-top: 16px;
+    background-color: var(--primaryBackgroundColor);
+    box-shadow: 0px 1px 3px 0px var(--lessonNotesCardShadow1),
+      0px 5px 5px 0px var(--lessonNotesCardShadow2),
+      0px 11px 7px 0px var(--lessonNotesCardShadow3),
+      0px 20px 8px 0px var(--lessonNotesCardShadow4),
+      0px 32px 9px 0px var(--imagesContainerShadow5);
+    p {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 21px;
+      letter-spacing: -2%;
+      color: var(--lessonNotesTextColor);
+    }
+    .improve-weak-areas-btn {
+      padding: 8px 16px 8px 16px;
+      border-radius: 8px;
+      background-color: var(--primaryBackgroundColor);
+      border: 1px solid var(--primaryButtonTextColor);
+      width: fit-content;
+      button {
+        outline: none;
+        border: none;
+        color: var(--primaryButtonTextColor);
+        background-color: var(--primaryBackgroundColor);
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0.1px;
+      }
+    }
+  }
+  .mcq-question-body-container {
+    background-color: var(--secondaryBackgroundColor);
+    padding: 16px;
+    .question-container {
+      border: 1px solid var(--collapseBorderColor);
+      background-color: var(--conversationAIBackGroundColor);
+      border-radius: 8px;
+    }
+    .answer-container {
+      background-color: var(--conversationUserBackGroundColor);
+      border-radius: 8px;
+      width: 80%;
+      display: flex;
+      align-self: flex-end;
+      align-items: flex-start;
+    }
+    .options-container {
+      background-color: var(--primaryBackgroundColor);
+      // border: 1px solid var(--primaryBorderColor);
+      padding: 8px;
+      border-radius: 8px;
+      .MuiFormGroup-root {
+        display: flex;
+        flex-direction: row !important;
+      }
+    }
+  }
+  .question-container {
+    // max-width: 782px;
+    align-self: flex-start;
+    padding: 16px 16px 8px 16px;
+    .question {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+      letter-spacing: 0.15000000596046448px;
+      text-align: left;
+      text-underline-position: from-font;
+      text-decoration-skip-ink: none;
+    }
+  }
+  .descriptive-container {
+    width: 95%;
+    padding: 16px;
+    height: calc(100vh - 350px);
+    margin-bottom: 20px;
+
+    .descriptive-textarea {
+      border: 1px solid var(--primaryBorderColor);
+      border-radius: 8px;
+      width: 100%;
+      height: inherit;
+      resize: none !important;
+      padding: 16px;
+      outline: none !important;
+    }
+  }
+  .answer-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0px 24px;
+
+    .answer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 44px;
+      text-wrap: wrap;
+      width: 100%;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      padding: 8px;
+
+      .MuiFormControlLabel-root {
+        margin: 0 !important;
+        padding: 16px;
+        gap: 8px;
+      }
+      .MuiTypography-root {
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0.1px;
+      }
+      .MuiRadio-root {
+        padding: 0 !important;
+      }
+      .MuiButtonBase-root {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    .answer-options {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      // padding: 20px 10px;
+    }
+    .mcq-btn-container {
+      padding: 0px 16px 8px 16px;
+      align-self: end;
+      .mcq-submit-btn {
+        width: 113px;
+        height: 36px;
+        border-radius: 8px;
+        gap: 8px;
+        border-width: 1px;
+        padding-top: 8px;
+        padding-right: 16px;
+        padding-bottom: 8px;
+        padding-left: 16px;
+        color: var(--primaryButtonTextColor);
+        border: 1px solid var(--primaryButtonTextColor);
+        background-color: var(--primaryBackgroundColor);
+      }
+    }
+    .mcq-loader-container {
+      align-self: center;
+    }
+  }
+}
+
+.mcq-correct-answer-container {
+  background-color: #e6f7f1;
+  border-left: 4px solid #00a575;
+  margin: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  width: calc(100% - 32px);
+}
+
+.mcq-explanation-box {
+  background-color: #f7f7e6;
+  border-left: 4px solid #e6c200;
+  margin: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  width: calc(100% - 32px);
+}
+
+/* McqPractice */
+/* Scoped to lesson practice MCQs, leaving exam and recall layouts unchanged. */
+.mcq-question-container.mcq-practice {
+  box-sizing: border-box;
+  padding: clamp(14px, 1.5vw, 22px);
+  border: 1px solid var(--primaryBorderColor);
+  border-radius: 12px;
+  box-shadow: none;
+  gap: 16px;
+}
+.mcq-question-container.mcq-practice .mcq-header-container {
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--primaryBorderColor);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mcq-practice-progress { color: var(--primaryTextColor); font-size: .9375rem; font-weight: 600; }
+.mcq-question-container.mcq-practice .mcq-header-container .category-container { width: auto; margin-inline-start: auto; }
+.mcq-question-container.mcq-practice .category-wrapper { border-radius: 6px; }
+.mcq-question-container.mcq-practice .question-category { max-width: none; font-size: .8125rem; white-space: normal; }
+.mcq-question-container.mcq-practice .question-container {
+  width: 100%; box-sizing: border-box; padding: 14px 16px;
+  border-inline-start: 3px solid var(--primaryTextColor); border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--primaryTextColor) 3%, var(--commonContainerBackground));
+}
+.mcq-question-container.mcq-practice .question { margin: 0; font-size: calc(1.0625rem + var(--lesson-font-adjust, 0rem)); line-height: 1.6; letter-spacing: normal; overflow-wrap: anywhere; }
+.mcq-question-container.mcq-practice .answer-container { padding: 0; }
+.mcq-question-container.mcq-practice .MuiRadioGroup-root { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mcq-question-container.mcq-practice .answer { margin: 0; padding: 0; min-width: 0; box-sizing: border-box; background: var(--commonContainerBackground); }
+.mcq-question-container.mcq-practice .answer .MuiFormControlLabel-root { padding: 14px; gap: 12px; width: 100%; box-sizing: border-box; min-height: 64px; align-items: flex-start; }
+.mcq-question-container.mcq-practice .answer .MuiTypography-root { color: var(--commonBlackTextColor); font-size: calc(1rem + var(--lesson-font-adjust, 0rem)); font-weight: 400; line-height: 1.55; overflow-wrap: anywhere; }
+.mcq-question-container.mcq-practice .answer .MuiFormControlLabel-label { min-width: 0; white-space: normal; }
+.mcq-question-container.mcq-practice .answer .MuiButtonBase-root { width: 28px; height: 28px; flex-shrink: 0; }
+.mcq-practice-letter { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--primaryBorderColor); border-radius: 6px; color: var(--primaryTextColor); font-size: .875rem; font-weight: 600; box-sizing: border-box; }
+.mcq-practice-letter.is-selected { background: var(--primaryTextColor); color: var(--commonContainerBackground); border-color: var(--primaryTextColor); }
+.mcq-question-container.mcq-practice .answer:focus-within { outline: 2px solid var(--primaryTextColor); outline-offset: 2px; }
+.mcq-question-container.mcq-practice .answer[data-feedback="correct"] { background: color-mix(in srgb, var(--primaryTextColor) 6%, var(--commonContainerBackground)); }
+.mcq-question-container.mcq-practice .answer[data-feedback="incorrect"] { background: color-mix(in srgb, #b44839 5%, var(--commonContainerBackground)); }
+.mcq-practice-feedback { display: block; margin-top: 6px; font-size: .8125rem; font-weight: 600; color: var(--primaryTextColor); }
+.mcq-question-container.mcq-practice .answer[data-feedback="incorrect"] .mcq-practice-feedback { color: #b44839; }
+.mcq-question-container.mcq-practice .mcq-explanation-container { margin: 0; padding: 16px; width: 100%; box-sizing: border-box; gap: 8px; }
+.mcq-question-container.mcq-practice .mcq-explanation-title { margin: 0; padding: 0; }
+.mcq-question-container.mcq-practice .mcq-explanation-content { padding: 0; font-size: 1rem; font-weight: 400; line-height: 1.6; }
+.mcq-question-container.mcq-practice .mcq-explanation-bottom-scroll-container { padding: 0; }
+@media (hover: hover) {
+  .mcq-question-container.mcq-practice .answer-container:not(.disabled) .answer:hover { background: color-mix(in srgb, var(--primaryTextColor) 4%, var(--commonContainerBackground)); }
+}
+@media (max-width: 700px) {
+  .mcq-question-container.mcq-practice .MuiRadioGroup-root { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .mcq-question-container.mcq-practice .answer .MuiFormControlLabel-root { padding: 12px; min-height: 52px; }
+  .mcq-question-container.mcq-practice .question-container { padding: 12px; }
+}

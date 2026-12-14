@@ -1,0 +1,99 @@
+.lesson-notes-chat-conversation-container {
+  width: 100%;
+  background-color: var(--primaryBackgroundColor);
+  //   padding: 16px;
+  border-radius: 8px;
+  .lesson-notes-chat-content-container {
+    pre {
+      text-wrap: auto;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+    background-color: var(--secondaryBackgroundColor);
+    padding: 8px;
+    .lesson-notes-chat-loader {
+      align-self: flex-start;
+    }
+    .lesson-notes-chat-content-html {
+      div {
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        ul {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+      }
+    }
+  }
+  .lesson-notes-chat-content-container-user {
+    max-width: 75%;
+    align-self: flex-end;
+    border-radius: 8px;
+    padding: 12px 16px;
+    align-self: end;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    font-size: 18px;
+    background-color: var(--conversationUserBackGroundColor);
+    color: var(--commonTertiaryTextColor);
+  }
+  .lesson-notes-chat-content-container-system {
+    align-self: flex-start;
+    font-size: 16px;
+    width: 90%;
+    background-color: var(--primaryBackgroundColor);
+    align-self: start;
+    border-radius: 8px;
+    padding: 24px 36px;
+    border: 1px solid var(--collapseBorderColor);
+    color: var(--commonTertiaryTextColor);
+    h1 {
+      font-size: 22px !important;
+    }
+    h2,
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      padding-top: 10px;
+    }
+    li,
+    pre {
+      padding-top: 5px;
+    }
+    li::marker {
+      padding-left: 20px;
+    }
+    strong {
+      font-weight: 500 !important;
+    }
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: break-word;
+
+      thead {
+        color: var(--lessonNotesTitleColor);
+      }
+      th,
+      td {
+        border: 1px solid var(--primaryBorderColor);
+        padding: 8px;
+        font-size: 18px !important;
+      }
+      strong {
+        font-weight: 600 !important;
+      }
+      tbody {
+        color: var(--commonBlackTextColor);
+      }
+    }
+  }
+}

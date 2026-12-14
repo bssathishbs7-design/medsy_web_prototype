@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/themes.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/base.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/components.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/styles.css">
+  <link rel="stylesheet" href="site.css?v=20261202">
+  <style>
+    /* Link colour, inline and first. It is declared properly in site.css, but that
+       is an external stylesheet: until it arrives, every anchor on the page paints
+       at the UA default — and on these pages the loudest anchors are the on-dark
+       hero CTAs, so the flash is #0000EE on deep forest, about 1.4:1. An inline
+       rule in the parent helmet applies at first paint, so there is no window in
+       which a link is unstyled. Kept to the two declarations that cause the flash;
+       site.css still owns hover, focus and every component treatment. */
+    a { color: var(--text-brand); text-decoration: none; }
+    .btn-onDark, [data-band="deep"] a.btn, footer a.btn { color: var(--on-dark-text, #fff); }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/_ds_bundle.js"></script>
+  <style>
+    .bg-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-family: var(--f-caps);
+      font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+    .bg-eyebrow::before { content: ''; width: 30px; height: 2px; border-radius: 2px; background: currentColor; opacity: .75; }
+    /* Orbit stage. Each satellite rides its own carrier ring, and an equal
+       counter-rotation on the chip keeps its text upright while it travels —
+       spinning labels are unreadable and read as decoration, not as content. */
+    .bg-stage { position: relative; width: min(100%, 420px); aspect-ratio: 1; margin: 0 auto; }
+    .bg-carrier { position: absolute; inset: 0; animation: spinSlow 38s linear infinite; }
+    .bg-unspin { animation: spinBack 38s linear infinite; }
+    .bg-sat { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); }
+    .bg-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
+      border-radius: var(--r-pill); background: rgba(255,255,255,.1); border: 1px solid rgba(95,232,177,.36);
+      font-size: 12.5px; font-weight: 650; color: var(--on-dark-text); white-space: nowrap;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .bg-core { position: absolute; inset: 27%; border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, rgba(95,232,177,.4) 0%, rgba(15,104,68,.5) 62%, rgba(6,58,40,.2) 100%);
+      border: 1px solid rgba(95,232,177,.4); display: flex; align-items: center; justify-content: center; }
+    .bg-pulse { position: absolute; inset: 22%; border-radius: 50%; border: 1px solid var(--mint);
+      animation: ringPulse 4.6s var(--ease-standard) infinite; pointer-events: none; }
+    @media (max-width: 620px) { .bg-chip { font-size: 11.5px; padding: 6px 11px; } }
+    /* Below 980px the orbit stage would take a full square of vertical space
+       above the fold and push the capture form off screen, so the hero stacks
+       and the stage is capped rather than allowed to fill the column. */
+    @media (max-width: 979px) { .bg-hero { grid-template-columns: minmax(0, 1fr) !important; }
+      .bg-stage { max-width: 330px; } }
+    .bg-topic { position: relative; overflow: hidden; background: var(--surface-card);
+      border: 1px solid var(--line-soft); border-radius: var(--r); padding: clamp(18px, 2.2vw, 24px);
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 13px;
+      transition: transform var(--dur-hover) var(--ease-standard), box-shadow var(--dur-hover) var(--ease-standard), border-color var(--dur-hover) var(--ease-standard); }
+    .bg-topic:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--line-mint); }
+    .bg-input { flex: 1 1 240px; min-width: 0; height: 52px; padding: 0 18px; border-radius: var(--r-pill);
+      background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.26); color: var(--white);
+      font-family: var(--f-body); font-size: 15.5px; outline: none;
+      transition: border-color var(--dur-control) var(--ease-standard), background var(--dur-control) var(--ease-standard); }
+    .bg-input::placeholder { color: rgba(255,255,255,.76); }
+    .bg-input:focus { border-color: var(--mint); background: rgba(255,255,255,.15); }
+    .bg-input[aria-invalid="true"] { border-color: var(--butter); }
+  </style>
+</helmet>
+
+<dc-import name="Site Header" current="blog" title="Blog" description="The Medsy journal: practical writing on blueprinting, Bloom’s ladder, CBME in practice and reading a cohort — for people who set papers and run departments." cta-label="Request demo" skip-to="#main" hint-size="100%,72px"></dc-import>
+
+<main id="main" style="display:block;">
+
+  <section data-band="deep" style="position:relative;overflow:hidden;background:var(--grad-deep);color:var(--on-dark-text);padding:clamp(52px,7vw,96px) clamp(16px,4vw,64px) clamp(56px,7vw,100px);">
+    <div aria-hidden="true" style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:26px 26px;opacity:.5;pointer-events:none;"></div>
+    <div style="position:relative;max-width:1180px;margin:0 auto;">
+      <nav aria-label="Breadcrumb" style="margin-bottom:clamp(22px,3vw,34px);">
+        <ol style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:13px;color:var(--on-dark-muted);">
+          <li><a href="/" style="color:var(--on-dark-muted);" target="_top">Home</a></li>
+          <li aria-hidden="true" style="opacity:.5;">&rsaquo;</li>
+          <li aria-current="page" style="color:var(--mint);font-weight:650;">Blog</li>
+        </ol>
+      </nav>
+      <div style="display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(30px,4vw,60px);align-items:center;" class="bg-hero">
+        <div>
+          <span class="bg-eyebrow" style="color:var(--mint);animation:riseIn var(--dur-entrance) var(--ease-spring) both;">The Medsy journal</span>
+          <h1 style="margin:16px 0 0;font-family:var(--f-display);font-size:clamp(34px,5.4vw,60px);line-height:1.03;letter-spacing:-.035em;font-weight:850;color:var(--white);text-wrap:pretty;animation:riseIn calc(var(--dur-entrance)*1.2) var(--ease-spring) .08s both;">Writing on cognition, curriculum and&nbsp;assessment.</h1>
+          <p style="margin:20px 0 0;font-size:clamp(16px,2vw,19px);line-height:1.62;color:var(--on-dark-muted);max-width:33em;text-wrap:pretty;animation:riseIn calc(var(--dur-entrance)*1.2) var(--ease-spring) .18s both;">Practical notes for people who set papers, run departments and sit the exams &mdash; not press releases. The first piece is being written now.</p>
+
+          <div style="margin-top:clamp(26px,3.4vw,38px);animation:riseIn calc(var(--dur-entrance)*1.2) var(--ease-spring) .28s both;">
+            <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+              <form onSubmit="{{ onSubmit }}" noValidate="{{ true }}" style="max-width:34em;">
+                <label for="blog-email" style="display:block;font-family:var(--f-caps);font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:var(--mint);margin-bottom:11px;">Tell me when it lands</label>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                  <input class="bg-input" id="blog-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@college.edu" value="{{ email }}" onInput="{{ onEmail }}" aria-invalid="{{ invalid }}" aria-describedby="blog-email-note">
+                  <x-import component-from-global-scope="VerdantDesignSystem_000710.Button" variant="secondary" size="lg" type="submit" loading="{{ sending }}" hint-size="auto,52px">{{ submitLabel }}</x-import>
+                </div>
+                <p id="blog-email-note" role="status" aria-live="polite" style="margin:11px 0 0;font-size:13.5px;line-height:1.55;color:{{ noteColor }};">{{ note }}</p>
+              </form>
+            </sc-if>
+            <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+              <div role="status" aria-live="polite" style="max-width:34em;border-radius:var(--r);background:rgba(95,232,177,.12);border:1px solid rgba(95,232,177,.42);padding:20px 22px;animation:riseIn var(--dur-entrance) var(--ease-spring) both;">
+                <div style="display:flex;align-items:flex-start;gap:12px;">
+                  <span aria-hidden="true" style="display:flex;flex-shrink:0;margin-top:1px;color:var(--mint);">
+                    <x-import component-from-global-scope="VerdantDesignSystem_000710.Icon" name="check-circle" size="{{ 20 }}" hint-size="20px,20px"></x-import>
+                  </span>
+                  <div style="flex:1 1 auto;min-width:0;">
+                    <div style="font-family:var(--f-display);font-size:18px;font-weight:750;letter-spacing:-.018em;color:var(--mint);margin-bottom:8px;">You&rsquo;re on the list.</div>
+                    <p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--on-dark-text);text-wrap:pretty;">We&rsquo;ll write to <strong style="color:var(--mint);font-weight:700;">{{ sentTo }}</strong> when the first piece is published. One email &mdash; no series, no digest.</p>
+                    <button type="button" onClick="{{ reset }}" style="margin-top:14px;padding:0;border:0;background:none;cursor:pointer;font-family:var(--f-body);font-size:13.5px;font-weight:650;color:var(--on-dark-muted);text-decoration:underline;text-underline-offset:3px;">Use a different address</button>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+
+        <div aria-hidden="true" style="animation:fadeIn calc(var(--dur-entrance)*1.6) var(--ease-standard) .2s both;">
+          <div class="bg-stage">
+            <div style="position:absolute;inset:0;border-radius:50%;border:1px solid rgba(95,232,177,.16);"></div>
+            <div style="position:absolute;inset:13%;border-radius:50%;border:1px dashed rgba(95,232,177,.22);"></div>
+            <div class="bg-pulse"></div>
+            <div class="bg-core">
+              <img src="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/assets/medsy-icon-white.svg" alt="" style="width:34%;height:auto;display:block;">
+            </div>
+            <sc-for list="{{ orbits }}" as="o" hint-placeholder-count="3">
+              <div class="bg-carrier" style="animation-delay:{{ o.delay }};animation-duration:{{ o.dur }}">
+                <span class="bg-sat" style="top:{{ o.top }}">
+                  <span class="bg-unspin" style="display:inline-flex;animation-delay:{{ o.delay }};animation-duration:{{ o.dur }}">
+                    <span class="bg-chip">
+                      <span style="width:6px;height:6px;border-radius:50%;background:var(--mint);flex-shrink:0;"></span>{{ o.label }}
+                    </span>
+                  </span>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:clamp(52px,6.5vw,92px) clamp(16px,4vw,64px);background:var(--surface);">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="max-width:42em;margin-bottom:clamp(28px,3.6vw,44px);" data-rv="">
+        <span class="bg-eyebrow" style="color:var(--text-brand);">What we&rsquo;ll cover</span>
+        <h2 style="margin:15px 0 0;font-family:var(--f-display);font-size:clamp(26px,3.6vw,42px);line-height:1.1;letter-spacing:-.032em;font-weight:800;color:var(--text-strong);text-wrap:pretty;">Six things we get asked about constantly.</h2>
+        <p style="margin:16px 0 0;font-size:clamp(15px,1.9vw,17.5px);line-height:1.65;color:var(--text-muted);text-wrap:pretty;">These are the questions that come up in every department we work with. Each one becomes a piece.</p>
+      </div>
+      <div data-rv-stagger="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,268px),1fr));gap:clamp(14px,1.8vw,20px);">
+        <sc-for list="{{ topics }}" as="t" hint-placeholder-count="6">
+          <article class="bg-topic" data-lift="true">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <span class="plinth" style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <x-import component-from-global-scope="VerdantDesignSystem_000710.Icon" name="{{ t.icon }}" size="{{ 21 }}" hint-size="21px,21px"></x-import>
+              </span>
+              <span style="font-family:var(--f-caps);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--text-faint);">{{ t.kicker }}</span>
+            </div>
+            <div>
+              <h3 style="margin:0 0 7px;font-family:var(--f-display);font-size:17.5px;font-weight:750;letter-spacing:-.018em;line-height:1.24;color:var(--text-strong);text-wrap:pretty;">{{ t.title }}</h3>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:var(--text-muted);text-wrap:pretty;">{{ t.body }}</p>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="position:relative;overflow:hidden;background:var(--surface-soft);padding:clamp(46px,6vw,84px) clamp(16px,4vw,64px);">
+    <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(20px,3vw,40px);" data-rv="s">
+      <div style="flex:1 1 340px;min-width:0;">
+        <h2 style="margin:0;font-family:var(--f-display);font-size:clamp(23px,3.2vw,36px);line-height:1.1;letter-spacing:-.03em;font-weight:800;color:var(--text-strong);max-width:17em;text-wrap:pretty;">Would you rather read something specific?</h2>
+        <p style="margin:14px 0 0;font-size:clamp(15px,1.9vw,17px);line-height:1.62;color:var(--text-muted);max-width:32em;text-wrap:pretty;">Tell us the question your department is stuck on and we will write that one first.</p>
+      </div>
+      <x-import component-from-global-scope="VerdantDesignSystem_000710.Button" variant="primary" size="lg" href="mailto:info@medsy.ai?subject=A%20topic%20for%20the%20Medsy%20blog" hint-size="auto,52px">Suggest a topic</x-import>
+    </div>
+  </section>
+
+</main>
+
+<dc-import name="Site Footer" current="blog" hint-size="100%,420px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { email: '', note: '', bad: false, failed: false, sending: false, sentTo: '' };
+
+  /* Deliberately permissive: something@something.tld. A stricter pattern
+     rejects legitimate institutional addresses far more often than it catches
+     a typo, and the real check is the mail that either arrives or does not. */
+  static valid(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim()); }
+
+  resolveSubscribeEndpoint() {
+    if (typeof window === 'undefined') return '';
+    return String(new URLSearchParams(window.location.search).get('subscribeEndpoint') || '').trim();
+  }
+
+  subscribe(email) {
+    const endpoint = this.resolveSubscribeEndpoint();
+    if (!endpoint) {
+      this.setState({ sending: false, bad: false, failed: true, note: 'We couldn\u2019t save that just now \u2014 please try again in a moment.' });
+      return;
+    }
+    this.setState({ sending: true, bad: false, failed: false, note: '' });
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, source: 'medsy_journal_blog' })
+    })
+      .then((r) => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        this.setState({ sentTo: email, sending: false, bad: false, failed: false, note: '' });
+      })
+      .catch(() => {
+        this.setState({ sending: false, bad: false, failed: true, note: 'We couldn\u2019t save that just now \u2014 please try again in a moment.' });
+      });
+  }
+
+  renderVals() {
+    const s = this.state;
+    return {
+      email: s.email,
+      sent: !!s.sentTo,
+      notSent: !s.sentTo,
+      sentTo: s.sentTo,
+      invalid: s.bad ? 'true' : 'false',
+      note: s.note || 'One email when the first post is live. Nothing else, ever.',
+      noteColor: (s.bad || s.failed) ? 'var(--butter)' : 'var(--on-dark-muted)',
+      sending: !!s.sending,
+      submitLabel: s.sending ? 'Saving...' : 'Notify me',
+      onEmail: (e) => this.setState({ email: e.target.value, bad: false, failed: false, note: '' }),
+      onSubmit: (e) => {
+        e.preventDefault();
+        if (this.state.sending) return;
+        const v = this.state.email.trim();
+        const refocus = () => {
+          let tries = 0;
+          const tryFocus = () => {
+            const el = document.getElementById('blog-email');
+            if (el) { el.focus(); if (document.activeElement === el) { el.select && el.select(); return; } }
+            if (++tries < 8) requestAnimationFrame(tryFocus);
+          };
+          requestAnimationFrame(tryFocus);
+        };
+
+        if (!v) { this.setState({ bad: true, failed: false, note: 'Pop your email in first and we\u2019ll do the rest.' }); refocus(); return; }
+        if (!Component.valid(v)) { this.setState({ bad: true, failed: false, note: 'That address looks incomplete \u2014 check it and try again.' }); refocus(); return; }
+        this.subscribe(v);
+      },
+      reset: () => this.setState({ sentTo: '', email: '', note: '', bad: false, failed: false, sending: false }),
+      orbits: [
+        /* Every chip anchors at the ring's 12 o'clock and is spaced by carrier
+           phase — thirds of one 38s revolution, so the three ride 120° apart.
+           The old per-chip `top` offsets put the third chip at top:50%, which
+           with the shared left:50% is the stage CENTRE: it spun in place on
+           top of the core logo instead of orbiting it. */
+        { label: 'Blueprinting', top: '0%', dur: '38s', delay: '0s' },
+        { label: 'Bloom\u2019s ladder', top: '0%', dur: '38s', delay: '-12.667s' },
+        { label: 'CBME in practice', top: '0%', dur: '38s', delay: '-25.333s' }
+      ],
+      topics: [
+        { icon: 'grid', kicker: 'Blueprinting', title: 'Weightage without the spreadsheet', body: 'How to hold Bloom balance across a paper when the syllabus, the hours and the exam never quite agree.' },
+        { icon: 'brain', kicker: 'Item writing', title: 'Writing a question that tests reasoning', body: 'The difference between a hard recall item and a genuine Analyse item \u2014 and why most papers only contain the first.' },
+        { icon: 'shield-check', kicker: 'Accreditation', title: 'What inspectors actually ask for', body: 'Turning routine assessment data into evidence that can go into a file without a fortnight of assembly.' },
+        { icon: 'refresh', kicker: 'Retention', title: 'Spaced repetition inside a crowded MBBS', body: 'Where retrieval practice fits in a timetable that has no spare hours, and what to drop to make room.' },
+        { icon: 'users', kicker: 'OSCE & OSPE', title: 'Running stations without the paper mountain', body: 'Structuring practical assessment for large cohorts, and scoring it consistently across examiners.' },
+        { icon: 'bar-chart', kicker: 'Analytics', title: 'Reading a cohort, not a leaderboard', body: 'What a distribution tells a department that a rank list hides \u2014 and which numbers deserve a meeting.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+"use client";
+import { Award } from '../components/icons'
+import { Fragment, useEffect, useRef, useState } from 'react'
+import './AssessmentAnalyticsGraphs.css'
+
+const ClipboardCheck = ({ size = 17 }) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg>)
+const FileQuestion = ({ size = 17 }) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 17h.01"></path><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"></path><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3"></path></svg>)
+const GraduationCap = ({ size = 17 }) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg>)
+const Target = ({ size = 17 }) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>)
+const TrendingUp = ({ size = 17 }) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg>)
+
+const clamp = (value) => Math.max(0, Math.min(100, Number(value) || 0))
+const MASTERY_LABELS = { direct: 'Direct', direct_comprehension: 'Direct', reasoning: 'Reasoning', reasoning_skills: 'Reasoning', critical: 'Critical', critical_thinking: 'Critical', application: 'Application' }
+const MASTERY_COLORS = ['#0f6844', '#bd8734', '#5c8cb7', '#7c73b6']
+
+export function PanelHeading({ icon, title, subtitle, action }) {
+  const Icon = icon
+  return (
+    <header className="aoa-panel-heading">
+      <span className="aoa-panel-icon"><Icon size={17} /></span>
+      <span><strong>{title}</strong><small>{subtitle}</small></span>
+      {action}
+    </header>
+  )
+}
+
+function EmptyGraph({ label = 'No tagged questions available' }) {
+  return <div className="aoa-empty-inline"><FileQuestion size={20} />{label}</div>
+}
+
+function MasteryGaugeGraph({ items, overallPercentage, masteryLabel = 'Your mastery' }) {
+  const [hoverLabel, setHoverLabel] = useState(null)
+  const hasSegments = Boolean(items?.length && items.some((item) => Number(item.value) > 0))
+  const masteryPercent = overallPercentage != null && Number.isFinite(Number(overallPercentage))
+    ? Number(overallPercentage)
+    : null
+
+  if (!hasSegments && masteryPercent === null) return <EmptyGraph />
+  if (!hasSegments) {
+    return (
+      <div className="aoa-mastery-gauge">
+        <div className="aoa-mastery-hero" aria-label={`Progress Based Mastery: ${masteryPercent}%`}>
+          <div className="aoa-mastery-visual">
+            <svg viewBox="0 0 220 220" role="img" aria-label={`Overall mastery ${masteryPercent}%`}>
+              <circle className="aoa-mastery-track" cx="110" cy="110" r="78" />
+              <circle
+                className="aoa-mastery-segment is-active"
+                style={{ '--segment-color': '#0f6844' }}
+                cx="110"
+                cy="110"
+                r="78"
+                pathLength="100"
+                strokeDasharray={`${Math.max(0, Math.min(100, masteryPercent))} ${100 - Math.max(0, Math.min(100, masteryPercent))}`}
+                strokeDashoffset="0"
+              />
+            </svg>
+            <div className="aoa-mastery-reading"><span>{masteryLabel}</span><strong>{masteryPercent}%</strong></div>
+          </div>
+        </div>
+        <div className="aoa-empty-inline"><FileQuestion size={18} />No category tags on this assessment's questions</div>
+      </div>
+    )
+  }
+
+  const total = items.reduce((sum, item) => sum + item.value, 0)
+  const largestItem = items.reduce((largest, item) => item.percentage > (largest?.percentage || -1) ? item : largest, null)
+  const segments = items.map((item, index) => {
+    const start = items.slice(0, index).reduce((sum, previousItem) => sum + clamp(previousItem.percentage), 0)
+    return {
+      ...item,
+      displayLabel: MASTERY_LABELS[String(item.label ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_')] || item.label,
+      start,
+      color: MASTERY_COLORS[index % MASTERY_COLORS.length],
+    }
+  })
+  const activeSegment = segments.find((item) => item.label === hoverLabel) || segments.find((item) => item.label === largestItem?.label) || segments[0]
+
+  return (
+    <div className="aoa-mastery-gauge" style={{ '--mastery-color': activeSegment.color }}>
+      <div className="aoa-mastery-hero" aria-label={`Progress Based Mastery: ${total} questions`}>
+        <div className="aoa-mastery-visual">
+          <svg viewBox="0 0 220 220" role="img" aria-label={`Progress Based Mastery: ${total} questions`}>
+            <circle className="aoa-mastery-track" cx="110" cy="110" r="78" />
+            {segments.map((item) => {
+              const segmentLength = Math.max(0, clamp(item.percentage) - 1.5)
+              return item.percentage > 0 ? <circle key={item.label} className={`aoa-mastery-segment ${activeSegment.label === item.label ? 'is-active' : ''}`} style={{ '--segment-color': item.color }} cx="110" cy="110" r="78" pathLength="100" strokeDasharray={`${segmentLength} ${100 - segmentLength}`} strokeDashoffset={-item.start} tabIndex="0" onMouseEnter={() => setHoverLabel(item.label)} onMouseLeave={() => setHoverLabel(null)} onFocus={() => setHoverLabel(item.label)} onBlur={() => setHoverLabel(null)}><title>{`${item.displayLabel}: ${item.value} questions · ${item.percentage}%`}</title></circle> : null
+            })}
+          </svg>
+          <div className="aoa-mastery-reading"><span>{masteryLabel}</span><strong>{masteryPercent !== null ? `${masteryPercent}%` : 'Unavailable'}</strong></div>
+          {hoverLabel && <div className="aoa-mastery-tooltip" role="status"><strong>{activeSegment.displayLabel}</strong><span>{activeSegment.value} question{activeSegment.value === 1 ? '' : 's'} · {activeSegment.percentage}%</span></div>}
+        </div>
+      </div>
+      <div className="aoa-mastery-legend" aria-label="Mastery category summary">
+        {segments.map((item) => <span key={item.label} style={{ '--segment-color': item.color }}><i /><em>{item.displayLabel}</em><b>{item.hasData === false ? 'Not assessed in this exam' : `${item.display ?? item.percentage} · ${item.ownPercentage == null ? 'Unavailable' : `${item.ownPercentage}%`}`}</b></span>)}
+      </div>
+    </div>
+  )
+}
+
+function ThinkingGaugeGraph({ items }) {
+  const [selectedLabel, setSelectedLabel] = useState(null)
+  const [previewLabel, setPreviewLabel] = useState(null)
+  if (!items.length || !items.some((item) => Number(item.value) > 0)) return <EmptyGraph />
+  const hotItem = items.find((item) => /hot|higher/i.test(item.label)) || items[0]
+  const activeItem = items.find((item) => item.label === previewLabel)
+    || items.find((item) => item.label === selectedLabel)
+    || hotItem
+  const gaugePercentage = Math.max(0, Math.min(100, activeItem?.percentage || 0))
+  const isHot = /hot|higher/i.test(activeItem?.label || '')
+  const gaugeColor = isHot ? '#35c8a4' : '#dfb34c'
+  const angle = -180 + (gaugePercentage * 1.8)
+  const arcLength = 314.16
+  const progressLength = (gaugePercentage / 100) * arcLength
+  const gaugeTicks = [0, 25, 50, 75, 100].map((value) => {
+    const angleRadians = Math.PI - ((value / 100) * Math.PI)
+    const outerRadius = 112
+    const innerRadius = value === 50 ? 96 : 101
+    return {
+      value,
+      x1: 130 + Math.cos(angleRadians) * outerRadius,
+      y1: 130 - Math.sin(angleRadians) * outerRadius,
+      x2: 130 + Math.cos(angleRadians) * innerRadius,
+      y2: 130 - Math.sin(angleRadians) * innerRadius,
+    }
+  })
+
+  return (
+    <div className="aoa-thinking-gauge">
+      <div
+        className={`aoa-gauge-visual ${isHot ? 'is-hot' : 'is-lot'}`}
+        style={{
+          '--gauge-color': gaugeColor,
+          '--gauge-angle': `${angle}deg`,
+          '--gauge-offset': progressLength,
+          '--gauge-arc': arcLength,
+        }}
+      >
+        <svg viewBox="0 0 260 160" role="img" aria-label={`${activeItem?.label || 'Thinking level'} ${gaugePercentage}%`}>
+          <path className="aoa-gauge-track" d="M 30 130 A 100 100 0 0 1 230 130" />
+          <path key={`arc-${activeItem?.label}`} className="aoa-gauge-progress" d="M 30 130 A 100 100 0 0 1 230 130" strokeDasharray={`${progressLength} ${arcLength}`} />
+          <g className="aoa-gauge-ticks" aria-hidden="true">
+            {gaugeTicks.map((tick) => <line key={tick.value} x1={tick.x1} y1={tick.y1} x2={tick.x2} y2={tick.y2} />)}
+          </g>
+          <line key={`needle-${activeItem?.label}`} className="aoa-gauge-needle" x1="130" y1="130" x2="188" y2="130" />
+          <circle className="aoa-gauge-hub" cx="130" cy="130" r="8" />
+          <text className="aoa-gauge-end-label" x="25" y="153">LoT</text>
+
+          <text className="aoa-gauge-end-label" x="235" y="153">HoT</text>
+        </svg>
+        <div className="aoa-gauge-reading"><em>{activeItem?.label}</em><strong>{gaugePercentage}%</strong></div>
+      </div>
+      <div className="aoa-gauge-breakdown" aria-label="Thinking level summary">
+        {items.map((item, index) => (
+          <button
+            type="button"
+            key={item.label}
+            className={activeItem?.label === item.label ? 'is-active' : ''}
+            style={{ '--gauge-item-color': item.color || (/hot|higher/i.test(item.label) ? '#35c8a4' : index % 2 ? '#efc93d' : '#35c8a4') }}
+            aria-pressed={selectedLabel === item.label}
+            onClick={() => setSelectedLabel(item.label)}
+            onMouseEnter={() => setPreviewLabel(item.label)}
+            onMouseLeave={() => setPreviewLabel(null)}
+            onFocus={() => setPreviewLabel(item.label)}
+            onBlur={() => setPreviewLabel(null)}
+          >
+            <span><i /><b>{item.label}</b></span>
+            <strong>{item.hasData === false ? 'Not assessed in this exam' : `${item.percentage}%`}</strong>
+            <small>{item.value} question{item.value === 1 ? '' : 's'}</small>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** Match the reference toggle: You = configured targets; Cohort avg = current report results.
+ * @param {{items?:Array<Object>,thresholds?:Object<string,number|string>,scope?:'student'|'cohort'}} props
+ */
+function RadarGraph({ items: sourceItems = [] }) {
+  const [activePoint, setActivePoint] = useState(null)
+  const [view, setView] = useState('score')
+  const labels = ['Remember', 'Understand', 'Apply', 'Analyse', 'Evaluate']
+  if (sourceItems.some((item) => item.label === 'Create')) labels.push('Create')
+  const items = labels.map((label) => {
+    const row = sourceItems.find((item) => String(item.label).toLowerCase().replace('analyze', 'analyse') === label.toLowerCase())
+    return { ...row, label, hasData: Boolean(row && row.hasData !== false && row.percentage != null) }
+  })
+  const assessed = items.filter((item) => item.hasData)
+  const hasTarget = (item) => item.hasData && item.target != null && String(item.target).trim() !== '' && Number.isFinite(Number(item.target))
+  const showingTarget = view === 'target' && items.some(hasTarget)
+  const selectedValue = (item) => showingTarget ? item.target : item.percentage
+  const selectedHasData = (item) => showingTarget ? hasTarget(item) : item.hasData
+  const pointLabel = (item) => !item.hasData ? 'No questions in this paper' : showingTarget
+    ? (hasTarget(item) ? `Target ${item.target}%` : 'Target not configured') : item.hasData
+    ? `${item.percentage}% · ${item.value} question${item.value === 1 ? '' : 's'}`
+    : 'No questions in this paper'
+  const targetLabel = (item) => !hasTarget(item) ? 'Target not configured'
+    : `Target ${item.target}%${item.targetMet == null ? '' : item.targetMet ? ' · Target met' : ' · Target not met'}`
+  const center = 210, radius = 128
+  const point = (index, value) => {
+    const angle = -Math.PI / 2 + index / items.length * Math.PI * 2
+    return { x: center + Math.cos(angle) * radius * clamp(value) / 100, y: center + Math.sin(angle) * radius * clamp(value) / 100 }
+  }
+  const path = (target = false) => {
+    const points = items.flatMap((item, index) => (target ? hasTarget(item) : item.hasData) ? [point(index, target ? item.target : item.percentage)] : [])
+    return points.map((p, index) => `${index ? 'L' : 'M'} ${p.x} ${p.y}`).join(' ') + (points.length > 2 ? ' Z' : '')
+  }
+  return <div className="aoa-radar-wrap" onMouseLeave={() => setActivePoint(null)}>
+    {assessed.length < 3 ? <div className="aoa-bloom-bars">
+      {items.map((item) => <article key={item.label}>
+        <strong>{item.label}</strong><small>{pointLabel(item)}</small>
+        {item.hasData && <><div className="aoa-bloom-bar" style={{ '--score-width': `${clamp(selectedValue(item))}%`, '--target-position': `${clamp(showingTarget ? item.percentage : item.target)}%` }}><b />{hasTarget(item) && <i title={showingTarget ? `Score ${item.percentage}%` : targetLabel(item)} />}</div><small>{targetLabel(item)}</small></>}
+      </article>)}
+    </div> : <svg className="aoa-radar-chart" viewBox="0 0 420 420" role="img" aria-label="Bloom's taxonomy: Score and Target">
+      <desc>Teal: {showingTarget ? 'Target' : 'Score'}. Blue dotted outline: {showingTarget ? 'Score' : 'Target'}. Levels without questions are excluded from both shapes.</desc>
+      {[25, 50, 75, 100].map((value) => <g key={value}><polygon className="aoa-radar-grid" points={items.map((_, index) => { const p = point(index, value); return `${p.x},${p.y}` }).join(' ')} /><text className="aoa-radar-value" x={center + 5} y={center - radius * value / 100 + 12}>{value}</text></g>)}
+      {items.map((item, index) => { const p = point(index, 100); return <line key={item.label} className="aoa-radar-axis" x1={center} y1={center} x2={p.x} y2={p.y} /> })}
+      <path className="aoa-radar-area" d={path(showingTarget)} />
+      <path className="aoa-radar-line" d={path(showingTarget)} fill="none" />
+      <path className="aoa-radar-threshold-line" d={path(!showingTarget)} />
+      {items.map((item, index) => {
+        const p = point(index, selectedValue(item))
+        const angle = -Math.PI / 2 + index / items.length * Math.PI * 2
+        const x = center + Math.cos(angle) * 160, y = center + Math.sin(angle) * 160
+        return <g key={item.label}>
+          {selectedHasData(item) && <g className="aoa-radar-point" tabIndex="0" aria-label={`${item.label}: ${pointLabel(item)}. ${targetLabel(item)}`} onMouseEnter={() => setActivePoint({ ...item, ...p })} onMouseLeave={() => setActivePoint(null)} onFocus={() => setActivePoint({ ...item, ...p })} onBlur={() => setActivePoint(null)}><circle cx={p.x} cy={p.y} r="12" /><circle cx={p.x} cy={p.y} r="4" /><title>{targetLabel(item)}</title></g>}
+          <text className="aoa-radar-label" x={x} y={y - 4} textAnchor="middle">{item.label}</text>
+          <text className="aoa-radar-value" x={x} y={y + 13} textAnchor="middle">{pointLabel(item)}</text>
+        </g>
+      })}
+    </svg>}
+    {activePoint && <div className="aoa-radar-tooltip" role="status" style={{ left: `${Math.max(18, Math.min(82, activePoint.x / 420 * 100))}%`, top: `${Math.max(12, Math.min(72, activePoint.y / 420 * 100))}%` }}><strong>{activePoint.label}</strong><span>{pointLabel(activePoint)}</span><span>{targetLabel(activePoint)}</span></div>}
+    <div className="aoa-radar-view-switch" role="group" aria-label="Bloom's taxonomy comparison">
+      {['score', 'target'].map((value) => <button key={value} type="button" aria-pressed={(showingTarget ? 'target' : 'score') === value} disabled={value === 'target' && !items.some(hasTarget)} onClick={() => { setView(value); setActivePoint(null) }}>{value === 'score' ? 'Score' : 'Target'}</button>)}
+    </div>
+  </div>
+}
+
+function BubbleGraph({ items, label = 'Cognitive Function distribution' }) {
+  if (!items.length) return <EmptyGraph />
+  const palette = ['#168d6b', '#4b7bec', '#7a58c8', '#d98b35', '#3d99ab']
+  return (
+    <div className="aoa-function-bars" aria-label={label}>
+      {items.map((item, index) => {
+        const color = item.color || palette[index % palette.length]
+        const percentage = clamp(item.percentage)
+        const hasData = item.hasData !== false
+        const questionLabel = hasData ? `${item.value} question${item.value === 1 ? '' : 's'}` : 'Not assessed in this exam'
+        return (
+          <article
+            key={item.label}
+            style={{ '--function-color': color, '--function-value': `${percentage}%` }}
+            tabIndex="0"
+            aria-label={`${item.label}: ${hasData ? `${percentage}% (${questionLabel})` : 'Not assessed in this exam'}`}
+          >
+            <div className="aoa-function-bar-label">
+              <i aria-hidden="true" />
+              <span>{item.label}</span>
+            </div>
+            <div className="aoa-function-bar-metric">
+              <small>{questionLabel}</small>
+              <p aria-hidden="true"><b /></p>
+              <strong>{hasData ? `${percentage}%` : '\u2014'}</strong>
+            </div>
+          </article>
+        )
+      })}
+    </div>
+  )
+}
+
+function SkillFocusGraph({ items, coverage = false, showAll = false, label = 'Skill Focus Categories coverage chart' }) {
+  const Container = coverage ? 'div' : Fragment
+  const [activePoint, setActivePoint] = useState(null)
+  const chartRef = useRef(null)
+  const [renderedWidth, setRenderedWidth] = useState(1200)
+  useEffect(() => {
+    if (!showAll || !chartRef.current) return undefined
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width > 0) setRenderedWidth(entry.contentRect.width)
+    })
+    observer.observe(chartRef.current)
+    return () => observer.disconnect()
+  }, [showAll, items])
+  const relevantItems = items
+    .filter((item) => Number(item.value) > 0 || Number(item.percentage) > 0)
+    .sort((left, right) => right.percentage - left.percentage)
+  const defaultItems = items.filter((item) => !relevantItems.includes(item))
+  const visibleItems = coverage || showAll ? items : [...relevantItems, ...defaultItems].slice(0, 5)
+  if (!visibleItems.length || (!coverage && !showAll && !visibleItems.some((item) => Number(item.value) > 0))) return <EmptyGraph />
+  const chartWidth = coverage ? Math.max(700, visibleItems.length * 140) : showAll ? Math.max(700, renderedWidth) : 900
+  const chartHeight = showAll ? 280 : 320
+  // Match the inner horizontal gutters so the first and last plotted categories
+  // have the same visual breathing room as the labels below them.
+  const bounds = { left: showAll ? 88 : 64, right: showAll ? 88 : 64, top: 16, bottom: showAll ? 84 : 80 }
+  const plotWidth = chartWidth - bounds.left - bounds.right
+  const plotHeight = chartHeight - bounds.top - bounds.bottom
+  const points = visibleItems.map((item, index) => ({
+    ...item,
+    x: bounds.left + ((visibleItems.length === 1 ? .5 : index / (visibleItems.length - 1)) * plotWidth),
+    y: bounds.top + ((100 - (item.hasData === false ? 0 : clamp(item.percentage))) / 100 * plotHeight),
+  }))
+  const assessedPoints = points.filter((point) => point.hasData !== false)
+  const plottedPoints = showAll && assessedPoints.length ? points : assessedPoints
+  const linePath = plottedPoints.reduce((path, point, index) => {
+    if (!index) return `M ${point.x} ${point.y}`
+    const previous = plottedPoints[index - 1]
+    const controlX = (previous.x + point.x) / 2
+    return `${path} C ${controlX} ${previous.y}, ${controlX} ${point.y}, ${point.x} ${point.y}`
+  }, '')
+  const areaPath = plottedPoints.length > 1 ? `${linePath} L ${plottedPoints[plottedPoints.length - 1].x} ${bounds.top + plotHeight} L ${plottedPoints[0].x} ${bounds.top + plotHeight} Z` : ''
+  return (
+    <Container {...(coverage ? { className: "clg-skill-content" } : {})}>
+    <div className="aoa-skill-area-chart" tabIndex={coverage ? 0 : undefined} role={coverage ? "region" : undefined} aria-label={coverage ? "Skill coverage chart. Scroll horizontally to explore all categories." : undefined}>
+      <svg ref={chartRef} style={coverage ? { minWidth: Math.max(560, visibleItems.length * 112) } : undefined} viewBox={`0 0 ${chartWidth} ${chartHeight}`} role="img" aria-label={label} preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="aoa-skill-area-fill" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#26a786" stopOpacity=".28" />
+            <stop offset="100%" stopColor="#26a786" stopOpacity=".02" />
+          </linearGradient>
+        </defs>
+        {[0, 20, 40, 60, 80, 100].map((value) => {
+          const y = bounds.top + ((100 - value) / 100 * plotHeight)
+          return <g key={value}><line className="aoa-skill-gridline" x1={bounds.left} x2={chartWidth - bounds.right} y1={y} y2={y} /><text className="aoa-skill-y-label" x={bounds.left - 10} y={y + 3} textAnchor="end">{value}%</text></g>
+        })}
+        <path className="aoa-skill-area" d={areaPath} />
+        <path className="aoa-skill-line" d={linePath} />
+        {points.map((item) => {
+          const compactLabel = item.label.length > 16 ? `${item.label.slice(0, 15)}…` : item.label
+          const labelLines = showAll ? item.label.replaceAll('/', '/ ').split(/\s+/).reduce((lines, word) => {
+            const last = lines.length - 1
+            if (last >= 0 && `${lines[last]} ${word}`.length <= (chartWidth < 1000 ? 16 : 22)) lines[last] += ` ${word}`
+            else lines.push(word)
+            return lines
+          }, []) : [compactLabel]
+          return <g key={item.label} className="aoa-skill-point" tabIndex="0" aria-label={`${item.label}: ${item.hasData === false ? 'Not assessed in this exam' : `${item.percentage}% (${item.value} questions)`}`} onMouseEnter={() => setActivePoint(item)} onMouseLeave={() => setActivePoint(null)} onFocus={() => setActivePoint(item)} onBlur={() => setActivePoint(null)}>
+          {(item.hasData !== false || (showAll && assessedPoints.length > 0)) && <circle cx={item.x} cy={item.y} r="5" />}
+          <text className="aoa-skill-x-label" x={item.x} y={showAll ? chartHeight - 60 : chartHeight - 44} textAnchor="middle">{labelLines.map((line, index) => <tspan key={index} x={item.x} dy={index ? 16 : 0}>{index ? ` ${line}` : line}</tspan>)}</text>
+          <text className="aoa-skill-value-label" x={item.x} y={chartHeight - (showAll ? 12 : 24)} textAnchor="middle">{item.hasData === false ? 'Not assessed in this exam' : `${item.percentage}% \u00b7 ${item.value} question${item.value === 1 ? '' : 's'}`}</text>
+          </g>
+        })}
+      </svg>
+      {activePoint && <div className="aoa-skill-tooltip" role="status" style={{ left: `${Math.max(16, Math.min(84, (activePoint.x / chartWidth) * 100))}%`, top: `${Math.min(72, Math.max(14, (activePoint.y / chartHeight) * 100 + 8))}%` }}><strong>{activePoint.label}</strong><span>{activePoint.hasData === false ? 'Not assessed in this exam' : `${activePoint.percentage}% (${activePoint.value} questions)`}</span></div>}
+    </div>
+    </Container>
+  )
+}
+
+/** @param {Object} props Analytics data and display settings.
+ * @param {Object<string,number|string>} [props.bloomThresholds] Configured Bloom targets, independent of student/cohort scores.
+ * @param {'student'|'cohort'} [props.cognitiveScope] Identifies whose scores tagAnalytics contains.
+ * @param {string} [props.masterySubtitle] Context-specific mastery card description.
+ */
+export function AssessmentAnalyticsGraphGrid({ tagAnalytics, bloomThresholds = {}, cognitiveScope = 'student', className = '', swapFunctionSkillVisuals = false, overallPercentage, masteryLabel = 'Your mastery', masterySubtitle = "Based on this assessment's tagged questions and scores" }) {
+  return (
+    <div className={`aoa-graph-grid ${swapFunctionSkillVisuals ? 'has-swapped-category-charts' : ''} ${className}`.trim()}>
+      <article className="aoa-panel is-mastery"><PanelHeading icon={Award} title="Progress Based Mastery" subtitle={masterySubtitle} /><MasteryGaugeGraph items={tagAnalytics.questionCategory} overallPercentage={overallPercentage} masteryLabel={masteryLabel} /></article>
+      <article className="aoa-panel is-bloom"><PanelHeading icon={GraduationCap} title="Cognitive Levels - Bloom's Taxonomy" subtitle="Scores and targets by cognitive level" /><RadarGraph items={tagAnalytics.cognitiveLevel} thresholds={bloomThresholds} scope={cognitiveScope} /></article>
+      <article className="aoa-panel is-thinking"><PanelHeading icon={TrendingUp} title="Thinking Level" subtitle="Scores by thinking level" /><ThinkingGaugeGraph items={tagAnalytics.thinkingLevel} /></article>
+      {swapFunctionSkillVisuals ? <>
+        <article className="aoa-panel is-skill"><PanelHeading icon={Target} title="Skill Focus Categories" subtitle="Clinical and professional skill coverage" /><BubbleGraph items={tagAnalytics.skillFocus} label="Skill Focus Categories distribution" /></article>
+        <article className="aoa-panel is-function"><PanelHeading icon={ClipboardCheck} title="Cognitive Function" subtitle="Mental processes represented by the questions" /><SkillFocusGraph items={tagAnalytics.cognitiveFunction} showAll label="Cognitive Function coverage chart" /></article>
+      </> : <>
+      <article className="aoa-panel is-function"><PanelHeading icon={ClipboardCheck} title="Cognitive Function" subtitle="Mental processes represented by the questions" /><BubbleGraph items={tagAnalytics.cognitiveFunction} /></article>
+      <article className="aoa-panel is-skill"><PanelHeading icon={Target} title="Skill Focus Categories" subtitle="Clinical and professional skill coverage" /><SkillFocusGraph items={tagAnalytics.skillFocus} /></article>
+      </>}
+    </div>
+  )
+}
+

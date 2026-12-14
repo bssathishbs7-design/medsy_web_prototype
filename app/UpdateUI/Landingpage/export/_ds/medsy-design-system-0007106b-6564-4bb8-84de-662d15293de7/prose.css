@@ -1,0 +1,90 @@
+/* ============================================================
+   MEDSY — PROSE / LONG-FORM CONTENT
+   Rich typographic styling for lessons, articles and any
+   author-written body content. Wrap content in `.prose`; every
+   element is token-driven so it stays on-brand and readable.
+   Medical-education leaning: callouts, figures, key terms, refs.
+   ============================================================ */
+.prose{
+  color:var(--text-body);
+  font-size:clamp(1rem,1.05vw,1.12rem);
+  line-height:1.72;
+  max-width:72ch;
+}
+.prose > * + *{margin-top:1.15em}
+.prose h1,.prose h2,.prose h3,.prose h4{
+  font-family:var(--f-display);color:var(--text-strong);
+  letter-spacing:-.02em;line-height:1.15;font-weight:var(--fw-bold);
+}
+.prose h1{font-size:clamp(2rem,3.4vw,2.7rem);margin-top:0}
+.prose h2{font-size:clamp(1.5rem,2.4vw,1.95rem);margin-top:2em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+.prose h3{font-size:clamp(1.2rem,1.8vw,1.45rem);margin-top:1.6em}
+.prose h4{font-size:1.1rem;margin-top:1.4em;font-weight:var(--fw-semibold)}
+.prose p{margin:0}
+.prose a{color:var(--forest);font-weight:var(--fw-medium);text-decoration:underline;text-decoration-color:var(--mint-300);text-underline-offset:3px;text-decoration-thickness:2px;transition: color var(--dur-hover),text-decoration-color var(--dur-hover)}
+.prose a:hover{color:var(--forest-700);text-decoration-color:var(--forest)}
+.prose strong{font-weight:var(--fw-bold);color:var(--text-strong)}
+.prose em{font-style:italic}
+.prose small{font-size:.85em;color:var(--text-muted)}
+
+/* lists */
+.prose ul,.prose ol{margin:0;padding-left:1.5em}
+.prose li{margin-top:.5em;padding-left:.3em}
+.prose ul > li::marker{color:var(--forest)}
+.prose ol > li::marker{color:var(--forest);font-family:var(--f-caps);font-weight:700;font-size:.9em}
+.prose ul.v-ticks{list-style:none;padding-left:0}
+.prose ul.v-ticks > li{position:relative;padding-left:2em}
+.prose ul.v-ticks > li::before{content:"";position:absolute;left:0;top:.15em;width:1.3em;height:1.3em;border-radius:50%;background:var(--mint-100);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230F6844' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l4 4 10-10'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center}
+
+/* blockquote */
+.prose blockquote{
+  margin:1.5em 0;padding:.4em 0 .4em 1.4em;border-left:4px solid var(--mint);
+  font-family:var(--f-display);font-style:normal;font-size:1.15em;color:var(--text-strong);line-height:1.5;
+}
+.prose blockquote cite{display:block;margin-top:.5em;font-family:var(--f-body);font-size:.8em;font-style:normal;color:var(--text-muted);font-weight:var(--fw-semibold)}
+.prose blockquote cite::before{content:"— "}
+
+/* code */
+.prose code{font-family:var(--f-code);font-size:.88em;background:var(--mint-50);color:var(--forest-700);padding:.15em .45em;border-radius:7px;border:1px solid var(--line-mint)}
+.prose pre{background:var(--forest-900);color:#eafff6;font-family:var(--f-code);padding:1.1em 1.3em;border-radius:var(--r);overflow-x:auto;font-size:.86em;line-height:1.6}
+.prose pre code{background:none;border:none;color:inherit;padding:0}
+
+/* horizontal rule */
+.prose hr{border:none;height:1px;background:var(--line);margin:2.4em 0}
+.prose hr.v-dotted{height:0;border-top:2px dotted var(--line-mint);background:none}
+
+/* figures & images */
+.prose figure{margin:1.8em 0}
+.prose figure img,.prose > img{border-radius:var(--r);border:1px solid var(--line);width:100%;display:block}
+.prose figcaption{margin-top:.7em;font-size:.85em;color:var(--text-muted);text-align:center}
+
+/* tables */
+.prose table{width:100%;border-collapse:collapse;font-size:.94em;margin:1.6em 0}
+.prose thead th{font-family:var(--f-caps);font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.1em;color:var(--ink-faint);font-weight:var(--fw-semibold);text-align:left;padding:11px 14px;background:var(--mint-50);border-bottom:1px solid var(--line)}
+.prose tbody td{padding:11px 14px;border-bottom:1px solid var(--line-soft)}
+.prose tbody tr:last-child td{border-bottom:none}
+
+/* lead paragraph */
+.prose .lead{font-size:1.22em;line-height:1.55;color:var(--text-muted)}
+
+/* ---------- CALLOUT (clinical note / key point / warning) ---------- */
+.callout{display:flex;gap:14px;padding:18px 20px;border-radius:var(--r);margin:1.6em 0;border:1px solid var(--line-mint);background:var(--mint-50)}
+.callout-ico{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface-card);border:1px solid var(--line-mint);color:var(--forest)}
+.callout-ico .v-icon{width:19px;height:19px}
+.callout-body{flex:1;min-width:0}
+.callout-title{font-weight:var(--fw-bold);color:var(--text-strong);font-size:.95rem;margin-bottom:3px;letter-spacing:-.01em}
+.callout-body > p{margin:0;font-size:.95rem;line-height:1.6;color:var(--text-body)}
+.callout.tone-info{background:var(--sky);border-color:var(--info-line)}
+.callout.tone-info .callout-ico{color:var(--info-ink);border-color:var(--info-line)}
+.callout.tone-info .callout-title{color:var(--info-ink)}
+.callout.tone-warn{background:var(--butter);border-color:var(--warn-line)}
+.callout.tone-warn .callout-ico{color:var(--warn-ink);border-color:var(--warn-line)}
+.callout.tone-warn .callout-title{color:var(--warn-ink)}
+.callout.tone-danger{background:var(--danger-soft);border-color:var(--danger-line)}
+.callout.tone-danger .callout-ico{color:var(--danger-ink);border-color:var(--danger-line)}
+.callout.tone-danger .callout-title{color:var(--danger-ink)}
+
+/* high-yield / key-term inline chips */
+.key-term{background:var(--mint-100);color:var(--forest-700);border-bottom:2px solid var(--mint);padding:.05em .25em;border-radius:4px 4px 0 0;font-weight:var(--fw-medium);cursor:help}
+.hy-tag{display:inline-flex;align-items:center;gap:.4em;background:var(--butter);color:var(--warn-ink);font-family:var(--f-caps);font-size:var(--fs-micro);font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.25em .6em;border-radius:var(--r-pill);vertical-align:middle}

@@ -1,0 +1,33 @@
+.year-main-container {
+  .year-container {
+    padding: 24px;
+    background-color: var(--secondaryBackgroundColor);
+    height: calc(100vh - 108px);
+  }
+  .second-header-right-container {
+    display: none !important;
+  }
+  .second-header {
+    display: none;
+  }
+}
+@media (max-width: 920px) {
+  .year-main-container {
+    .second-header {
+      padding: 24px;
+      display: flex !important;
+    }
+  }
+}
+@media (max-width: 768px) {
+  .year-main-container {
+    .year-container {
+      height: calc(100vh - 126px);
+      flex-direction: column;
+    }
+
+    .mobile-view-btn-container {
+      display: none;
+    }
+  }
+}

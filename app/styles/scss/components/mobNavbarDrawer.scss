@@ -1,0 +1,50 @@
+.MuiDrawer-root {
+  display: block !important;
+  width: 20%;
+  z-index: 900 !important;
+  // .navbar-container {
+  //   display: block !important;
+  //   width: 224px;
+  //   .navbar-collapse {
+  //     display: none !important;
+  //   }
+  // }
+  .navbar-container {
+    width: 241px;
+    display: block !important;
+    .accordian {
+      pointer-events: auto !important;
+    }
+    .navbar-header {
+      .medsy-log-name {
+        display: block !important;
+      }
+    }
+    .navbar-body {
+      display: block !important;
+      .navbar-body-cont {
+        display: block !important;
+        .main-learn-cont {
+          a,
+          p {
+            display: flex !important;
+            gap: 8px !important;
+          }
+        }
+        .accordian-details-container {
+          display: block !important;
+        }
+
+        .expand_more-icon {
+          display: block !important;
+        }
+      }
+    }
+    .navbar-collapse {
+      display: none;
+    }
+  }
+}
+.MuiDrawer-paper {
+  background-color: transparent !important;
+}

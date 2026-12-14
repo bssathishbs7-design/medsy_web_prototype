@@ -1,0 +1,125 @@
+.mob-header {
+  padding: 16px;
+  height: 64px;
+  background-color: var(--primaryBackgroundColor);
+  .go-to-app-btn {
+    button {
+      background-color: var(--commonContainerBackground);
+      border: 1px solid var(--primaryButtonTextColor);
+      color: var(--primaryButtonTextColor);
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.1px;
+      border-radius: 8px;
+      width: fit-content;
+      padding: 6px 12px;
+    }
+  }
+
+  .mob-header-icons-container {
+    height: 29px;
+  }
+
+  .mob-search-input-container {
+    width: 56vw;
+    margin-right: 16px;
+    position: relative;
+
+    input {
+      width: 90%;
+      height: 29px;
+      margin: 0 0 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--secondaryTextColor);
+      padding: 3px 10px;
+    }
+
+    input[type="text"]:focus {
+      border: 1px solid var(--secondaryBorderColor) !important;
+      outline: none;
+    }
+
+    .search-container {
+      border: 1px solid var(--primaryBorderColor);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      border-radius: 8px;
+      height: 34px;
+      padding: 8px 12px 8px 12px;
+      input {
+        background-color: var(--commonContainerBackground);
+        color: var(--commonBlackTextColor);
+        outline: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        // height: 18px;
+        width: 90%;
+      }
+    }
+    .search-input {
+      border: none;
+      outline: none;
+      font-size: 14px;
+      color: #333;
+      background: transparent;
+      flex: 1;
+    }
+
+    .search-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 10px;
+      margin-top: 4px;
+      width: 100%;
+      background: var(--commonContainerBackground);
+      border-radius: 8px;
+      box-shadow: 0px 1px 4px 0px #0c0c0d0d;
+      border: 1px solid var(--primaryBorderColor);
+      z-index: 10;
+      max-height: 45vh;
+      overflow: auto;
+    }
+    .search-item {
+      padding: 5px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .search-title {
+      font-weight: 500;
+      color: var(--searchDataTitleTextColor);
+      font-size: 12px;
+      line-height: 100%;
+    }
+    .search-subtitle {
+      font-size: 10px;
+      color: var(--searchDataSubtopicTextColor);
+      margin-top: 2px;
+      font-weight: 500;
+      line-height: 100%;
+    }
+    .no-data {
+      text-align: center;
+      color: var(--searchDataSubtopicTextColor);
+      font-size: 14px;
+    }
+  }
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .close-search-btn {
+    position: absolute;
+    right: -29px;
+    cursor: pointer;
+  }
+}

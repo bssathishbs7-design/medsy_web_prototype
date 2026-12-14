@@ -1,0 +1,162 @@
+.marketing-mobile-testimonials-container {
+  padding: 18px 25px 60px;
+  // overflow: auto;
+  // height: calc(100vh - 70px);
+
+  .testimonial-badge {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 13px;
+
+    .testimonial-badge-text {
+      display: inline-flex;
+      height: 32px;
+      padding: 10px;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      border-radius: 50px;
+      border: 1px solid #e5e3ff;
+      background: #f7f6ff;
+      color: #5c52cd;
+      text-align: center;
+      font-family: Inter;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: normal;
+    }
+  }
+
+  .quote-icon {
+    display: flex;
+    gap: 4px;
+    padding: 7px 0px;
+  }
+
+  .testimonial-card-wrapper {
+    display: flex;
+    padding: 10px 13px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 5px;
+    border-radius: 10px;
+    border: 1px solid #acfadb;
+    background: #f6fffb;
+    margin-bottom: 9px;
+
+    .testimonial-heading {
+      color: #000;
+      font-family: Inter;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+
+      span {
+        color: #0e6844;
+        font-family: Inter;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: normal;
+      }
+    }
+
+    .testimonial-subheading {
+      color: #000;
+      font-family: Inter;
+      font-size: 13px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+    }
+  }
+
+  .testimonial-card {
+    position: relative;
+    border-radius: 15px;
+    border: 1px solid #f3f3f3;
+    background: #fff;
+    display: flex;
+    padding: 10px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px;
+    margin-bottom: 12px;
+  }
+
+  .stars {
+    padding: 3.5px 0;
+  }
+
+  .avatar {
+    width: 49px;
+    height: 49px;
+  }
+
+  .testimonial-text {
+    color: #212529;
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 20px;
+    padding: 4.5px 5px;
+  }
+
+  .testimonial-profile {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+
+    .student-name {
+      color: #212529;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 20px;
+    }
+
+    .student-year,
+    .student-college {
+      color: #212529;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 20px;
+    }
+  }
+
+  .left-arrow,
+  .right-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50px;
+    border: 1px solid #cfcfcf;
+    background: #fff;
+    display: flex;
+    width: 30px;
+    height: 30px;
+    padding: 6px 8px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+  }
+
+  .left-arrow {
+    left: -15px;
+  }
+
+  .right-arrow {
+    right: -15px;
+  }
+}

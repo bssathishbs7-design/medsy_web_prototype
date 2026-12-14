@@ -1,0 +1,28 @@
+.mcq-success-modal-container {
+  justify-content: center;
+  .mcq-completion-popup-container {
+    width: 25%;
+    flex-direction: column;
+    justify-content: center;
+    background-color: var(--commonContainerBackground);
+    padding: 64px 64px 64px 64px;
+    border-radius: 8px;
+    gap: 26px;
+
+    .mcq-completion-text {
+      font-size: 16px;
+      text-align: center;
+      text-transform: capitalize;
+      color: var(--commonBlackTextColor);
+      font-weight: 500;
+      line-height: 24px;
+      letter-spacing: 0.150000006px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .mcq-completion-popup-container {
+    width: 70% !important;
+  }
+}

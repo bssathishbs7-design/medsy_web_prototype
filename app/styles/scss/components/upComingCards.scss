@@ -1,0 +1,39 @@
+.upcoming-cards-main-container {
+  width: 60.26%;
+  // height: calc(100vh - 447px);
+  padding-right: 5px;
+  .upcoming-cards-title {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.15px;
+    color: var(--cardTitleColor);
+  }
+  .upcoming-cards-container {
+    overflow-y: auto;
+    max-height: calc(100vh - 471px);
+  }
+  .view-all-btn-container {
+    border: 1px solid var(--primaryButtonTextColor);
+    border-radius: 8px;
+    padding: 8px 12px;
+    width: 95px;
+    height: 34px;
+    gap: 7px;
+    .view-all-btn {
+      outline: none;
+      background-color: var(--primaryBackgroundColor);
+      border: none;
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 18px;
+      letter-spacing: 0%;
+      color: var(--primaryButtonTextColor);
+    }
+    &:hover {
+      border: 1px solid var(--primaryButtonTextColor);
+      transform: scale(1.01);
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    }
+  }
+}

@@ -1,0 +1,90 @@
+.progression-score-main {
+  width: 49.2%;
+  //   height: calc(100vh - 476px);
+  height: 424px;
+  .progression-score-header {
+    .progression-score-header-text {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.25px;
+      text-align: left;
+      color: var(--blackTextColor);
+    }
+  }
+  .progression-score-body {
+    width: 100%;
+    // height: calc(100vh - 500px);
+    height: 400px;
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    background-color: var(--primaryBackgroundColor);
+    padding: 16px;
+    .progression-score-body-bottom {
+      position: relative;
+      .doughnut-chart {
+        width: 100% !important;
+        height: 340px !important;
+      }
+      .progression-score-container {
+        position: absolute;
+        top: 60%;
+        left: 50%;
+        transform: translate(-50%, -50%) !important;
+        text-align: center;
+        z-index: 100;
+        .progression-your-score-text {
+          font-weight: 500;
+          font-size: 16px;
+          color: var(--primaryButtonTextColor);
+        }
+        .progression-your-mark-text {
+          font-weight: 600;
+          font-size: 50px;
+          color: var(--primaryButtonTextColor);
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 390px) {
+  .progression-score-container {
+    position: absolute !important;
+    top: 60% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    text-align: center !important;
+    z-index: 100;
+    .progression-your-score-text {
+      font-weight: 500;
+      font-size: 14px !important;
+      color: var(--primaryButtonTextColor);
+    }
+    .progression-your-mark-text {
+      font-weight: 600;
+      font-size: 25px !important;
+      color: var(--primaryButtonTextColor);
+    }
+  }
+}
+@media (max-width: 768px) and (min-width: 390px) {
+  .progression-score-container {
+    position: absolute !important;
+    top: 60% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    text-align: center !important;
+    z-index: 100;
+    .progression-your-score-text {
+      font-weight: 500;
+      font-size: 20px !important;
+      color: var(--primaryButtonTextColor);
+    }
+    .progression-your-mark-text {
+      font-weight: 600;
+      font-size: 30px !important;
+      color: var(--primaryButtonTextColor);
+    }
+  }
+}

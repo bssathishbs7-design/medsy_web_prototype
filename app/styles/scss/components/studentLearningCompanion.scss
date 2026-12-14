@@ -1,0 +1,551 @@
+.learning-companion {
+  // min-height: 100vh;
+  margin-bottom: 61px;
+
+  .lc-header {
+    background: var(--background-color);
+    padding: 2.5rem 1.5rem;
+
+    @media (min-width: 768px) {
+      padding: 0 14.5% 0 14.5%;
+    }
+
+    .lc-header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      .lc-header-title {
+        color: var(--headerNormalTabColor);
+        text-align: center;
+        font-size: 40px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 46px;
+        position: relative;
+
+        .compansion-text-underline-image {
+          position: absolute;
+          top: 95px;
+          left: 72px;
+        }
+
+        @media (min-width: 768px) {
+          font-size: 2.75rem;
+        }
+
+        .lc-header-highlight {
+          background: linear-gradient(90deg, #69e8b5 0%, #00c274 100%);
+          background-clip: text;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          font-size: 40px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: 46px;
+        }
+      }
+
+      .lc-header-subtitle {
+        color: var(--primaryBlackTextColor);
+        text-align: center;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+        max-width: 620px;
+        text-wrap: wrap;
+        text-align: center;
+        padding: 22px 0 36px 0;
+
+        @media (min-width: 768px) {
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+
+  // Main Content Area
+  .lc-main {
+    display: flex;
+    max-width: 1060px;
+    margin: 0 auto;
+    gap: 0;
+
+    // Sidebar (Desktop Only)
+    .lc-sidebar {
+      display: none;
+
+      @media (min-width: 1024px) {
+        display: flex;
+        width: 227px;
+        background: var(--background-color);
+        position: sticky;
+        top: 0;
+        // height: 100vh;
+        overflow-y: auto;
+      }
+
+      .lc-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px 14px;
+        border-radius: 10px;
+        background: linear-gradient(169deg, #cbffff -20.03%, #fff 76.74%);
+
+        .lc-nav-item {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          padding: 9.5px 14px;
+          border: none;
+          border-radius: 5px;
+          background: var(--coursePageBorder);
+          color: var(--normla-instituion-btn-color);
+          font-size: 0.875rem;
+          font-weight: 500;
+          text-align: left;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          min-width: 200px;
+          max-width: 200px;
+
+          &.active {
+            border-radius: 5px;
+            background: var(--compansion-active-btn-color);
+            color: var(--background-color);
+
+            .lc-nav-text {
+              color: var(--background-color);
+            }
+          }
+
+          .lc-nav-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            transition: transform 0.2s ease;
+          }
+
+          .lc-nav-text {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--normla-instituion-btn-color);
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: normal;
+          }
+        }
+      }
+    }
+
+    // Content Area
+    .lc-content {
+      flex: 1;
+      padding: 0px 30px;
+
+      @media (min-width: 768px) {
+        padding: 0px 30px;
+      }
+
+      // Desktop View
+      .lc-desktop-view {
+        display: none;
+
+        @media (min-width: 1024px) {
+          display: block;
+          border-radius: 10px;
+          background: linear-gradient(146deg, #fff -4.01%, #e4fcfc 127.32%);
+        }
+
+        .lc-card {
+          border-radius: 12px;
+          overflow: hidden;
+          animation: fadeIn 0.3s ease;
+
+          @keyframes fadeIn {
+            from {
+              opacity: 0;
+              transform: translateY(20px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          .lc-card-header {
+            padding: 35px 135px 30px 30px;
+
+            .lc-card-title {
+              font-size: 1.75rem;
+              font-weight: 700;
+              color: #10b8b8;
+              margin: 0;
+              line-height: 1.3;
+            }
+          }
+
+          .lc-card-body {
+            padding: 0 26px 21px 30px;
+
+            .skill-card-container {
+              display: flex;
+              flex-wrap: wrap;
+              row-gap: 8px;
+              column-gap: 12px;
+              padding: 8.5px 25px 8.5px 12px;
+
+              .mastry-content {
+                color: var(--primaryBlackTextColor);
+                text-align: justify;
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: normal;
+                line-height: 22px;
+                margin-top: 11px;
+              }
+
+              .skill-card {
+                position: relative;
+                display: flex;
+                align-items: center;
+                gap: 0px;
+                padding: 12px 8.5px;
+                border-radius: 10px;
+                border: 2px solid;
+                max-width: 325px;
+                min-width: 325px;
+                height: 33px;
+                font-family: "Inter", sans-serif;
+                font-size: 14px;
+                color: #0d0d0d;
+
+                backdrop-filter: blur(6px);
+                overflow: hidden;
+              }
+
+              .skill-icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                color: #fff;
+                font-size: 12px;
+              }
+
+              .skill-title {
+                text-align: justify;
+                font-size: 12px;
+                font-style: normal;
+                font-weight: 700;
+                line-height: normal;
+                white-space: nowrap;
+                padding-left: 12px;
+              }
+
+              .skill-sub {
+                margin-left: 4px;
+                color: var(--primaryBlackTextColor);
+                font-size: 12px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: normal;
+              }
+
+              .skill-score {
+                background: #ffb84d;
+                color: #fff;
+                padding: 3px 6px;
+                border-radius: 6px;
+                font-size: 11px;
+                font-weight: 600;
+                margin-left: 8px;
+              }
+            }
+
+            .lc-card-description {
+              color: var(--primaryBlackTextColor);
+              text-align: justify;
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 400;
+              line-height: normal;
+              margin-bottom: 54px;
+              max-width: 660px;
+              line-height: 1.7;
+            }
+
+            .lc-card-image-wrapper {
+              // overflow: hidden;
+              // margin-bottom: 21px;
+              // box-shadow: 0 18px 25px 0 rgba(153, 224, 224, 0.5);
+              overflow: hidden;
+              margin-bottom: 21px;
+              box-shadow: 0 18px 25px 0 rgb(0 183 183 / 64%);
+              border-radius: 11px;
+
+              img {
+                width: 100%;
+                height: 100%;
+              }
+
+              .lc-card-image {
+                width: 100%;
+                height: auto;
+                display: block;
+                transition: transform 0.3s ease;
+              }
+            }
+          }
+        }
+      }
+
+      // Mobile Accordion View
+      .lc-mobile-view {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        @media (min-width: 1024px) {
+          display: none;
+        }
+
+        .lc-accordion-item {
+          border-radius: 5px;
+          overflow: hidden;
+          transition: all 0.3s ease;
+
+          .lc-accordion-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9.5px 15px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 5px;
+            background: var(--coursePageBorder);
+
+            .lc-accordion-header-content {
+              display: flex;
+              align-items: center;
+              gap: 5px;
+              flex: 1;
+
+              .lc-accordion-icon {
+                font-size: 1.5rem;
+                flex-shrink: 0;
+              }
+
+              .lc-accordion-title {
+                color: var(--normla-instituion-btn-color);
+                text-align: center;
+                font-size: 12px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: normal;
+              }
+            }
+          }
+
+          &.active .lc-accordion-header {
+            border-radius: 5px;
+            background: var(--compansion-active-btn-color);
+
+            .lc-accordion-title {
+              color: var(--background-color);
+            }
+          }
+
+          .lc-accordion-content {
+            padding: 33px 11px 26px 11px;
+            animation: expandDown 0.3s ease;
+            border-radius: 10px;
+            background: linear-gradient(147deg, #fff 16.74%, #ddfcfc 96.96%);
+
+            @keyframes expandDown {
+              from {
+                opacity: 0;
+                transform: translateY(-10px);
+              }
+              to {
+                opacity: 1;
+                transform: translateY(0);
+              }
+            }
+
+            .lc-accordion-heading {
+              color: var(--compansion-active-btn-color);
+              font-size: 24px;
+              font-style: normal;
+              font-weight: 700;
+              line-height: 30px;
+              padding: 7px 7px 17px 7px;
+            }
+
+            .skill-card-container {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px;
+              padding: 12px 0px 0px 0px;
+
+              .mastry-content {
+                color: var(--primaryBlackTextColor);
+                text-align: justify;
+                font-size: 12px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: normal;
+                line-height: 17px;
+                margin-top: 10px;
+              }
+
+              .skill-card {
+                position: relative;
+                display: flex;
+                align-items: center;
+                gap: 0px;
+                padding: 12px 8.5px;
+                border-radius: 10px;
+                border: 2px solid;
+                max-width: 100%;
+                min-width: 100%;
+                height: 33px;
+                font-family: "Inter", sans-serif;
+                font-size: 14px;
+                color: #0d0d0d;
+
+                backdrop-filter: blur(6px);
+                overflow: hidden;
+              }
+
+              .skill-icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                color: #fff;
+                font-size: 12px;
+              }
+
+              .skill-title {
+                text-align: justify;
+                font-size: 12px;
+                font-style: normal;
+                font-weight: 700;
+                line-height: normal;
+                white-space: nowrap;
+                padding-left: 12px;
+              }
+
+              .skill-sub {
+                margin-left: 4px;
+                color: var(--primaryBlackTextColor);
+                font-size: 12px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: normal;
+              }
+            }
+
+            .lc-accordion-description {
+              color: var(--primaryBlackTextColor);
+              text-align: justify;
+              font-size: 12px;
+              font-style: normal;
+              font-weight: 400;
+              line-height: 1.7;
+              padding: 17px 7px 18px 7px;
+            }
+
+            .lc-accordion-image-wrapper {
+              overflow: hidden;
+              box-shadow: 0 18px 25px 0 rgba(153, 224, 224, 0.5);
+
+              img {
+                min-height: 173px;
+                width: 100%;
+              }
+
+              .lc-accordion-image {
+                width: 100%;
+                height: auto;
+                display: block;
+                transition: transform 0.3s ease;
+
+                &:hover {
+                  transform: scale(1.02);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+button {
+  font-family: inherit;
+  outline: none;
+
+  &:focus-visible {
+    outline: 2px solid #00bfa5;
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 768px) {
+  .learning-companion {
+    margin-bottom: 65px;
+
+    .lc-header {
+      padding: 10px 25px;
+
+      .lc-header-container {
+        .lc-header-title {
+          color: var(--primaryBlackTextColor);
+          text-align: center;
+          font-size: 34px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: 39px;
+          padding: 0 10px;
+
+          .lc-header-highlight {
+            background: linear-gradient(90deg, #69e8b5 0%, #00c274 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 34px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 39px;
+          }
+
+          .compansion-text-underline-image {
+            position: absolute;
+            top: 156px;
+            left: 62px;
+          }
+        }
+
+        .lc-header-subtitle {
+          padding: 21px 22px 26px 22px !important;
+        }
+      }
+    }
+  }
+}

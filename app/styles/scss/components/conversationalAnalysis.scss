@@ -1,0 +1,173 @@
+.conversational-analysis-container {
+  background-color: var(--commonContainerBackground);
+  // padding: 16px;
+  border-radius: 8px;
+  border-right-width: 1px;
+  // box-shadow: 0px 1px 3px 0px var(--imagesContainerShadow1),
+  //   0px 5px 5px 0px var(--imagesContainerShadow2),
+  //   0px 11px 7px 0px var(--imagesContainerShadow3),
+  //   0px 20px 8px 0px var(--imagesContainerShadow4),
+  //   0px 32px 9px 0px var(--imagesContainerShadow5);
+  .conversational-analysis-get-more-btn {
+    border-radius: 8px;
+    border-width: 1px;
+    padding: 8px;
+    font-size: 12px;
+    color: var(--primaryButtonTextColor);
+    border: 1px solid var(--primaryButtonTextColor);
+    background-color: var(--primaryBackgroundColor);
+    width: fit-content;
+  }
+  .conversation-history-container-help-btn {
+    border-radius: 8px;
+    border-width: 1px;
+    padding: 8px;
+    font-size: 12px;
+    color: var(--primaryButtonTextColor);
+    border: 1px solid var(--primaryButtonTextColor);
+    background-color: var(--commonContainerBackground);
+  }
+  .conversational-analysis-container-crt-answer {
+    padding: 24px;
+    // background-color: var(--conversationUserBackGroundColor);
+    border-radius: 8px;
+    text-wrap: wrap;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    letter-spacing: -0.02em;
+    .conversational-analysis-container-crt-answer-text {
+      font-weight: 500;
+      text-wrap: wrap;
+      strong {
+        text-wrap: wrap;
+      }
+    }
+  }
+  .result-container {
+    display: flex;
+    align-self: flex-start;
+    padding: 24px;
+    border-radius: 8px;
+    background-color: var(--primaryBackgroundColor);
+    box-shadow: 0px 1px 3px 0px var(--lessonNotesCardShadow1),
+      0px 5px 5px 0px var(--lessonNotesCardShadow2),
+      0px 11px 7px 0px var(--lessonNotesCardShadow3),
+      0px 20px 8px 0px var(--lessonNotesCardShadow4),
+      0px 32px 9px 0px var(--imagesContainerShadow5);
+    p {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 21px;
+      letter-spacing: -2%;
+      color: var(--lessonNotesTextColor);
+    }
+    .improve-weak-areas-btn {
+      padding: 8px 16px 8px 16px;
+      border-radius: 8px;
+      background-color: var(--commonContainerBackground);
+      border: 1px solid var(--primaryButtonTextColor);
+      width: fit-content;
+
+      button {
+        outline: none;
+        border: none;
+        color: var(--primaryButtonTextColor);
+        background-color: var(--commonContainerBackground);
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0.1px;
+      }
+    }
+  }
+  .conversational-analysis-container-title {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.5px;
+    color: var(--primaryButtonTextColor);
+  }
+  .conversational-analysis-container-question {
+    color: var(--fillInTheBlanksQuestionColor);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.15px;
+  }
+
+  .conversational-analysis-container-hint {
+    height: 72px;
+    border-radius: 8px;
+    gap: 8px;
+    border-width: 1px;
+    padding-top: 12px;
+    padding-right: 16px;
+    padding-bottom: 12px;
+    padding-left: 16px;
+    background-color: var(--conversationalAnalysisHintBackGroundColor);
+    border: 1px solid var(--collapseBorderColor);
+  }
+  .conversational-analysis-container-answer {
+    height: 52px;
+    border-radius: 8px;
+    border-width: 1px;
+    padding-top: 8px;
+    padding-right: 16px;
+    padding-bottom: 8px;
+    padding-left: 16px;
+    background-color: var(--commonContainerBackground);
+    border: 1px solid var(--primaryBorderColor);
+
+    input {
+      outline: none;
+      border: none;
+      width: 100%;
+      background-color: var(--commonContainerBackground);
+      color: var(--secondHeaderButtonTextColor);
+    }
+  }
+
+  .conversational-analysis-container-help-btn {
+    border-radius: 8px;
+    border-width: 1px;
+    padding: 8px;
+    font-size: 12px;
+    color: var(--primaryButtonTextColor);
+    border: 1px solid var(--primaryButtonTextColor);
+    background-color: var(--commonContainerBackground);
+  }
+}
+
+.reasoning-category-container {
+  width: fit-content;
+  display: flex;
+  justify-content: end;
+  margin-left: auto;
+
+  .category-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 2.5px 16px 2.5px 8px;
+    border-radius: 20px;
+
+    .question-category {
+      color: var(--category-text-color);
+      font-size: 15px;
+      font-weight: 500;
+    }
+  }
+}
+
+.critical_thinking-category-wrapper {
+  background-color: var(--light-sandle-color);
+}
+
+@media (max-width: 500px) {
+  .question-category {
+    max-width: 50px;
+    overflow: hidden;
+  }
+}

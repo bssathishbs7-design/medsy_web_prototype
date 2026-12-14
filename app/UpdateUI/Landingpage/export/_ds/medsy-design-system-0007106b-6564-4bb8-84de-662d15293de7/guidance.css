@@ -1,0 +1,146 @@
+/* ============================================================
+   MEDSY — GUIDANCE
+   On-screen help & onboarding: popovers/popups, inline help tips,
+   product walkthroughs (spotlight tours), briefings and a fixed
+   help launcher. Token-driven, springy, reduced-motion safe.
+   ============================================================ */
+
+/* ---------- POPOVER / POPUP ---------- */
+.gd-pop-wrap{position:relative;display:inline-block}
+.gd-pop{position:absolute;z-index:60;min-width:240px;max-width:320px;background:var(--surface-card);border:1px solid var(--line);
+  border-radius:var(--r);box-shadow:var(--shadow-lg);padding:18px;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);
+  transform-origin:top center;pointer-events:none;transition: opacity var(--dur-control) var(--ease-spring),transform var(--dur-control) var(--ease-spring),visibility 0s linear var(--dur-control)}
+.gd-pop.open{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition: opacity var(--dur-control) var(--ease-spring),transform var(--dur-control) var(--ease-spring),visibility 0s}
+.gd-pop.place-bottom{top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(-6px) scale(.97)}
+.gd-pop.place-bottom.open{transform:translateX(-50%)}
+.gd-pop.place-top{bottom:calc(100% + 12px);left:50%;transform-origin:bottom center;transform:translateX(-50%) translateY(6px) scale(.97)}
+.gd-pop.place-top.open{transform:translateX(-50%)}
+.gd-pop-arrow{position:absolute;width:12px;height:12px;background:var(--surface-card);border:1px solid var(--line);transform:rotate(45deg)}
+.gd-pop.place-bottom .gd-pop-arrow{top:-7px;left:50%;margin-left:-6px;border-right:none;border-bottom:none}
+.gd-pop.place-top .gd-pop-arrow{bottom:-7px;left:50%;margin-left:-6px;border-left:none;border-top:none}
+.gd-pop-title{font-weight:var(--fw-bold);color:var(--text-strong);font-size:.98rem;letter-spacing:-.01em;margin-bottom:5px;display:flex;align-items:center;gap:8px}
+.gd-pop-title .v-icon{width:17px;height:17px;color:var(--forest)}
+.gd-pop-body{font-size:.9rem;line-height:1.55;color:var(--text-muted)}
+.gd-pop-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+
+/* ---------- HOVER CARD (hover/focus popover, interactive) ---------- */
+.gd-hc-wrap{position:relative;display:inline-block}
+.gd-hc-trigger{display:inline-flex;cursor:default}
+.gd-hc{position:absolute;z-index:62;width:300px;max-width:min(340px,90vw);background:var(--surface-card);border:1px solid var(--line);
+  border-radius:var(--r-lg);box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);
+  transform-origin:top center;pointer-events:none;transition: opacity var(--dur-control) var(--ease-spring),transform var(--dur-control) var(--ease-spring),visibility 0s linear var(--dur-control)}
+.gd-hc.open{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition: opacity var(--dur-control) var(--ease-spring),transform var(--dur-control) var(--ease-spring),visibility 0s}
+.gd-hc.place-bottom{top:calc(100% + 13px);left:50%;transform:translateX(-50%) translateY(-6px) scale(.98)}
+.gd-hc.place-bottom.open{transform:translateX(-50%)}
+.gd-hc.place-top{bottom:calc(100% + 13px);left:50%;transform-origin:bottom center;transform:translateX(-50%) translateY(6px) scale(.98)}
+.gd-hc.place-top.open{transform:translateX(-50%)}
+/* invisible hover-bridge so the cursor can travel trigger→panel without closing */
+.gd-hc::before{content:"";position:absolute;left:0;right:0;height:15px}
+.gd-hc.place-bottom::before{top:-15px}
+.gd-hc.place-top::before{bottom:-15px}
+.gd-hc-arrow{position:absolute;width:12px;height:12px;background:var(--surface-card);border:1px solid var(--line);transform:rotate(45deg)}
+.gd-hc.place-bottom .gd-hc-arrow{top:-7px;left:50%;margin-left:-6px;border-right:none;border-bottom:none}
+.gd-hc.place-top .gd-hc-arrow{bottom:-7px;left:50%;margin-left:-6px;border-left:none;border-top:none}
+.gd-hc-head{display:flex;align-items:center;gap:12px;padding:16px 18px 12px}
+.gd-hc-avatar{flex:none;width:42px;height:42px;border-radius:50%;background:var(--grad-primary);color:#fff;display:grid;place-items:center;font-weight:var(--fw-bold);box-shadow:var(--shadow-xs);overflow:hidden}
+.gd-hc-avatar img{width:100%;height:100%;object-fit:cover}
+.gd-hc-avatar .v-icon{width:22px;height:22px}
+.gd-hc-titles{min-width:0;flex:1}
+.gd-hc-title{font-weight:var(--fw-bold);color:var(--text-strong);font-size:1rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gd-hc-sub{font-size:.82rem;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gd-hc-body{padding:0 18px 14px;font-size:.9rem;line-height:1.55;color:var(--text-muted)}
+.gd-hc-body > * + *{margin-top:12px}
+.gd-hc-divide{border-top:1px solid var(--line-soft);margin:0}
+.gd-hc-stats{display:flex;gap:18px;padding:12px 18px}
+.gd-hc-stat .v{font-family:var(--f-display);font-weight:800;font-size:1.05rem;color:var(--text-strong);line-height:1}
+.gd-hc-stat .k{font-size:.7rem;color:var(--ink-faint);margin-top:2px}
+.gd-hc-field{padding:0 18px 14px}
+.gd-hc-foot{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line-soft)}
+.gd-hc-foot.end{justify-content:flex-end}
+
+@media (prefers-reduced-motion: reduce){ .gd-hc{transition: none!important} }
+
+/* ---------- HELP TIP (? trigger) ---------- */
+/* stays a 20px dot inline with the text it annotates; the ::after band brings the
+   pointer target up to 24px without changing a single rendered pixel. */
+.gd-help-btn::after{content:'';position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%)}
+.gd-help-btn{position:relative;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-mint);background:var(--mint-50);
+  color:var(--forest);font-size:.72rem;font-weight:800;font-family:var(--f-body);display:inline-grid;place-items:center;
+  cursor:pointer;vertical-align:middle;line-height:1;padding:0;transition: var(--dur-hover) var(--ease-standard)}
+.gd-help-btn:hover{background:var(--mint-100);border-color:var(--forest);transform:translateY(-1px)}
+.gd-help-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--focus-ring)}
+
+/* ---------- WALKTHROUGH (spotlight tour) ---------- */
+.gd-tour-scrim{position:fixed;inset:0;z-index:9000;background:rgba(6,58,40,.45);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.gd-tour-scrim.centered{display:grid;place-items:center;padding:24px}
+.gd-spot{position:fixed;z-index:9001;border-radius:14px;box-shadow:0 0 0 9999px rgba(6,58,40,.55);pointer-events:none;
+  transition: all var(--dur-overlay) var(--ease-emphasized)}
+.gd-coach{position:fixed;z-index:9002;width:min(340px,calc(100vw - 32px));background:var(--surface-card);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-lg);padding:22px;transition: all var(--dur-overlay) var(--ease-emphasized)}
+.gd-tour-scrim.centered .gd-coach{position:relative;transform:none}
+.gd-coach-step{font-family:var(--f-caps);font-size:var(--fs-micro);letter-spacing:.12em;text-transform:uppercase;color:var(--forest);margin-bottom:8px}
+.gd-coach-title{font-family:var(--f-display);font-weight:var(--fw-bold);font-size:1.2rem;letter-spacing:-.02em;color:var(--text-strong);margin-bottom:7px}
+.gd-coach-body{font-size:.95rem;line-height:1.6;color:var(--text-muted)}
+.gd-coach-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.gd-dots{display:flex;gap:6px}
+.gd-dot{width:7px;height:7px;border-radius:50%;background:var(--mint-200);transition: var(--dur-control) var(--ease-spring)}
+.gd-dot.active{background:var(--forest);width:22px;border-radius:var(--r-pill)}
+.gd-coach-actions{display:flex;gap:8px}
+.gd-skip{position:absolute;top:16px;right:16px;border:none;background:none;color:var(--ink-faint);cursor:pointer;
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;transition: var(--dur-hover)}
+.gd-skip:hover{background:var(--mist);color:var(--text-strong)}
+.gd-skip svg{width:15px;height:15px}
+
+/* ---------- BRIEFING ---------- */
+.gd-brief{background:var(--surface-card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden;max-width:520px}
+.gd-brief-head{background:var(--grad-deep);color:#fff;padding:24px 26px;position:relative;overflow:hidden}
+.gd-brief-head .blob{position:absolute;width:200px;height:200px;border-radius:50%;background:var(--mint);filter:blur(70px);opacity:.3;top:-90px;right:-40px}
+.gd-brief-eyebrow{font-family:var(--f-caps);font-size:var(--fs-micro);letter-spacing:.16em;text-transform:uppercase;color:var(--mint);position:relative}
+.gd-brief-title{font-family:var(--f-display);font-weight:var(--fw-bold);font-size:1.4rem;letter-spacing:-.02em;margin:8px 0 0;position:relative}
+.gd-brief-body{padding:22px 26px}
+.gd-brief-intro{font-size:.97rem;line-height:1.6;color:var(--text-muted);margin:0 0 18px}
+.gd-brief-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.gd-brief-step{display:flex;gap:13px;align-items:flex-start}
+.gd-brief-num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--mint-100);border:1px solid var(--line-mint);
+  color:var(--forest);font-family:var(--f-display);font-weight:800;font-size:.85rem;display:grid;place-items:center}
+.gd-brief-step-title{font-weight:var(--fw-semibold);color:var(--text-strong);font-size:.95rem}
+.gd-brief-step-text{font-size:.88rem;color:var(--ink-soft);line-height:1.5;margin-top:2px}
+.gd-brief-foot{display:flex;justify-content:flex-end;gap:10px;padding:0 26px 24px}
+
+/* ---------- HELP LAUNCHER (fixed help tab) ---------- */
+.gd-launch{position:fixed;bottom:24px;right:24px;z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.gd-launch-btn{width:56px;height:56px;border-radius:50%;background:var(--grad-primary);color:#fff;border:none;cursor:pointer;
+  box-shadow:0 12px 30px -8px rgba(6,58,40,.5);display:grid;place-items:center;transition: transform var(--dur-overlay) var(--ease-spring)}
+.gd-launch-btn:hover{transform:translateY(-3px) scale(1.04)}
+.gd-launch-btn:focus-visible{outline:none;box-shadow:0 0 0 4px var(--focus-ring),0 12px 30px -8px rgba(6,58,40,.5)}
+.gd-launch-btn svg{width:26px;height:26px;transition: transform var(--dur-overlay) var(--ease-spring)}
+.gd-launch.open .gd-launch-btn svg{transform:rotate(90deg)}
+.gd-launch-panel{width:280px;background:var(--surface-card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);
+  overflow:hidden;opacity:0;visibility:hidden;transform:translateY(10px) scale(.96);transform-origin:bottom right;pointer-events:none;transition: opacity var(--dur-control) var(--ease-spring),transform var(--dur-control) var(--ease-spring),visibility 0s linear var(--dur-control)}
+.gd-launch.open .gd-launch-panel{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition: opacity var(--dur-control) var(--ease-spring),transform var(--dur-control) var(--ease-spring),visibility 0s}
+.gd-launch-head{padding:18px 18px 6px;font-family:var(--f-display);font-weight:var(--fw-bold);color:var(--text-strong);font-size:1.05rem}
+.gd-launch-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:12px 18px;font:inherit;font-size:.92rem;font-weight:var(--fw-medium);color:var(--ink);transition: background var(--dur-hover)}
+.gd-launch-item:hover{background:var(--mint-50);color:var(--forest)}
+.gd-launch-item .ico{flex:none;width:32px;height:32px;border-radius:9px;background:var(--mint-100);border:1px solid var(--line-mint);display:grid;place-items:center;color:var(--forest)}
+.gd-launch-item .ico .v-icon{width:16px;height:16px}
+.gd-launch-item .li-sub{display:block;font-size:.76rem;color:var(--ink-faint);font-weight:400;margin-top:1px}
+
+@media (prefers-reduced-motion: reduce){
+  .gd-pop,.gd-spot,.gd-coach,.gd-dot,.gd-launch-btn,.gd-launch-btn svg,.gd-launch-panel,.gd-help-btn{transition: none!important}
+}
+
+
+/* ============================================================
+   PRESS STATES — help, tour and launcher controls
+   Hover is not feedback on a touch screen, and a control that only
+   responds to hover feels dead under a finger. Every interactive
+   surface here answers a press with the same vocabulary the buttons
+   use: small controls sink (translateY(1px) scale(.97)), lifted
+   cards press back through their lift, and data cells dip in place.
+   Presses are instant by design — no transition — so the response
+   lands on touch-down rather than easing in after it.
+   ============================================================ */
+.gd-help-btn:active,.gd-launch-btn:active{transform:translateY(1px) scale(.94)}
+.gd-skip:active{transform:translateY(1px) scale(.97)}
+.gd-launch-item:active{transform:scale(.99);background:var(--mint-100)}

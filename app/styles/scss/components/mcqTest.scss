@@ -1,0 +1,107 @@
+.mcq-body-container {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  flex-direction: row;
+
+  .no-mcq-body-text-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60vh;
+
+    .no-mcq-body-text {
+      color: var(--commonBlackTextColor);
+      text-align: center;
+      white-space: nowrap;
+    }
+  }
+
+  .mcq-retake-btn {
+    border-radius: 8px;
+    border-width: 1px;
+    padding: 8px;
+    font-size: 16px;
+    color: var(--primaryButtonTextColor);
+    border: 1px solid var(--primaryButtonTextColor);
+    background-color: var(--primaryBackgroundColor);
+    width: fit-content;
+    margin-top: 10px;
+  }
+  .mcq-body-left-container {
+    width: 100%;
+  }
+  .mcq-body-right-container {
+    width: 31.57%;
+    padding: 8px;
+    background-color: var(--primaryBackgroundColor);
+  }
+  .mcq-donet-chart {
+    width: 100% !important;
+    height: 400px !important;
+  }
+  .mcq-score-container {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    // text-align: center;
+    transform: translate(-50%, -50%);
+    align-items: center;
+    z-index: 100;
+    .mcq-your-score-text {
+      font-weight: 500;
+      font-size: 16px;
+      color: var(--primaryButtonTextColor);
+    }
+    .mcq-your-mark-text {
+      font-weight: 600;
+      font-size: 50px;
+      color: var(--primaryButtonTextColor);
+    }
+  }
+}
+@media (max-width: 768px) {
+  .mcq-retake-btn {
+    border-radius: 8px;
+    border-width: 1px;
+    padding: 8px;
+    font-size: 12px !important;
+    color: var(--primaryButtonTextColor);
+    border: 1px solid var(--primaryButtonTextColor);
+    background-color: var(--primaryBackgroundColor);
+    width: fit-content;
+    margin-top: 10px;
+  }
+  .mcq-your-score-text {
+    font-weight: 500;
+    font-size: 12px !important;
+    color: var(--primaryButtonTextColor);
+  }
+  .mcq-your-mark-text {
+    font-weight: 600;
+    font-size: 25px !important;
+    color: var(--primaryButtonTextColor);
+  }
+}
+
+// <div className='mcq-score-container'>
+// <span className=''>Your Score</span>
+// <span className=''>95% </span>
+// </div>
+
+/* McqTextSize */
+.mcq-text-size { --lesson-font-adjust: 0rem; min-width: 0; width: 100%; }
+.mcq-text-size :is(.mcq-body-container, .mcq-body-left-container) { min-width: 0; }
+.mcq-text-size[data-text-size="1"] { --lesson-font-adjust: .125rem; }
+.mcq-text-size[data-text-size="2"] { --lesson-font-adjust: .25rem; }
+.mcq-text-size[data-text-size="-1"] { --lesson-font-adjust: -.125rem; }
+.mcq-text-size-controls { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: .875rem; }
+.mcq-text-size-controls button { min-width: 40px; min-height: 40px; padding: 6px; border: 1px solid var(--primaryBorderColor); border-radius: 8px; background: var(--commonContainerBackground); color: var(--primaryTextColor); font: inherit; font-weight: 600; cursor: pointer; }
+.mcq-text-size-controls button:disabled { opacity: .45; cursor: default; }
+.mcq-text-size-controls button:focus-visible { outline: 2px solid var(--primaryTextColor); outline-offset: 2px; }
+.mcq-text-size .mcq-practice .mcq-explanation-content,
+.mcq-text-size .mcq-practice .mcq-explanation-content :is(p, li) { font-size: calc(1rem + var(--lesson-font-adjust)); line-height: 1.6; overflow-wrap: anywhere; }
+.mcq-text-size .mcq-practice :is(.question, .answer .MuiTypography-root) { white-space: normal; text-wrap: wrap; }
+.mcq-text-size .mcq-practice .mcq-explanation-title { font-size: calc(1rem + var(--lesson-font-adjust)); }
+@media (max-width: 700px) { .mcq-text-size-controls button { min-width: 44px; min-height: 44px; } }

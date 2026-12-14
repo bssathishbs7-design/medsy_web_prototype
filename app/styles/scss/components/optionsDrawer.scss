@@ -1,0 +1,222 @@
+// .options-drawer-container {
+//   .second-header-btn-text {
+//     display: none;
+//   }
+//   .component-selection-icon {
+//     display: block !important;
+//   }
+//   .fullscreen-btn {
+//     display: none !important;
+//   }
+//   .options-drawer {
+//     display: block !important;
+//   }
+// }
+
+.options-drawer-second-header {
+  height: 58vh;
+  background-color: var(--primaryBackgroundColor);
+  .options-drawer-header {
+    padding: 16px;
+  }
+
+  .navbar-container {
+    display: none !important;
+  }
+  .options-drawer-second-header-left-container {
+    padding: 0%;
+    margin: 0%;
+    .options-drawer-secondary-header-button {
+      border: none;
+      background: none;
+      color: var(--secondaryTextColor);
+    }
+    .options-drawer-secondary-header-button-clicked {
+      border: 1px solid var(--primaryBorderColor);
+      padding: 8px 12px;
+      background-color: var(--primaryBackgroundColor);
+      color: var(--primaryTextColor);
+      border-radius: 8px;
+    }
+  }
+  .options-drawer-second-header-right-container {
+    padding: 16px;
+
+    .apply-btn-div {
+      width: 100%;
+      padding: 8px 16px 16px 16px;
+
+      .apply-btn {
+        border: 1px solid var(--primaryButtonTextColor);
+        color: var(--primaryButtonTextColor);
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0.1px;
+        width: 100%;
+        padding: 6px 0px;
+        background-color: var(--background-color);
+        cursor: pointer;
+        text-align: center;
+      }
+    }
+
+    .options-drawer-component-selection-icon {
+      display: none;
+    }
+    .options-drawer-saved-options-container {
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--popupBorderColor);
+      border-radius: 8px;
+      background: var(--primaryBackgroundColor);
+
+      img {
+        margin-left: 5px;
+      }
+
+      .disabled {
+        pointer-events: none !important;
+        opacity: 0.4 !important;
+      }
+
+      span {
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 18px;
+        letter-spacing: 0%;
+        color: var(--savedDropDownTextColor);
+      }
+    }
+
+    .MuiButtonBase-root {
+      width: 102px !important;
+    }
+    .MuiPaper-root {
+      --Paper-shadow: unset !important;
+      background-color: var(--secondaryBackgroundColor);
+      .MuiAccordionDetails-root {
+        padding: 0 !important;
+        padding-top: 8px !important;
+      }
+    }
+    .MuiAccordionSummary-content {
+      gap: 8px;
+    }
+    .MuiAccordionSummary-root {
+      min-height: 32px !important;
+    }
+    .Mui-expanded {
+      padding-bottom: 0 !important;
+    }
+    .options-drawer-second-header-button-container {
+      display: flex;
+      height: 32px;
+      align-items: center;
+      gap: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--collapseBorderColor);
+      background-color: var(--primaryBackgroundColor);
+      padding: 8px 12px 8px 12px;
+      width: 100% !important;
+    }
+    button {
+      width: 100%;
+      outline: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      letter-spacing: 0.5px;
+      text-align: left;
+    }
+
+    .options-drawer-grid-list-view-container {
+      display: flex;
+      padding: 16px;
+      border: 1px solid var(--popupBorderColor);
+      border-radius: 8px;
+
+      .MuiFormLabel-root {
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.5px;
+      }
+      .MuiFormGroup-root {
+        display: flex;
+        justify-content: flex-start;
+        padding: 12px;
+      }
+      .PrivateSwitchBase-input {
+        width: 100%;
+        transition: none !important;
+      }
+      .MuiButtonBase-root {
+        width: 100% !important;
+      }
+      .MuiFormControlLabel-root {
+        display: flex;
+        gap: 8px;
+      }
+      .radio-name {
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.5px;
+      }
+
+      .MuiRadio-root {
+        transition: none !important;
+        animation: none !important;
+        width: fit-content !important;
+      }
+      .radio-color {
+        color: var(--primaryButtonTextColor);
+      }
+      .options-drawer-grid {
+        cursor: pointer;
+        border: 1px solid var(--collapseBorderColor);
+        padding: 8px 12px;
+        height: 32px;
+        border-radius: 8px 0 0 8px;
+        background-color: var(--secondaryBackgroundColor);
+      }
+      .options-drawer-list-icon {
+        cursor: pointer;
+        border: 1px solid var(--collapseBorderColor);
+        padding: 8px 12px;
+        height: 32px;
+        border-radius: 0 8px 8px 0;
+        background-color: var(--secondaryBackgroundColor);
+      }
+    }
+    .options-drawer-list-icon-clicked {
+      cursor: pointer;
+      border: 1px solid var(--collapseBorderColor);
+      padding: 8px 12px;
+      height: 32px;
+      border-radius: 0 8px 8px 0;
+      background-color: var(--primaryBackgroundColor);
+    }
+    .options-drawer-grid-icon-clicked {
+      cursor: pointer;
+      border: 1px solid var(--collapseBorderColor);
+      padding: 8px 12px;
+      height: 32px;
+      border-radius: 8px 0 0 8px;
+      background-color: var(--primaryBackgroundColor);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  #close-btn-container {
+    display: none;
+  }
+
+  .radio-name.active {
+    color: var(--secondaryBorderColor);
+  }
+}

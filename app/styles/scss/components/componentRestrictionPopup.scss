@@ -1,0 +1,42 @@
+.component-restriction-popup {
+  padding: 50px;
+  width: 350px;
+  height: max-content;
+  background-color: var(--commonContainerBackground);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  .restriction-text {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    color: var(--commonBlackTextColor);
+    text-align: center;
+  }
+  .popup-footer1 {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    .popup-button1 {
+      height: 36px;
+      min-height: max-content;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.1px;
+      border-radius: 8px;
+      border-width: 1px;
+      padding-top: 8px;
+      padding-right: 16px;
+      padding-bottom: 8px;
+      padding-left: 16px;
+      color: var(--secondaryBorderColor);
+      border: 1px solid var(--secondaryBorderColor);
+      outline: none !important;
+      background-color: var(--primaryBackgroundColor);
+    }
+  }
+}

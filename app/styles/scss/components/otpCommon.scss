@@ -1,0 +1,278 @@
+.otp-container {
+  height: max-content;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  width: 431px;
+  .otp-box {
+    background-color: var(--commonContainerBackground);
+    border: 1px solid var(--signInPageCommonColor);
+    border-radius: 8px;
+    padding: 31px 21px 31px 21px;
+    // gap: 16px;
+    box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+      0px 26px 26px 0px var(--cardShadow2), 0px 59px 35px 0px var(--cardShadow3),
+      0px 104px 42px 0px var(--cardShadow4),
+      0px 163px 46px 0px var(--cardShadow5);
+    .mobile-medsy-icon {
+      display: none;
+    }
+
+    .MuiFormControl-root-MuiTextField-root input:focus {
+      border: 1px solid var(--primaryButtonTextColor) !important;
+    }
+    .sign-in-text {
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 47px;
+      color: var(--primaryGreenBtnColor);
+    }
+    .otp-verify-txt {
+      display: flex;
+      flex-direction: column;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 24px;
+      color: var(--labelTextColor);
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+    .otp-header {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 24px;
+      color: var(--labelTextColor);
+      padding-bottom: 18px;
+    }
+    .error-box {
+      border: 1px solid var(--errorBoxBorderColor);
+      background-color: var(--errorBoxBorderColor);
+      color: var(--errorTextcColor);
+      height: 47px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 300;
+      margin-top: 1px !important;
+      margin-bottom: 13px !important;
+    }
+    .otp-success {
+      border: 1px solid var(--sucessTextColor);
+      background-color: var(--otpSucessTextColor);
+      color: var(--sucessTextColor);
+      height: 47px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 300;
+      margin-top: 8.5px !important;
+      margin-bottom: 25px !important;
+    }
+
+    .submit-btn {
+      width: 100%;
+      outline: none;
+      border: 1px solid var(--scrollTrackBackgroundColor);
+      border-radius: 8px;
+      gap: 8px;
+      font-weight: 500;
+      font-size: 14px;
+      background-color: var(--primaryGreenBtnColor);
+      color: var(--primaryBackgroundColor);
+      box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+        0px 26px 26px 0px var(--cardShadow2),
+        0px 59px 35px 0px var(--cardShadow3),
+        0px 104px 42px 0px var(--cardShadow4),
+        0px 163px 46px 0px var(--cardShadow5);
+
+      align-items: center;
+      justify-content: center;
+      padding: 13px 115px;
+    }
+    .otp-expire-wrapper {
+      justify-content: space-between;
+      color: var(--commonBlackTextColor);
+      height: 23px;
+      align-items: center;
+      padding-bottom: 24px;
+      p {
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--darkGaryText);
+      }
+      .resend-btn {
+        background-color: var(--commonContainerBackground);
+        border: none;
+        font-weight: 700;
+        text-decoration: underline;
+        cursor: pointer;
+        color: var(--darkGreenTextColor);
+      }
+    }
+  }
+  .disabled {
+    pointer-events: none;
+    opacity: 0.6;
+  }
+}
+@media (max-width: 999px) {
+  .otp-container {
+    height: max-content;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    width: 347px;
+    .otp-box {
+      background-color: var(--commonContainerBackground);
+      border: 1px solid var(--signInPageCommonColor);
+      border-radius: 8px;
+      padding: 31px 21px 31px 21px;
+      // gap: 16px;
+      box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+        0px 26px 26px 0px var(--cardShadow2),
+        0px 59px 35px 0px var(--cardShadow3),
+        0px 104px 42px 0px var(--cardShadow4),
+        0px 163px 46px 0px var(--cardShadow5);
+      .mobile-medsy-icon {
+        display: block !important;
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding-bottom: 13px;
+        .mobile-medsy-text {
+          font-size: 14px;
+          font-weight: 300;
+          color: var(----headerNormalTabColor);
+          align-items: center;
+          display: flex;
+          flex-direction: column;
+          span {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primaryGreenBtnColor);
+          }
+        }
+      }
+
+      .MuiFormControl-root-MuiTextField-root input:focus {
+        border: 1px solid var(--primaryButtonTextColor) !important;
+      }
+      .sign-in-text {
+        font-weight: 700;
+        font-size: 24px;
+        line-height: 47px;
+        color: var(--primaryGreenBtnColor);
+      }
+      .otp-verify-txt {
+        display: flex;
+        flex-direction: column;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 24px;
+        color: var(--labelTextColor);
+        padding-top: 16px;
+        padding-bottom: 13px;
+      }
+      .otp-header {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 24px;
+        color: var(--labelTextColor);
+        padding-bottom: 16px;
+      }
+      .error-box {
+        border: 1px solid var(--errorBoxBorderColor);
+        background-color: var(--errorBoxBorderColor);
+        color: var(--errorTextcColor);
+        height: 47px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 5px;
+        font-size: 14px;
+        font-weight: 300;
+        margin-top: 8.5px !important;
+        margin-bottom: 25px !important;
+      }
+      .otp-success {
+        border: 1px solid var(--sucessTextColor);
+        background-color: var(--otpSucessTextColor);
+        color: var(--sucessTextColor);
+        height: 47px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 5px;
+        font-size: 14px;
+        font-weight: 300;
+        margin-top: 1px !important;
+        margin-bottom: 13px !important;
+      }
+
+      .submit-btn {
+        width: 100%;
+        outline: none;
+        border: 1px solid var(--scrollTrackBackgroundColor);
+        border-radius: 8px;
+        gap: 8px;
+        font-weight: 500;
+        font-size: 14px;
+        background-color: var(--primaryGreenBtnColor);
+        color: var(--primaryBackgroundColor);
+        box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+          0px 26px 26px 0px var(--cardShadow2),
+          0px 59px 35px 0px var(--cardShadow3),
+          0px 104px 42px 0px var(--cardShadow4),
+          0px 163px 46px 0px var(--cardShadow5);
+
+        align-items: center;
+        justify-content: center;
+        padding: 13px 0px;
+      }
+      .otp-expire-wrapper {
+        justify-content: space-between;
+        color: var(--commonBlackTextColor);
+        height: 23px;
+        align-items: center;
+        padding-bottom: 20px;
+        p {
+          font-size: 14px;
+          font-weight: 400;
+          color: var(--darkGaryText);
+        }
+        .resend-btn {
+          background-color: var(--commonContainerBackground);
+          border: none;
+          font-weight: 700;
+          text-decoration: underline;
+          cursor: pointer;
+          color: var(--darkGreenTextColor);
+        }
+      }
+    }
+  }
+  .disabled {
+    pointer-events: none;
+    opacity: 0.6;
+  }
+  // .otp-container {
+  //   .otp-box {
+  //     width: 25%;
+  //   }
+  // }
+}
+// @media (max-width: 768px) and (min-width: 401px) {
+//   .otp-container {
+//     .otp-box {
+//       width: 30%;
+//     }
+//   }
+// }

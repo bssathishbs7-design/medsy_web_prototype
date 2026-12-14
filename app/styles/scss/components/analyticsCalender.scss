@@ -1,0 +1,106 @@
+.Calender-component-main-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dates-active {
+  height: 16px;
+  width: 80px;
+  color: var(--secondaryTextColor);
+}
+
+.calender-wrapper {
+  width: 100% !important;
+  // max-height: 38.5vh !important;
+  // min-height: 38.5vh !important;
+  height: 276px !important;
+
+  .MuiPickersCalendarHeader-root {
+    // display: none !important;
+    margin-top: 0 !important;
+  }
+
+  .MuiDayCalendar-root {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  .MuiDayCalendar-header {
+    width: 92% !important;
+    height: 33px;
+    gap: 5% !important;
+    align-self: center !important;
+    justify-content: space-between;
+    margin: 0px !important;
+  }
+  .MuiDayCalendar-weekDayLabel {
+    color: var(--analyticsCalenderTextColor) !important;
+  }
+  .MuiDayCalendar-monthContainer {
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .MuiDayCalendar-weekContainer {
+    width: 90% !important;
+    height: 33px !important;
+    gap: 5% !important;
+    align-self: center !important;
+    margin: 0px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center;
+  }
+  .MuiPickersFadeTransitionGroup-root {
+    color: var(--analyticsCalenderTextColor) !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .Calender-component-main-wrapper {
+    height: auto;
+  }
+
+  .calender-wrapper {
+    height: 276px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .Calender-component-main-wrapper {
+    height: auto;
+  }
+
+  .dates-active {
+    margin-left: 16px;
+  }
+
+  .calender-wrapper {
+    // height: unset !important;
+    height: 276px !important;
+  }
+
+  .MuiDayCalendar-header,
+  .MuiDayCalendar-weekContainer {
+    width: 95% !important;
+    gap: 3% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .Calender-component-main-wrapper {
+    height: auto;
+  }
+
+  .dates-active {
+    margin-left: 10px;
+  }
+
+  // .calender-wrapper {
+  //   height: auto !important;
+  // }
+}

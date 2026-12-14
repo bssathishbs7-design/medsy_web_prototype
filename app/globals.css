@@ -1,0 +1,504 @@
+@font-face {
+  font-family: "Inter";
+  src: url("../app/fonts/Inter-VariableFont_opsz\,wght.ttf");
+  font-display: swap;
+}
+
+/* @font-face {
+  font-family: "Poppins";
+  src: url("../app/fonts/Poppins-Regular.ttf");
+} */
+
+:root {
+  --background-color: #fff;
+  --primaryBackgroundColor: #ffffff;
+  --secondaryBackgroundColor: #faf9f9;
+  --primaryTextColor: #206a4e;
+  --secondaryTextColor: #757575;
+  --cardTitleColor: #1e1e1e;
+  --cancel-btn-text: #1e1e1e;
+  --primaryBorderColor: #bfc8ca;
+  --secondaryBorderColor: #00a575;
+  --mcqButtonBorderColor: #9ff4cb;
+  --mcqQuestionBoxShadow: #5765751a;
+  --mcqCardBorderColor: #e0e0e0;
+  --yearCardIconBorderColor: #a8f2ce;
+  --yearCardIconBackgroundColor: #e8fff0;
+  --lessonNotesTextColor: #3f484a;
+  --lessonNotesTitleColor: #281800;
+  --lessonNotesSeoColor: #5c5f5c;
+  --tertiaryTextColor: #5d5e5f;
+  --popNormalTextColor: #757575;
+  --popupPrimaryTextColor: #1e1e1e;
+  --componentselectionbuttonbordercolor: #dbe4e6;
+  /* --popupBorderColor: #bfc8ca; */
+  --selectedtextcolor: #008860;
+  --selectedcardbackground: #e4f2eb;
+  --scrollTrackBackgroundColor: #206a4e24;
+  --lessonNotesCardShadow1: #5765751a;
+  --lessonNotesCardShadow2: #57657514;
+  --lessonNotesCardShadow3: #5765750d;
+  --lessonNotesCardShadow4: #57657503;
+  --cardShadow1: #00000005;
+  --cardShadow2: #00000005;
+  --cardShadow3: #00000003;
+  --cardShadow4: #00000000;
+  --cardShadow5: #00000000;
+  --Shadow1: #00000005;
+  --Shadow2: #00000005;
+  --Shadow3: #00000003;
+  --Shadow4: #00000000;
+  --Shadow5: #00000000;
+  --popupBorderColor: #dbe4e6;
+  --collapseBorderColor: #dbe4e6;
+  --imagesContainerShadow1: #5765751a;
+  --imagesContainerShadow2: #57657514;
+  --imagesContainerShadow3: #5765750d;
+  --primaryButtonTextColor: #00a575;
+  --imagesContainerShadow4: #57657503;
+  --imagesContainerShadow5: #57657500;
+  --imagesContainerBorderColor: #dbe4e6;
+  --fillInTheBlanksTitleColor: #6f797b;
+  --fillInTheBlanksQuestionColor: #363739;
+  --fillInTheBlanksPlaceHolderColor: #a9aca8;
+  --conversationalAnalysisHintBackGroundColor: #f5fbf5;
+  --deleteButtonText: #ba1a1a;
+  --inputPlaceHolderText: #c5c7c3;
+  --mobileOptionHeader: #206a4e0d;
+  --mobileViewOptionText: #909191;
+  --savedDropDownTextColor: #2d302f;
+  --conversationUserBackGroundColor: #a8f2ce;
+  --conversationAIBackGroundColor: #f4fff6;
+  --deleteAccountBtnClr: #ff5449;
+  --timeSpendCardBackGroundColor: #f4fff6;
+  --chartBackgroundColor: #f4fff6;
+  --blackTextColor: #000000;
+  --completedBarsBackgroundColor: #f4fff6;
+  --progressBarBackgroundColor: #dbe4e6;
+  --progressBarColor: #00a575;
+  --radialChartBorderColor: #abb3b4;
+  --supportDocsBorderColor: #9ff4cb;
+  --supprtDocsBackgroundColor: #e8fff0;
+  --supportFaqParagraphColor: #2d302f;
+  --termsConditionContentColor: #2d302f;
+  --landingPageContainerBorderColor: #d9d9d9;
+  --landingPageLinearGradientTextSecondColor: #00b480;
+  --landingPageButtonsBorderColor: #dbe4e6;
+  --landingPageButtonsBackgroundColor: #ffffff;
+  --landingPageParaColor: #ffffff;
+  --landingPageSecondaryParaColor: #00a575;
+  --landingPageSecondaryBackgroundColor: #00a575;
+  --landingPageFooterBackgroundColor: #171d1a;
+  --landingPageThirdParaColor: #e8fff0;
+  --landingPageThirdBackgroundColor: #2d302f;
+  --navbarSelectedOptionsBackgroundColor: #e8fff0;
+  --navbarSelectedOptionTextColor: #00a575;
+  --analyticsCalenderTextColor: #757575;
+  --analyticsCalenderSelectedTextColor: #ffffff;
+  --analyticsCalenderTextColor: #757575;
+  --analyticsRadialChartslineColor: #00000080;
+  --termsAndConditionsContentTextColor: #757575;
+  --amazingFactTitleColor: #df640f;
+  --walkThroughPaginationColor: #0e9384;
+  --commonContainerBackground: #ffffff;
+  --yearCardSecondTextColor: #757575;
+  --bannerBorderColor: #bfc8ca;
+  --bannerBackgroundColor: #e8fff0;
+  --bannerTextColor: #00a575;
+  --secondHeaderButtonTextColor: #2d302f;
+  --mcqmenuContainerBackgroundColor: #f4fff6;
+  --mcqMenuContainerBorderColor: #dbe4e6;
+  --greenText: #00a575;
+  --navbarAccordionArrowColor: #757575;
+  --commonTertiaryTextColor: #2d302f;
+  --commonBlackTextColor: #2d302f;
+  --matchswapHeaderBackgroundColor: #f4fff6;
+  --optionsColor: #c5c7c3;
+  --blogButtonBorderColor: #bfc8ca;
+  --signinInputShadowColor: #0c0c0d0d;
+  --primaryGreenBtnColor: #0e6844;
+  --headerActiveTabColor: #5fe8b2;
+  --secondaryGreenTextColor: #5fe8b1;
+  --headerNormalTabColor: #333333;
+  --darkGaryText: #696969;
+  --darkGreenTextColor: #0f6844;
+  --lightGreenBackground: #ecfff6;
+  --primaryBlackTextColor: #000000;
+  --feedbackCardShadow: #00000021;
+  --primaryGradiantTextColor: linear-gradient(
+    90deg,
+    #0f6844 0%,
+    #69e8b4 47.6%,
+    #0f6844 100%
+  );
+  --growthCardBgColor: #e5fff4;
+  --footerBottonGreenColor: #045936;
+  --faqBorderColor: #e4e4e4;
+  --disableBtnColor: #949494;
+  --disableBtnBg: #d9d9d9f5;
+  --primaryBorderColor: #e6e6e6;
+  --secondaryCardBg: #fafafa;
+  --subjectGreenText: #1d8257;
+  --navigationButtonTextColor: #ffffff;
+  --navigationPrevButtonBackgroundColor: #faf9f9;
+  --navigationPrevButtonTextColor: #757575;
+  --subscriptionTextColor: #161616;
+  --studyModeButtonTextColor: #757575;
+  --mcqAnswerRadioButtonColor: #c5c7c3;
+  --predictionBorderColor: #ffddaf;
+  --predictionBgColor: #fff8f3;
+  --toolTipTextColor: #006c4c;
+  --barchartLine: #00001a4d;
+  --activeCompletedRecallBg: #e8fff0;
+  --activeNotCompletedRecallBg: #ffeedb;
+  --activeRecallTextColor: #111827;
+  --blogPublishedTextColor: #434a4c;
+  --searchDataTitleTextColor: #757575;
+  --searchDataSubtopicTextColor: #c5c7c3;
+  --cardSubTitle: #ffffff;
+  --secondaryContentText: #696969;
+  --exploreBtnColor: #1d8257;
+  --secondaryGrayText: #696969;
+  --booKBtnColor: #16c981;
+  --sortFilterBorder: #bfc8ca;
+  --sortFilterTextColor: #2d302f;
+  --secondaryGrayColor: #e6e6e6;
+  --loginPageImageBackground: #00ac80;
+  --muiDropdownBackground: #848484;
+  --signInPageCommonColor: #cbffea;
+  --errorBoxBorderColor: #ebccd1;
+  --errorTextcColor: #a94442;
+  --sucessTextColor: #00a764;
+  --dropdwonBackgroundColor: #e8fff0;
+  --phoneInputBackgroundColor: #f9f9f9;
+  --labelTextColor: #727272;
+  --tearmsAndConditonColor: #1977f3;
+  --otpSucessTextColor: #eafff7;
+  --siginActiveText: #00da83;
+  --coursePageBorder: #efefef;
+  --courseCardColor: #fbfbfb;
+  --mobileInputColor: #ededed;
+  --coursePageBtnColor: #b5b5b5;
+  --courseContentHoverColor: #e2fff3;
+  --activeCourseNameTextColor: #39c686;
+  --summaryCardBg: #f0fffa;
+  --learnDropdownTextColor: #2d302f;
+  --selectedAccordian: #0a0a0a;
+  --mastery-card-light-blue: #def9ff;
+  --mastery-card-dark-blue: #007892;
+  --light-sandle-color: #fbffc9;
+  --dark-brown-color: #af7100;
+  --light-violet-color: #fce3ff;
+  --dark-violet-color: #c322d7;
+  --mastery-card-light-green: #e0ffec;
+  --mastery-card-dark-green: #00a575;
+  --reasoning-bg-color: #d1e0ff;
+  --direct-bg-color: #ffdffa;
+  --application-bg-color: #ffe8d5;
+  --category-text-color: #2f2f2f;
+  --critical-thing-bg-color: #e3ffdf;
+  --topics-chip-bg-color: #d9fff4;
+  --exam-overview-questions-border: #5effd0;
+  --exam-overview-questions-bg: #e4fff7;
+  --ai-drive-text: #4e4e4e;
+  --light-green-text: #00c274;
+  --card-secondary-border: #cbffeb;
+  --card-secondary-bg: #effef8;
+  --smart-adaptive-text: #5f5f5f;
+  --lms-text-color: #00b076;
+  --class-room-card-border: #b0ffdf;
+  --power-ai-text: #4ada85;
+  --landing-page-active-btn: #c3c3ff;
+  --granular-text-color: #020202;
+  --content-btn-active-color: #ffdb7e;
+  --dashboard-btn-active-color: #ffb5c9;
+  --faculty-btn-active-color: #7feaf6;
+  --normla-instituion-btn-color: #959595;
+  --compansion-active-btn-color: #00b3b3;
+  --institution-faq-answer-text: #6c7f80;
+  --request-camp-btn-bg: #3ad496;
+  --thick-black-color: #212529;
+
+  --marketing-light-green: #5ec363;
+  --marketing-text-green: #1cce87;
+  --marketing-badge-lg: #0e6844;
+  --marketing-badge-bg: #effff0;
+  --marketing-badge-border: #aaf2ae;
+  --marketing-text-black: #212529;
+  --marketing-concepts-border: #defff2;
+  --marketing-concepts-bg: #f8fffc;
+  --marketing-red: #d4183d;
+  --marketing-green: #178635;
+  --marketing-testimonial-border: #01ba7e;
+  --marketing-pricecard-border: #bbffe4;
+  --marketing-pricecard-bg: #f2fffa;
+  --marketing-pricecard-dark-green: #005e3d;
+  --light-orange-bg: #fff2e1;
+  --thick-orange-color: #b96c00;
+  --orange-border-color: #ffdcab;
+  --total-assesment-card-border: #c8d9ff;
+  --new-assessmen-card-border: #ffe7c8;
+  --completed-assessment-border: #dcf8b6;
+  --incomplete-assessment-card-border: #ffe5e5;
+  --result-assessment-card-border: #b7f6ff;
+  --total-assessment-count-color: #4877d1;
+  --new-assessment-count-color: #d59234;
+  --completed-assessment-count-color: #7fa946;
+  --incompleted-assessment-count-color: #ff2c2c;
+  --result-assesment-count-color: #28d0ff;
+  --assessment-header-border-color: #eaeaea;
+  --assessment-tabs-bg: #f3f3f3;
+  --assessment-tabs-border: #93dbc6;
+  --assessment-gray-border: #e9e9e9;
+  --assessment-date-label-color: #9f9f9f;
+  --assessment-date-value-color: #464646;
+  --assessment-card-time-color: #f00;
+  --disable-start-assessment-btn-color: #a2a2a2;
+  --disable-start-assessment-btn-bg: #e8e8e8;
+  --assessment-completed-card-border: #d2f4a2;
+  --completed-assessment-header-bg: #f3ffe2;
+  --completed-assessment-header-text-color: #5f921a;
+  --incompleted-assessment-card-border: #ffcfcf;
+  --status-absent-text-color: #c22222;
+  --result-assessment-card-border-color: #71c4db;
+  --result-assessment-card-bg: #defbff;
+  --result-assessment-card-color: #08728f;
+  --incomplete-card-header-border-color: #ffcbcb;
+  --completed-tab-banner-color: #497f00;
+  --incompleted-tab-banner-bg: #fff1f1;
+  --result-tab-banner-color: #0092ba;
+  --guide-line-popup-border-color: #cecece;
+  --checkbox-border-color: #7e7e7e;
+  --duration-card-border: #a1c9fe;
+  --duration-card-background: #dfedff;
+  --duration-card-text-color: #0055c5;
+  --exam-mark-text-color: #d97e00;
+  --exam-mark-card-bg: #ffebd0;
+  --exam-mark-card-border: #ffd193;
+  --try-again-btn-bg: #2092ff;
+  --previous-btn-bg: #525b78;
+  --exam-card-slider-border: #f1f1f1;
+  --clock-border-color: #dcdcdc;
+  --clock-time-text-color: #dd1c1c;
+  --exam-pallete-border: #d8d8d8;
+  --viewed-again-box-color: #ca50fe;
+  --no-of-question-text: #3f31c8;
+  --no-of-question-card-border: #d3f6ff;
+  --no-of-question-card-bg: #f7fdff;
+  --not-attmpt-card-bg: #ffe4e4;
+  --not-attempt-card-border: #ffc0c0;
+  --not-attempt-text-color: #a10f0f;
+  --timeover-text-bg: #ba0000;
+  --secondary-background: #ffffff;
+  --generate-tag-close-btn-color: #f00;
+  --created-question-color: #39639a;
+  --table-even-row-bg: #c2f4e2;
+  --section-title-bg: #e8fff7;
+  --header-text: #2d302f;
+  --mcq-question-section-border: #d8d8d8;
+  --table-secondary-bg: #efefef;
+  --assessment-btn-color: #f3f3f3;
+  --header-edit-assessment-border: #cae1ff;
+  --header-edit-assessment-bg: #f1f7ff;
+  --type-label-color: #ad6501;
+  --type-label-bg: #fcffd8;
+  --duration-label-color: #b30000;
+  --duration-label-bg: #ffe8e8;
+  --total-mark-label-bg: #dafff2;
+  --mcq-label-bg: #f9f2ff;
+  --descriptive-label-bg: #e3f6ff;
+  --total-mark-label-color: #ad4500;
+  --totable-mark-label-bg: #fff2e6;
+  --table-assigned-bg: #3f31c8;
+  --back-to-screen-icon-color: #0b428b;
+  --evaluation-complete-text-bg: #eafff8;
+  --summary-card-border: #7fface;
+  --summary-card-bg: #edfff9;
+  --subject-tab-border-color: #fff9f1;
+  --table-secondary-text: #1e1e1e;
+  --table-header-bg: #0e6844;
+  --threshold-achieved-bg: #009221;
+  --threshold-not-achieved-bg: #b10101;
+  --evaluation-header-text-color: #4d43ac;
+  --student-data-bg-color: #f0fcff;
+  --total-mark-box-border: #d6fff7;
+  --total-mark-box-bg: #f0fffc;
+  --section-header-border: #aacfff;
+  --section-header-bg: #e5edff;
+  --short-question-mark-text-border: #d2d2d2;
+  --short-question-mark-text-bg: #dfdfdf;
+  --short-question-mark-text-color: #676767;
+}
+
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--background-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 6px solid #e5e7eb; /* light gray */
+  border-top: 6px solid #3b82f6; /* blue */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+[data-theme="dark"] {
+  --cancel-btn-text: #1e1e1e;
+  --background-color: #0a0a0a;
+  --text-color: #ffffff;
+  --primaryBackgroundColor: #0a0a0a;
+  --secondaryBackgroundColor: #0a0a0a;
+  --primaryTextColor: #206a4e;
+  --secondaryTextColor: #ffffffb2;
+  --cardTitleColor: white;
+  --primaryBorderColor: #292929;
+  --secondaryBorderColor: #00a575;
+  --mcqButtonBorderColor: #005138;
+  --mcqQuestionBoxShadow: #5765751a;
+  --mcqCardBorderColor: #e0e0e0;
+  --selectedAccordian: #00a575;
+  /* --yearCardIconBorderColor: #a8f2ce; */
+  --yearCardIconBackgroundColor: #e8fff0;
+  --lessonNotesTextColor: #3f484a;
+  --lessonNotesTitleColor: #e1e1e1;
+  /* --lessonNotesTitleColor: #281800; */
+  --lessonNotesSeoColor: #5c5f5c;
+  --tertiaryTextColor: #5d5e5f;
+  --componentselectionbuttonbordercolor: #292929;
+  --selectedtextcolor: #008860;
+  --selectedcardbackground: #e4f2eb;
+  --scrollTrackBackgroundColor: #206a4e24;
+  --imagesContainerShadow4: #57657503;
+  --imagesContainerShadow5: #57657500;
+  --savedDropDownTextColor: #e1e1e1;
+  --commonContainerBackground: #161616;
+  --collapseBorderColor: #292929;
+  --timeSpendCardBackGroundColor: #152017;
+  --yearCardIconBorderColor: #005138;
+  --popNormalTextColor: #757575;
+  --Shadow1: #5765751a;
+  --Shadow2: #57657514;
+  --Shadow3: #5765750d;
+  --Shadow4: #57657503;
+  --Shadow5: #57657500;
+  --navbarSelectedOptionsBackgroundColor: #1c2e23;
+  --analyticsCalenderTextColor: #b6b6b6;
+  --analyticsCalenderSelectedTextColor: #161616;
+  --analyticsCalenderTextColor: #b6b6b6;
+  --chartBackgroundColor: #0a0a0a;
+  --analyticsRadialChartslineColor: #e1e1e1;
+  --completedBarsBackgroundColor: #0a0a0a;
+  --progressBarBackgroundColor: #292929;
+  --timeSpendCardBackGroundColor: #0a0a0a;
+  --termsConditionContentColor: #e1e1e1;
+  --termsAndConditionsContentTextColor: #b6b6b6;
+  --supprtDocsBackgroundColor: #1c2e23;
+  --supportDocsBorderColor: #005138;
+  --supportFaqParagraphColor: #e1e1e1;
+  --yearCardSecondTextColor: #b6b6b6;
+  --yearCardIconBackgroundColor: #1c2e23;
+  --bannerBorderColor: #a8f2ce;
+  --bannerBackgroundColor: #1c2e23;
+  --bannerTextColor: #00a575;
+  --secondHeaderButtonTextColor: #e1e1e1;
+  --mcqmenuContainerBackgroundColor: #152017;
+  --mcqMenuContainerBorderColor: #292929;
+  --greenText: #00a575;
+  --navbarAccordionArrowColor: #b6b6b6;
+  --commonTertiaryTextColor: #b6b6b6;
+  --commonBlackTextColor: #e1e1e1;
+  --matchswapHeaderBackgroundColor: #152017;
+  --conversationAIBackGroundColor: #161616;
+  --conversationUserBackGroundColor: #161616;
+  --optionsColor: #686868;
+  --blogButtonBorderColor: #2e3131;
+  --navigationButtonTextColor: #161616;
+  --navigationPrevButtonBackgroundColor: #0a0a0a;
+  --navigationPrevButtonTextColor: #b6b6b6;
+  --subscriptionTextColor: #ffffff;
+  --studyModeButtonTextColor: #b6b6b6;
+  --mcqAnswerRadioButtonColor: #686868;
+  --searchDataTitleTextColor: #b6b6b6;
+  --searchDataSubtopicTextColor: #c5c7c3;
+  --cardSubTitle: #ffffff;
+  --secondaryContentText: #0a0a0a;
+  --blackTextColor: #000000;
+  --exploreBtnColor: #1d8257;
+  --secondaryGrayText: #696969;
+}
+
+* {
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+  transition-delay: 0.05s;
+}
+
+/* Use the available viewport for the desktop full-screen lesson reader. */
+@media (min-width: 769px) {
+  #lesson-notes-main-contioner .fullscreen-enabled {
+    padding: 20px clamp(20px, 2vw, 40px);
+    box-sizing: border-box;
+  }
+
+  #lesson-notes-main-contioner .fullscreen-enabled > div {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  #lesson-notes-main-contioner .fullscreen-enabled > div > img {
+    align-self: flex-start;
+    flex-shrink: 0;
+  }
+
+  #lesson-notes-main-contioner .fullscreen-enabled .second-header {
+    flex-shrink: 0;
+    padding-top: 12px;
+  }
+
+  #lesson-notes-main-contioner .fullscreen-enabled .lesson-notes-body-container {
+    flex: 1;
+    min-height: 0;
+    gap: 20px;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+
+  #lesson-notes-main-contioner .fullscreen-enabled .lesson-notes-left-container {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+  }
+
+  #lesson-notes-main-contioner .fullscreen-enabled .lesson-notes-right-container {
+    flex: 0 0 clamp(240px, 18vw, 300px);
+    width: auto;
+    min-width: 0;
+    height: 100%;
+    overflow-y: auto;
+  }
+
+  #lesson-notes-main-contioner .fullscreen-enabled .lesson-notes-right-container.lesson-collapse {
+    flex-basis: 64px;
+  }
+}
+/* Theme controls are unavailable while the application is light-only. */
+.theme-switch,
+.online-practice-theme-btn {
+  display: none !important;
+}
+

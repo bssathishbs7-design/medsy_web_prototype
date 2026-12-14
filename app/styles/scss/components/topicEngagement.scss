@@ -1,0 +1,37 @@
+.topic-engagement-main {
+  width: 49.2%;
+  //   height: calc(100vh - 476px);
+  height: 424px;
+  .topic-engagement-header {
+    .topic-engagement-header-text {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.25px;
+      text-align: left;
+      color: var(--blackTextColor);
+    }
+  }
+  .topic-engagement-body {
+    width: 100%;
+    // height: calc(100vh - 500px);
+    height: 400px;
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    background-color: var(--primaryBackgroundColor);
+    padding: 16px;
+    .topic-engagement-body-bottom {
+      .topic-engage-total {
+        position: absolute;
+        top: 50%;
+        left: 33%;
+        transform: translate(-50%, -50%);
+        font-weight: 600;
+        font-size: 24px;
+        line-height: 100%;
+        letter-spacing: 0%;
+        color: black;
+      }
+    }
+  }
+}

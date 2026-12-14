@@ -1,0 +1,268 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif !important;
+  // Apply one global font family across legacy and new components.
+}
+
+@media (hover: hover) {
+  body {
+    font-family: Inter !important;
+    min-width: 1200px;
+    overflow-x: auto;
+  }
+}
+
+body {
+  // font-family: "Poppins", sans-serif;
+  font-family: Inter !important;
+}
+
+@media (max-width: 768px) {
+  body {
+    min-width: unset;
+    overflow-x: none;
+  }
+}
+
+.main-container {
+  display: flex;
+  font-size: 12px;
+  position: relative;
+}
+
+.inner-main-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.main-container:has(.collapse) {
+  .inner-main-container {
+    margin-left: 75px !important;
+  }
+}
+.main-container:has(.fullscreen-enabled),
+.main-container.doap-activity-mode {
+  .inner-main-container {
+    margin-left: 0 !important;
+  }
+}
+.outline-none {
+  outline: none;
+}
+
+.inner-main-container.blur-active {
+  filter: blur(6px);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.95;
+}
+
+.d-flex {
+  display: flex;
+}
+.w-100 {
+  width: 100%;
+}
+.cursor-ptr {
+  cursor: pointer !important;
+}
+.d-flex-full {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.d-flex-al {
+  display: flex;
+  align-items: center;
+}
+.d-flex-js {
+  display: flex;
+  justify-content: center;
+}
+.d-flex-jb {
+  display: flex;
+  justify-content: space-between;
+}
+.d-flex-ab {
+  display: flex;
+  align-content: space-between;
+}
+.gap-16 {
+  gap: 16px;
+}
+.gap-8 {
+  gap: 8px;
+}
+.d-flex-col {
+  display: flex;
+  flex-direction: column;
+}
+.d-flex-gap-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.d-flex-gap-row {
+  display: flex;
+  gap: 16px;
+}
+.primary-padding {
+  padding: 16px;
+}
+::-webkit-scrollbar {
+  width: 4px;
+  height: 2px;
+  background-color: var(--primaryBackgroundColor);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  width: 2px;
+  background-color: var(--primaryBackgroundColor);
+  border-radius: 8px;
+  height: 100px !important;
+}
+::-webkit-scrollbar-thumb {
+  width: 2px;
+  background-color: var(--primaryBorderColor);
+  border-radius: 8px;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+.correct-answer {
+  border: 1px solid var(--primaryButtonTextColor) !important;
+}
+.wrong-answer {
+  border: 1px solid red !important;
+}
+.inner-main-container {
+  background-color: var(--secondaryBackgroundColor);
+  // overflow-y: auto;
+  // overflow-x: hidden;
+  // height: 100vh;
+  overflow: hidden !important;
+}
+
+.MuiDrawer-paper {
+  border-top-left-radius: 10px !important;
+  border-top-right-radius: 10px !important;
+}
+
+.driver-popover {
+  max-width: 450px !important;
+  padding: unset !important;
+  background-color: var(--commonContainerBackground) !important;
+
+  .driver-popover-close-btn {
+    font-size: 32px !important;
+    height: 32px !important;
+    color: var(--commonBlackTextColor) !important;
+  }
+  .driver-popover-arrow {
+    display: none !important;
+  }
+  .driver-popover-description {
+    background-color: var(--commonContainerBackground);
+    p {
+      padding: 16px;
+      background-color: var(--commonContainerBackground);
+      color: var(--popNormalTextColor);
+    }
+    img {
+      width: 100%;
+      height: 163px;
+    }
+  }
+  .driver-popover-title {
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    padding: 16px;
+    background-color: var(--commonContainerBackground);
+    color: var(--commonBlackTextColor);
+  }
+  .driver-pagination-container {
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    .driver-pagination-item {
+      width: 4px;
+      height: 4px;
+      background-color: var(--primaryBorderColor);
+      border-radius: 4px;
+    }
+    .driver-pagination-item-current {
+      background-color: var(--walkThroughPaginationColor);
+      width: 4px;
+      height: 4px;
+      border-radius: 4px;
+    }
+  }
+  .driver-popover-navigation-btns {
+    display: flex;
+    padding: 16px;
+    justify-content: space-between !important;
+    .driver-popover-prev-btn {
+      border: 1px solid var(--walkThroughPaginationColor);
+      border-radius: 8px;
+      padding: 8px 16px;
+      background-color: var(--navigationPrevButtonBackgroundColor);
+      text-shadow: none;
+      color: var(--navigationPrevButtonTextColor);
+    }
+    .driver-popover-next-btn {
+      border: 1px solid var(--walkThroughPaginationColor);
+      border-radius: 8px;
+      padding: 8px 16px;
+      background-color: var(--primaryButtonTextColor);
+      text-shadow: none;
+      color: var(--navigationButtonTextColor);
+    }
+  }
+  .driver-popover-progress-text {
+    display: none !important;
+  }
+}
+
+strong {
+  font-weight: 600 !important;
+}
+
+#menu- .MuiPaper-root {
+  background-color: var(--commonContainerBackground) !important;
+}
+
+.scroll-offset {
+  scroll-margin-top: 130px;
+}
+
+a {
+  text-decoration: none !important;
+
+  button {
+    text-decoration: none !important;
+  }
+}
+
+.disable {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.common-tooltip {
+  z-index: 9999 !important;
+}
+
+@media (max-width: 920px) {
+  .main-container:has(.collapse) {
+    .inner-main-container {
+      margin-left: unset !important;
+    }
+  }
+}

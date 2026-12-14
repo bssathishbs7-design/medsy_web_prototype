@@ -1,0 +1,266 @@
+.about-us-page-top {
+  height: 131px;
+  width: 100%;
+}
+.about-us-main-container {
+  padding: 0 14.5%;
+
+  .medical-transformation-conatainer {
+    display: flex;
+    align-items: center;
+    gap: 51px;
+    padding-top: 51px;
+
+    .medical-transformation-right-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+
+      .medical-transformation-header-text {
+        font-weight: 400;
+        font-size: 34px;
+        line-height: 46px;
+        letter-spacing: 0;
+        color: var(--headerNormalTabColor);
+        padding-left: 2px;
+
+        .green-header-text {
+          font-size: 34px;
+          line-height: 46px;
+          letter-spacing: 0;
+          font-weight: 700;
+          color: var(--secondaryGreenTextColor);
+        }
+
+        .dark-green-header-text {
+          font-size: 34px;
+          line-height: 46px;
+          letter-spacing: 0;
+          font-weight: 700;
+          color: var(--primaryGreenBtnColor);
+          position: relative;
+
+          .underline-image {
+            object-fit: cover;
+            position: absolute;
+            left: 0;
+            top: 48px;
+          }
+        }
+      }
+
+      .medical-transformation-content-text {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 22px;
+        letter-spacing: 0;
+        color: var(--headerNormalTabColor);
+        padding-right: 17px;
+      }
+    }
+  }
+
+  .medical-gateway-container {
+    display: flex;
+    align-items: center;
+    padding-top: 82px;
+    gap: 48px;
+
+    .medical-gateway-left-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+
+      .medical-gateway-header-text {
+        font-weight: 400;
+        font-size: 34px;
+        line-height: 46px;
+        letter-spacing: 0;
+        color: var(--headerNormalTabColor);
+
+        .green-header-text {
+          font-size: 34px;
+          line-height: 46px;
+          letter-spacing: 0;
+          font-weight: 400;
+          color: var(--secondaryGreenTextColor);
+        }
+
+        .dark-green-header-text {
+          font-size: 34px;
+          line-height: 46px;
+          letter-spacing: 0;
+          font-weight: 700;
+          color: var(--primaryGreenBtnColor);
+          position: relative;
+
+          .underline-image {
+            position: absolute;
+            object-fit: cover;
+            left: 0;
+            top: 48px;
+          }
+        }
+      }
+
+      .medical-gateway-content-text {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 22px;
+        letter-spacing: 0;
+        color: var(--headerNormalTabColor);
+        padding-right: 17px;
+      }
+    }
+  }
+
+  .medical-vision-container {
+    padding-top: 91px;
+    display: flex;
+    align-items: center;
+    gap: 63px;
+
+    .medical-vision-right-section {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+
+      .vision-text {
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0;
+        color: var(--headerActiveTabColor);
+        background-color: var(--darkGreenTextColor);
+        border-radius: 3px;
+        width: fit-content;
+        padding: 0 21px;
+        text-transform: uppercase;
+      }
+
+      .vision-content {
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 22px;
+        letter-spacing: 0;
+        color: var(--headerNormalTabColor);
+      }
+    }
+  }
+
+  .medical-mission-container {
+    padding: 143px 0 44px 0;
+    display: flex;
+    align-items: center;
+    gap: 68px;
+
+    .medical-mission-left-section {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+
+      .mission-text {
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0;
+        color: var(--headerActiveTabColor);
+        background-color: var(--darkGreenTextColor);
+        border-radius: 3px;
+        width: fit-content;
+        padding: 0 14px;
+        text-transform: uppercase;
+      }
+
+      .mission-content {
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 22px;
+        letter-spacing: 0;
+        color: var(--headerNormalTabColor);
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .about-us-main-container {
+    padding: 0 25px;
+
+    .medical-transformation-conatainer {
+      padding-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 21px;
+
+      .medical-transformation-right-section {
+        display: flex;
+        gap: 22px;
+
+        .medical-transformation-header-text {
+          line-height: 42px !important;
+
+          .green-header-text {
+            line-height: 42px !important;
+          }
+
+          .dark-green-header-text {
+            line-height: 42px !important;
+
+            img {
+              object-fit: cover;
+            }
+          }
+        }
+      }
+    }
+
+    .medical-gateway-container {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 62px;
+      padding-top: 55px;
+
+      .medical-gateway-left-section {
+        display: flex;
+        gap: 21px;
+
+        .medical-gateway-content-text {
+          padding-right: unset;
+        }
+      }
+    }
+
+    .medical-vision-container {
+      padding-top: 31px;
+      display: flex;
+      flex-direction: column;
+      gap: 47px;
+
+      .medical-vision-left-section img {
+        padding-left: 3px;
+      }
+
+      .medical-vision-right-section {
+        display: flex;
+        gap: 28px;
+      }
+    }
+
+    .medical-mission-container {
+      display: flex;
+      flex-direction: column-reverse;
+      padding: 37px 0 26px 0;
+      gap: 64px;
+    }
+  }
+}
+
+.inner-main-container:has(.landing-page-footer-container) {
+  background-color: var(--cardSubTitle) !important;
+}
+
+.inner-main-container:has(.about-us-main-container) {
+  height: 100vh !important;
+  overflow: auto !important;
+}

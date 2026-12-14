@@ -1,0 +1,38 @@
+.pulse-main-container {
+  overflow-y: auto;
+  height: calc(100vh - 200px);
+  padding: 24px;
+  background-color: var(--primaryBackgroundColor);
+  .clinical-thinking-question-title {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 24px;
+    letter-spacing: 0.5px;
+    color: var(--lessonNotesTitleColor);
+  }
+  .clinical-thinking-question-content-container {
+    padding: 16px 16px 8px 16px;
+    .clinical-thinking-question-question-container {
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0.5px;
+      color: var(--lessonNotesTitleColor);
+    }
+    .side-heading {
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0.5px;
+      color: var(--lessonNotesTitleColor);
+    }
+    .side-content {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 21px;
+      letter-spacing: -2%;
+      color: var(--lessonNotesTextColor);
+      padding-left: 8px;
+    }
+  }
+}

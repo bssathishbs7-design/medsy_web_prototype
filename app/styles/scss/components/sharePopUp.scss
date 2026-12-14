@@ -1,0 +1,83 @@
+.share-modal-container {
+  .share-container {
+    min-width: 35%;
+    padding: 36px;
+    background-color: var(--primaryBackgroundColor);
+    border-radius: 8px;
+    outline: none;
+    border: 1px solid var(--primaryBorderColor);
+    .share-via-icons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .copy-to-clipboard {
+      background-color: var(--secondaryBackgroundColor);
+      padding: 8px;
+      border-radius: 8px;
+      justify-content: space-between;
+      input {
+        width: 80%;
+        outline: none;
+        border: none;
+        background-color: var(--secondaryBackgroundColor);
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 100%;
+        letter-spacing: -2%;
+        color: var(--secondaryTextColor);
+      }
+      .copy-link-container {
+        width: 20%;
+        .copy-link-text,
+        .copied-text {
+          width: 64px;
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 100%;
+          letter-spacing: -2%;
+          color: var(--secondaryTextColor);
+        }
+      }
+    }
+    .share-via {
+      span {
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 100%;
+        letter-spacing: -2%;
+      }
+    }
+  }
+}
+
+// <div className='share-container d-flex-col gap-16'>
+// <span className='share-container-title'>Copy URL</span>
+// <div className='copy-to-clipboard d-flex gap-16'>
+//   <input type='text' defaultValue={pathname} />
+//   <div
+//     className='copy-link-container d-flex-al gap-8 cursor-ptr'
+//     onClick={copyToClipBoard}
+//   >
+//     {!copied ? (
+//       <>
+//         <Image src={CopyToBoardIcon} alt='alt' width={16} height={16} />
+//         <span className='copy-link-text'>Copy link</span>
+//       </>
+//     ) : (
+//       <span className='copied-text'>Copied</span>
+//     )}
+//   </div>
+// </div>
+// <div className='share-via d-flex gap-16'>
+//   <span>Share via</span>
+//   <div className='share-via-icons-container d-flex gap-8'>
+//     <Image src={WhatsAppIcon} alt='alt' width={24} height={24} />
+//     <Image src={InstagramIcon} alt='alt' width={24} height={24} />
+
+//     <Image src={GmailIcon} alt='alt' width={24} height={24} />
+//   </div>
+// </div>
+// </div>

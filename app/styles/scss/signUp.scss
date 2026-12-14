@@ -1,0 +1,861 @@
+.sign-up-main-page {
+  display: flex;
+  justify-content: center;
+  // align-items: center;
+  overflow-y: auto;
+  .sig-up-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    // align-items: center;
+    // justify-content: center;
+    gap: 16px;
+    .signup-forms-container {
+      width: 435px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      .mobile-sign-up {
+        width: 435px;
+        background-color: var(--primaryBackgroundColor);
+        border: 1px solid var(--signInPageCommonColor);
+        border-radius: 8px;
+        padding: 17px 40px 20px 43px;
+        gap: 16px;
+        box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+          0px 26px 26px 0px var(--cardShadow2),
+          0px 59px 35px 0px var(--cardShadow3),
+          0px 104px 42px 0px var(--cardShadow4),
+          0px 163px 46px 0px var(--cardShadow5);
+        .mobile-medsy-icon {
+          display: none;
+        }
+
+        .sign-up-text {
+          font-weight: 700;
+          font-size: 34px;
+          // line-height: 24px;
+          letter-spacing: 0.5px;
+          color: var(--primaryGreenBtnColor);
+        }
+        .form-control {
+          gap: 16px;
+          position: relative;
+          justify-content: center;
+          .input-sections-mobile {
+            padding-bottom: 4px;
+            .country-sigup {
+              border: 1px solid #ededed;
+              border-radius: 5px;
+              width: 100%;
+              height: 40px !important;
+            }
+            select {
+              width: 100%;
+              border: none !important;
+            }
+          }
+          .input-sections {
+            // border: 1px solid #ededed;
+            // border-radius: 5px;
+            // width: 100%;
+            // height: 47px !important ;
+
+            // .PhoneInputInput {
+            //   width: 100%;
+            //   border: none;
+            //   border-radius: 8px;
+            //   height: 40px;
+            //   outline: none;
+            //   background-color: var(--phoneInputBackgroundColor);
+
+            // }
+          }
+          .error {
+            border: 1px solid var(--deleteButtonText) !important  ;
+          }
+          .label-text {
+            color: var(--headerNormalTabColor);
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 16px;
+            letter-spacing: 0.5px;
+          }
+
+          .error-text {
+            font-size: 10px;
+            color: var(--deleteButtonText);
+            padding: 0px 8px;
+          }
+
+          .input-error {
+            border: 1px solid var(--deleteButtonText);
+          }
+          .select-input {
+            background-color: var(--primaryBackgroundColor);
+            border-radius: 8px;
+            height: 34px;
+            width: 100%;
+            border-radius: 8px;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            cursor: pointer;
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            .placeholder-para {
+              font-weight: 500;
+              font-size: 12px;
+              line-height: 16px;
+              letter-spacing: 0.5px;
+              color: var(--inputPlaceHolderText);
+              align-items: center;
+              margin-top: 2px;
+            }
+            // .MuiSelect-icon {
+            //    color:  var(--muiDropdownBackground) !important;
+            //    z-index: 10;
+            //    height: 6px !important;
+            //    width:12px !important;
+
+            // }
+            .MuiSelect-icon {
+              display: none;
+            }
+
+            &::after {
+              content: "";
+              position: absolute;
+              right: 38px;
+              top: 67%;
+              transform: translateY(-50%);
+              width: 12px !important;
+              height: 12px !important;
+              align-items: center;
+              background-image: url("../../../public/assests/svg/arrow-down.svg");
+              background-repeat: no-repeat;
+              background-size: contain;
+              // pointer-events: none;
+              // border: 2px solid #848484
+            }
+
+            .MuiOutlinedInput-root {
+              border-radius: 8px !important;
+              font-size: 14px !important;
+              text-align: left;
+              padding: 0 !important;
+              height: 40px !important;
+
+              .MuiOutlinedInput-notchedOutline {
+                border: 1px solid var(--scrollTrackBackgroundColor) !important;
+                box-shadow: 0px 1px 4px 0px var(--signinInputShadowColor) !important;
+                background-color: var(--phoneInputBackgroundColor);
+                padding: 15px !important;
+              }
+
+              .MuiSelect-select {
+                padding: 10px 12px !important;
+                font-size: 14px !important;
+                color: var(--muiDropdownBackground) !important;
+                z-index: 10;
+                margin-left: 0;
+              }
+            }
+            .MuiMenuItem-root {
+              font-size: 14px !important;
+              padding: 8px 12px !important;
+            }
+            .MuiSelect-icon {
+              color: var(--primary-text);
+              right: 12px;
+            }
+          }
+
+          .select-input:has(.default-select:checked) {
+            color: var(--inputPlaceHolderText) !important;
+            font-weight: 500;
+            font-size: 12px;
+            letter-spacing: 0px;
+            option {
+              color: var(--cardTitleColor);
+            }
+          }
+
+          .select-input:focus option:checked {
+            background-color: var(--primaryButtonTextColor) !important;
+            color: var(--commonContainerBackground);
+          }
+        }
+
+        .checkbox {
+          color: var(--cardTitleColor);
+          .MuiButtonBase-root {
+            padding: 0px !important;
+          }
+          .label-text-terms {
+            color: var(--labelTextColor);
+            font-size: 12px;
+            span,
+            a {
+              text-decoration: none;
+              color: var(--tearmsAndConditonColor);
+              font-size: 12px;
+              line-height: 24px;
+            }
+          }
+        }
+        .otp-success {
+          border: 1px solid var(--sucessTextColor);
+          background-color: var(--otpSucessTextColor);
+          color: var(--sucessTextColor);
+          height: 47px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border-radius: 5px;
+          font-size: 14px;
+          font-weight: 300;
+        }
+        .error-box {
+          border: 1px solid var(--errorBoxBorderColor);
+          background-color: var(--errorBoxBorderColor);
+          color: var(--errorTextcColor);
+          height: 40px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border-radius: 5px;
+          font-size: 14px;
+          font-weight: 300;
+
+          .login-para {
+            color: var(--tearmsAndConditonColor);
+            text-decoration: underline;
+            margin-left: 5px;
+            cursor: pointer;
+          }
+        }
+      }
+
+      .sign-in-navigation-div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .new-to-medsy {
+          color: var(--darkGaryText);
+          font-weight: 500;
+          font-size: 14px;
+          line-height: 100%;
+          padding: 4px;
+          span,
+          a {
+            text-decoration: none;
+            font-weight: 700 !important;
+            color: var(--primaryGreenBtnColor);
+          }
+        }
+        .sign-in-btn {
+          font-weight: 500;
+          font-size: 12px;
+          line-height: 18px;
+          letter-spacing: 0%;
+          background-color: var(--commonContainerBackground);
+          box-shadow: 0px 1px 4px 0px var(--signinInputShadowColor) !important;
+          color: var(--primaryButtonTextColor);
+        }
+      }
+      .signup-sso {
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        .sign-up-other-login {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          font-size: 14px;
+          height: 1px;
+          border: 1px solid var(--labelTextColor);
+          p {
+            display: inline-block;
+            padding: 0px 46.5px 0px 45.5px;
+            display: flex;
+            justify-content: center;
+            font-weight: 500;
+            font-size: 14px;
+            align-items: center;
+            background-color: var(--primaryBackgroundColor);
+            color: var(--labelTextColor);
+          }
+        }
+        .sign-in-sso-login {
+          display: flex;
+          flex-direction: row;
+          justify-content: center;
+          gap: 20px;
+          .email-sign-in-btn {
+            padding: 9px 19px 7px 19px;
+            border: 1px solid var(--scrollTrackBackgroundColor);
+            border-radius: 8px;
+            cursor: pointer;
+            height: fit-content;
+          }
+        }
+      }
+      button,
+      input,
+      select {
+        width: 100%;
+        border: 1px solid var(--scrollTrackBackgroundColor);
+        border-radius: 8px;
+        height: 40px;
+        outline: none;
+        background-color: var(--commonContainerBackground);
+        color: var(--cardTitleColor);
+        padding: 0px 8px;
+        box-shadow: 0px 1px 4px 0px var(--signinInputShadowColor) !important;
+        background-color: var(--phoneInputBackgroundColor);
+      }
+      input::placeholder {
+        color: var(--inputPlaceHolderText);
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0px;
+      }
+
+      .sign-up-btn-container {
+        display: flex !important;
+        .sign-up-btn {
+          background-color: var(--siginActiveText);
+          color: var(--commonContainerBackground);
+          font-weight: 500;
+          font-size: 12px;
+          line-height: 18px;
+          letter-spacing: 0%;
+          .sign-up-btn-text {
+            display: flex;
+            align-items: center;
+            justify-self: center;
+            gap: 5px;
+            // background: var(--primaryGreenBtnColor);
+          }
+        }
+      }
+    }
+    .email-signup {
+      width: 400px;
+      height: max-content;
+      background-color: var(--commonContainerBackground);
+      border: 1px solid var(--scrollTrackBackgroundColor);
+      border-radius: 8px;
+      padding: 16px 24px;
+      gap: 16px;
+      box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+        0px 26px 26px 0px var(--cardShadow2),
+        0px 59px 35px 0px var(--cardShadow3),
+        0px 104px 42px 0px var(--cardShadow4),
+        0px 163px 46px 0px var(--cardShadow5);
+      color: var(--cardTitleColor);
+      .sign-up-option-text {
+        color: var(--secondaryTextColor);
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 18px;
+        letter-spacing: 0%;
+      }
+      .email-sign-up-btn {
+        // width: 100%;
+        padding: 16px;
+        display: flex;
+        border: 1px solid var(--scrollTrackBackgroundColor);
+        border-radius: 8px;
+        height: 34px;
+        gap: 8px;
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 18px;
+        letter-spacing: 0%;
+        color: var(--primaryButtonTextColor);
+        background-color: var(--commonContainerBackground);
+        box-shadow: 0px 1px 4px 0px var(--signinInputShadowColor) !important;
+
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+  .signup-forms-container::-webkit-scrollbar {
+    display: none !important;
+  }
+}
+// @media (max-width: 700px) {
+//   .sig-up-container {
+//     .mobile-sign-up {
+//       width: 80%;
+//     }
+//     .email-signup {
+//       width: 80%;
+//     }
+//   }
+// }
+
+.header-medsy-icon {
+  width: 31.8%;
+  height: 92.4%;
+  border-radius: 0px 0px 55px 55px;
+  background: var(--loginPageImageBackground);
+  display: flex;
+  align-items: center;
+  .medsy-icon {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 999px) {
+  .sign-up-main-page {
+    display: flex;
+    // justify-content: center;
+    // align-items: center;
+    overflow-y: unset;
+    .sig-up-container {
+      // width: 100%;
+      // height: 100%;
+      display: flex;
+      // align-items: center;
+      // justify-content: center;
+      // gap: 16px;
+      .signup-forms-container {
+        width: 347px !important;
+        display: flex;
+        flex-direction: column;
+        // gap: 16px;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+        .mobile-sign-up {
+          width: 100% !important;
+          background-color: var(--primaryBackgroundColor);
+          border: 1px solid var(--signInPageCommonColor);
+          border-radius: 8px;
+          padding: 17px 25px 20px 21px;
+          gap: 0px !important;
+          // gap: 16px;
+          box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+            0px 26px 26px 0px var(--cardShadow2),
+            0px 59px 35px 0px var(--cardShadow3),
+            0px 104px 42px 0px var(--cardShadow4),
+            0px 163px 46px 0px var(--cardShadow5);
+          .mobile-medsy-icon {
+            display: block;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            margin-bottom: 17px;
+            .mobile-medsy-text {
+              font-size: 14px;
+              font-weight: 300;
+              color: var(----headerNormalTabColor);
+              align-items: center;
+              display: flex;
+              flex-direction: column;
+              span {
+                font-size: 14px;
+                font-weight: 700;
+                color: var(--primaryGreenBtnColor);
+              }
+            }
+          }
+
+          .sign-up-text {
+            font-weight: 700;
+            font-size: 34px;
+            // line-height: 24px;
+            // letter-spacing: 0.5px;
+            line-height: 100%;
+            padding-bottom: 30px !important;
+            color: var(--primaryGreenBtnColor);
+          }
+          .form-control {
+            gap: 17px;
+            position: relative;
+            justify-content: center;
+            .input-sections-mobile {
+              padding-bottom: 4px;
+              .country-sigup {
+                border: 1px solid #ededed;
+                border-radius: 5px;
+                width: 100%;
+                height: 40px !important;
+              }
+              select {
+                width: 100%;
+                border: none !important;
+              }
+            }
+            .input-sections {
+              // border: 1px solid #ededed;
+              // border-radius: 5px;
+              // width: 100%;
+              // height: 47px !important ;
+
+              // .PhoneInputInput {
+              //   width: 100%;
+              //   border: none;
+              //   border-radius: 8px;
+              //   height: 40px;
+              //   outline: none;
+              //   background-color: var(--phoneInputBackgroundColor);
+
+              // }
+            }
+            .error {
+              border: 1px solid var(--deleteButtonText) !important  ;
+            }
+            .label-text {
+              color: var(--headerNormalTabColor);
+              font-weight: 500;
+              font-size: 12px;
+              line-height: 16px;
+              letter-spacing: 0.5px;
+            }
+
+            .error-text {
+              font-size: 10px;
+              color: var(--deleteButtonText);
+              padding: 0px 8px;
+            }
+
+            .input-error {
+              border: 1px solid var(--deleteButtonText);
+            }
+            .select-input {
+              background-color: var(--primaryBackgroundColor);
+              border-radius: 8px;
+              height: 34px;
+              width: 100%;
+              border-radius: 8px;
+              appearance: none;
+              -webkit-appearance: none;
+              -moz-appearance: none;
+              cursor: pointer;
+              background-repeat: no-repeat;
+              background-position: right 12px center;
+              background-size: 16px;
+              .placeholder-para {
+                font-weight: 500;
+                font-size: 12px;
+                line-height: 16px;
+                letter-spacing: 0.5px;
+                color: var(--inputPlaceHolderText);
+                align-items: center;
+                margin-top: 2px;
+              }
+              // .MuiSelect-icon {
+              //    color:  var(--muiDropdownBackground) !important;
+              //    z-index: 10;
+              //    height: 6px !important;
+              //    width:12px !important;
+
+              // }
+              .MuiSelect-icon {
+                display: none;
+              }
+
+              &::after {
+                content: "";
+                position: absolute;
+                right: 19px;
+                top: 67%;
+                transform: translateY(-50%);
+                width: 12px !important;
+                height: 12px !important;
+                align-items: center;
+                background-image: url("../../../public/assests/svg/arrow-down.svg");
+                background-repeat: no-repeat;
+                background-size: contain;
+                // pointer-events: none;
+                // border: 2px solid #848484
+              }
+
+              .MuiOutlinedInput-root {
+                border-radius: 8px !important;
+                font-size: 14px !important;
+                text-align: left;
+                padding: 0 !important;
+                height: 40px !important;
+
+                .MuiOutlinedInput-notchedOutline {
+                  border: 1px solid var(--scrollTrackBackgroundColor) !important;
+                  box-shadow: 0px 1px 4px 0px var(--signinInputShadowColor) !important;
+                  background-color: var(--phoneInputBackgroundColor);
+                  padding: 15px !important;
+                }
+
+                .MuiSelect-select {
+                  padding: 10px 12px !important;
+                  font-size: 14px !important;
+                  color: var(--muiDropdownBackground) !important;
+                  z-index: 10;
+                  margin-left: 0 !important;
+                }
+              }
+              .MuiMenuItem-root {
+                font-size: 14px !important;
+                padding: 8px 12px !important;
+              }
+              .MuiSelect-icon {
+                color: var(--primary-text);
+                right: 12px;
+              }
+            }
+
+            .select-input:has(.default-select:checked) {
+              color: var(--inputPlaceHolderText) !important;
+              font-weight: 500;
+              font-size: 12px;
+              letter-spacing: 0px;
+              option {
+                color: var(--cardTitleColor);
+              }
+            }
+
+            .select-input:focus option:checked {
+              background-color: var(--primaryButtonTextColor) !important;
+              color: var(--commonContainerBackground);
+            }
+          }
+
+          .checkbox {
+            color: var(--cardTitleColor);
+            .MuiButtonBase-root {
+              padding: 0px !important;
+            }
+            .label-text-terms {
+              color: var(--labelTextColor);
+              font-size: 12px;
+              span,
+              a {
+                text-decoration: none;
+                color: var(--tearmsAndConditonColor);
+                font-size: 12px;
+                line-height: 24px;
+              }
+            }
+          }
+          .otp-success {
+            border: 1px solid var(--sucessTextColor);
+            background-color: var(--otpSucessTextColor);
+            color: var(--sucessTextColor);
+            height: 47px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 300;
+          }
+          .error-box {
+            border: 1px solid var(--errorBoxBorderColor);
+            background-color: var(--errorBoxBorderColor);
+            color: var(--errorTextcColor);
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 300;
+
+            .login-para {
+              color: var(--tearmsAndConditonColor);
+              text-decoration: underline;
+              margin-left: 5px;
+              cursor: pointer;
+            }
+          }
+        }
+
+        .sign-in-navigation-div {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          .new-to-medsy {
+            color: var(--darkGaryText);
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 100%;
+            padding: 4px;
+            padding-top: 21px;
+            margin-bottom: 17px;
+            span,
+            a {
+              text-decoration: none;
+              font-weight: 700 !important;
+              color: var(--primaryGreenBtnColor);
+            }
+          }
+          .sign-in-btn {
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 18px;
+            letter-spacing: 0%;
+            background-color: var(--commonContainerBackground);
+            box-shadow: 0px 1px 4px 0px var(--signinInputShadowColor) !important;
+            color: var(--primaryButtonTextColor);
+          }
+        }
+        .signup-sso {
+          align-items: center;
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+          .sign-up-other-login {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            font-size: 14px;
+            height: 1px;
+            border: 1px solid var(--labelTextColor);
+            p {
+              display: inline-block;
+              padding: 10px 25px 11px 25px;
+              display: flex;
+              justify-content: center;
+              font-weight: 500;
+              font-size: 14px;
+              align-items: center;
+              background-color: var(--primaryBackgroundColor);
+              color: var(--labelTextColor);
+            }
+          }
+          .sign-in-sso-login {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 20px;
+            .email-sign-in-btn {
+              padding: 9px 19px 7px 19px;
+              border: 1px solid var(--scrollTrackBackgroundColor);
+              border-radius: 8px;
+              cursor: pointer;
+              height: fit-content;
+            }
+          }
+        }
+        button,
+        input,
+        select {
+          width: 100%;
+          border: 1px solid var(--scrollTrackBackgroundColor);
+          border-radius: 8px;
+          height: 40px;
+          outline: none;
+          background-color: var(--commonContainerBackground);
+          color: var(--cardTitleColor);
+          padding: 0px 8px;
+          box-shadow: 0px 1px 4px 0px var(--signinInputShadowColor) !important;
+          background-color: var(--phoneInputBackgroundColor);
+        }
+        input::placeholder {
+          color: var(--inputPlaceHolderText);
+          font-weight: 500;
+          font-size: 12px;
+          line-height: 16px;
+          letter-spacing: 0px;
+        }
+
+        .sign-up-btn-container {
+          display: flex !important;
+          .sign-up-btn {
+            background-color: var(--siginActiveText);
+            color: var(--commonContainerBackground);
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 18px;
+            letter-spacing: 0%;
+            .sign-up-btn-text {
+              display: flex;
+              align-items: center;
+              justify-self: center;
+              gap: 5px;
+              // background: var(--primaryGreenBtnColor);
+            }
+          }
+        }
+      }
+      .email-signup {
+        width: 400px;
+        height: max-content;
+        background-color: var(--commonContainerBackground);
+        border: 1px solid var(--scrollTrackBackgroundColor);
+        border-radius: 8px;
+        padding: 16px 24px;
+        gap: 16px;
+        box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+          0px 26px 26px 0px var(--cardShadow2),
+          0px 59px 35px 0px var(--cardShadow3),
+          0px 104px 42px 0px var(--cardShadow4),
+          0px 163px 46px 0px var(--cardShadow5);
+        color: var(--cardTitleColor);
+        .sign-up-option-text {
+          color: var(--secondaryTextColor);
+          font-weight: 500;
+          font-size: 12px;
+          line-height: 18px;
+          letter-spacing: 0%;
+        }
+        .email-sign-up-btn {
+          // width: 100%;
+          padding: 16px;
+          display: flex;
+          border: 1px solid var(--scrollTrackBackgroundColor);
+          border-radius: 8px;
+          height: 34px;
+          gap: 8px;
+          font-weight: 500;
+          font-size: 12px;
+          line-height: 18px;
+          letter-spacing: 0%;
+          color: var(--primaryButtonTextColor);
+          background-color: var(--commonContainerBackground);
+          box-shadow: 0px 1px 4px 0px var(--signinInputShadowColor) !important;
+
+          align-items: center;
+          justify-content: center;
+        }
+      }
+    }
+    .signup-forms-container::-webkit-scrollbar {
+      display: none !important;
+    }
+  }
+  .header-medsy-icon {
+    height: 0px !important;
+    display: none;
+  }
+}
+
+.sign-in-terms-conditions {
+  align-items: center;
+  text-align: center;
+  font-size: 14px !important;
+  line-height: 24px !important;
+  font-weight: 400 !important;
+  color: var(--labelTextColor);
+  span,
+  a {
+    text-decoration: none;
+    color: var(--tearmsAndConditonColor);
+  }
+}

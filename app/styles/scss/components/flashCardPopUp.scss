@@ -1,0 +1,101 @@
+// <div className="flashcard-container">
+// <div className="flashcard-header-container">
+//   <div className="flashcard-header-title">Did you know?</div>
+//   <Image src={CrossIcon} alt="alt" width={16} height={16} />
+// </div>
+// <div className="flashcard-content-container">
+//   <div className="flashcard-content">
+//     Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nulla amet
+//     nesciunt praesentium aliquam veniam assumenda velit enim dignissimos
+//     maiores dolorem, temporibus nihil laboriosam? Debitis placeat
+//     molestias cumque, iste alias deleniti?
+//   </div>
+// </div>
+// <div className="flashcard-footer-container">
+//   <div className="flashcard-footer-top-container">
+//     <div className="flashcard-footer-top-container-btn">
+//       <Image src={ViewAnswerIcon} alt="alt" width={16} height={16} />
+//       <span>View Answer</span>
+//     </div>
+//     <div className="flashcard-footer-top-container-btn">
+//       <Image src={ViewAnswerIcon} alt="alt" width={16} height={16} />
+//       <span>Share</span>
+//     </div>
+//   </div>
+//   <div className="flashcard-footer-bottom-container">
+//     <input type="checkbox" name="" id="" />
+//     <span>Disable for this session</span>
+//   </div>
+// </div>
+// </div>
+.flash-card-modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  .flashcard-container {
+    height: fit-content;
+    background-color: #e9eaeb;
+    border-radius: 8px;
+    width: 30%;
+
+    .flashcard-header-container {
+      padding: 19px 16px;
+      .flashcard-header-title {
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 18px;
+        letter-spacing: 0%;
+        color: var(--tertiaryTextColor);
+      }
+    }
+    .flashcard-content {
+      color: var(--primaryBackgroundColor);
+      background-color: var(--primaryButtonTextColor);
+      padding: 24px;
+      height: 41.12vh;
+      overflow-y: auto;
+      .answer,
+      .question {
+        color: var(--tertiaryTextColor);
+      }
+      .flashcard-3-container {
+        .flashcard-3-container-img {
+          width: 98%;
+          height: 19.12vh;
+        }
+      }
+    }
+    .flashcard-footer-container {
+      .flashcard-footer-top-container {
+        width: 100%;
+        padding: 16px;
+        border: 1px solid var(--primaryBackgroundColor);
+        span {
+          font-weight: 500;
+          font-size: 12px;
+          line-height: 18px;
+          letter-spacing: 0%;
+          color: var(--primaryButtonTextColor);
+        }
+        .flashcard-footer-top-container-btn {
+          justify-content: center;
+          width: 49%;
+          padding: 8px 12px;
+          background-color: var(--primaryBackgroundColor);
+          border-radius: 8px;
+          border: 1px solid var(--collapseBorderColor);
+        }
+      }
+      .flashcard-footer-bottom-container {
+        padding: 16px;
+        span {
+          font-weight: 500;
+          font-size: 14px;
+          line-height: 18px;
+          letter-spacing: 0%;
+        }
+      }
+    }
+  }
+}

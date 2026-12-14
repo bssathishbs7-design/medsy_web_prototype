@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/themes.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/base.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/components.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/styles.css">
+  <link rel="stylesheet" href="site.css?v=20261202">
+  <style>
+    /* Link colour, inline and first. It is declared properly in site.css, but that
+       is an external stylesheet: until it arrives, every anchor on the page paints
+       at the UA default — and on these pages the loudest anchors are the on-dark
+       hero CTAs, so the flash is #0000EE on deep forest, about 1.4:1. An inline
+       rule in the parent helmet applies at first paint, so there is no window in
+       which a link is unstyled. Kept to the two declarations that cause the flash;
+       site.css still owns hover, focus and every component treatment. */
+    a { color: var(--text-brand); text-decoration: none; }
+    .btn-onDark, [data-band="deep"] a.btn, footer a.btn { color: var(--on-dark-text, #fff); }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/_ds_bundle.js"></script>
+  <style>
+    /* Leader cards sit on a shared perspective so the hover tilt reads as one
+       lit stage rather than three unrelated cards each with its own vanishing
+       point. The tilt is on an inner layer so the card's own shadow stays flat
+       and the depth comes from the monogram lifting out of it.
+       Three leaders balance at 3 or at 1, never at 2 — auto-fit left a 2+1
+       orphan across the tablet band — so the columns are declared steps, like
+       .tm-vals and the footer below. Stacked, grid-auto-rows:1fr keeps every
+       card the height of the tallest. */
+    .tm-grid { perspective: 1400px; perspective-origin: 50% 30%;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr; gap: clamp(16px, 2vw, 24px); }
+    @media (max-width: 999px) { .tm-grid { grid-template-columns: minmax(0, 1fr); } }
+    .tm-card { position: relative; overflow: hidden; background: var(--surface-card);
+      display: flex; flex-direction: column;
+      border: 1px solid var(--line-soft); border-radius: var(--r-lg); padding: clamp(24px, 2.6vw, 32px);
+      box-shadow: var(--shadow-md); transform-style: preserve-3d;
+      transition: transform .38s var(--ease-spring), box-shadow .38s var(--ease-standard), border-color var(--dur-hover) var(--ease-standard); }
+    /* The lockup would blockify to full width as a flex or grid child and
+       stretch the ring — which is absolutely positioned against it — into an
+       ellipse. align-self covers the flex column, justify-self the grids. */
+    .tm-lockup { align-self: flex-start; justify-self: start; }
+    /* The one element allowed to grow in the stacked layouts. It absorbs the
+       difference between a two-line and a three-line description, so the tag
+       rule lands at the foot of every card whatever the copy does. */
+    .tm-body { flex: 1 1 auto; }
+    /* Wraps rather than clips (the card is overflow:hidden). align-content and
+       align-items keep a one-line row at the top of a tag track that a
+       neighbour's two-line row has made taller, instead of stretching pills. */
+    .tm-tags { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line-soft);
+      display: flex; flex-wrap: wrap; align-content: flex-start; align-items: flex-start; gap: 7px; }
+    .tm-tags > * { flex: 0 0 auto; }
+    /* Side by side, each card is a subgrid on five shared rows — monogram,
+       name, role, description, tags — so every divider rule sits at one height
+       across the row whatever the copy does. That is what allows the tag row to
+       wrap: at the narrow end of the 3-up band a three-tag row takes a second
+       line in all three tag tracks at once, rather than being clipped by the
+       card's overflow:hidden or knocking one divider out of step. */
+    @media (min-width: 1000px) {
+      .tm-grid { grid-auto-rows: auto; }
+      .tm-grid > .tm-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+    }
+    .tm-card:hover { transform: translateY(-8px) rotateX(4deg) rotateY(-4deg); box-shadow: var(--shadow-lg); border-color: var(--line-mint); }
+    .tm-card::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(140% 90% at 18% 0%, rgba(95,232,177,.16) 0%, transparent 62%);
+      opacity: 0; transition: opacity .38s var(--ease-standard); }
+    .tm-card:hover::before { opacity: 1; }
+    .tm-mono { position: relative; width: 92px; height: 92px; border-radius: 28px; display: flex;
+      align-items: center; justify-content: center; font-family: var(--f-display); font-size: 30px;
+      font-weight: 850; letter-spacing: -.02em; transform: translateZ(0); transition: transform .38s var(--ease-spring); }
+    .tm-card:hover .tm-mono { transform: translateZ(46px) rotate(-4deg); }
+    .tm-ring { position: absolute; inset: -17px; border-radius: 50%; border: 1px dashed var(--line-mint);
+      animation: spinSlow 26s linear infinite; }
+    .tm-orb { position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px;
+      border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(95,232,177,.22); }
+    /* One card per row is a lot of width for a stacked bio. Between the 3-up
+       fold and phone width the card turns on its side instead — monogram in a
+       fixed first column, the same text block beside it — so the row keeps a
+       card's proportions rather than becoming a slab. Below 520px there isn't
+       width for both, and it stacks back. */
+    @media (max-width: 999px) and (min-width: 520px) {
+      /* Rows are declared rather than left implicit: a spanning first column
+         distributes its slack across every row it crosses, which floated the
+         name, the role and the description apart into three unrelated bands.
+         One 1fr row (the description) absorbs the difference instead, so the
+         name and role stay locked together and the tag rule sits at the foot.
+         The monogram is pinned to 92 square for the same reason the base rule
+         keeps .tm-lockup shrink-to-fit \u2014 .tm-ring is inset against this box,
+         so any stretch turns the dashed circle into a rotating ellipse. */
+      .tm-card { display: grid; grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr auto;
+        column-gap: clamp(22px, 3vw, 34px); align-items: start; }
+      .tm-lockup { grid-column: 1; grid-row: 1 / span 4;
+        width: 92px; height: 92px; margin-bottom: 0; }
+      .tm-body { flex: none; }
+      .tm-tags { margin-top: 18px; }
+    }
+    @media (hover: none) { .tm-card:hover { transform: none; } .tm-card:hover .tm-mono { transform: none; } }
+    .tm-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-family: var(--f-caps);
+      font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+    .tm-eyebrow::before { content: ''; width: 30px; height: 2px; border-radius: 2px; background: currentColor; opacity: .75; }
+    .tm-val { background: var(--surface-card); border: 1px solid var(--line-soft); border-radius: var(--r);
+      padding: clamp(18px, 2.2vw, 24px); box-shadow: var(--shadow-sm);
+      transition: transform var(--dur-hover) var(--ease-standard), box-shadow var(--dur-hover) var(--ease-standard), border-color var(--dur-hover) var(--ease-standard); }
+    .tm-val:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--line-mint); }
+    /* Declared fold steps (the footers' own rule): four value cards balance
+       at 4, 2 or 1 — auto-fit passed through a ragged 3+1 across the tablet
+       range, leaving the fourth value stranded alone. */
+    .tm-vals { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 1139px) { .tm-vals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 619px) { .tm-vals { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</helmet>
+
+<dc-import name="Site Header" current="team" title="Our team" description="The engineers and educators behind Medsy — a small Chennai leadership team building medical education software alongside the faculty who use it." cta-label="Request demo" skip-to="#main" hint-size="100%,72px"></dc-import>
+
+<main id="main" style="display:block;">
+
+  <section data-band="deep" style="position:relative;overflow:hidden;background:var(--grad-deep);color:var(--on-dark-text);padding:clamp(52px,7vw,96px) clamp(16px,4vw,64px) clamp(52px,6.5vw,84px);">
+    <div aria-hidden="true" style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:26px 26px;opacity:.5;pointer-events:none;"></div>
+    <div aria-hidden="true" class="sp-back" style="position:absolute;top:-300px;right:-200px;width:660px;height:660px;border-radius:50%;border:1px dashed rgba(95,232,177,.14);pointer-events:none;"></div>
+    <div style="position:relative;max-width:1180px;margin:0 auto;">
+      <nav aria-label="Breadcrumb" style="margin-bottom:clamp(22px,3vw,34px);">
+        <ol style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:13px;color:var(--on-dark-muted);">
+          <li><a href="/" style="color:var(--on-dark-muted);" target="_top">Home</a></li>
+          <li aria-hidden="true" style="opacity:.5;">›</li>
+          <li aria-current="page" style="color:var(--mint);font-weight:650;">Our team</li>
+        </ol>
+      </nav>
+      <span class="tm-eyebrow" style="color:var(--mint);animation:riseIn var(--dur-entrance) var(--ease-spring) both;">Our team</span>
+      <h1 style="margin:16px 0 0;font-family:var(--f-display);font-size:clamp(34px,5.4vw,60px);line-height:1.03;letter-spacing:-.035em;font-weight:850;color:var(--white);max-width:16em;text-wrap:pretty;animation:riseIn calc(var(--dur-entrance)*1.2) var(--ease-spring) .08s both;">Engineers and educators, building for the same&nbsp;classroom.</h1>
+      <p style="margin:20px 0 0;font-size:clamp(16px,2vw,19px);line-height:1.62;color:var(--on-dark-muted);max-width:36em;text-wrap:pretty;animation:riseIn calc(var(--dur-entrance)*1.2) var(--ease-spring) .18s both;">Medsy is made by a small leadership team in Chennai, working directly with medical faculty rather than around them.</p>
+    </div>
+  </section>
+
+  <section style="padding:clamp(46px,6vw,84px) clamp(16px,4vw,64px);background:var(--surface);">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div class="tm-grid" data-rv-stagger="">
+        <sc-for list="{{ leaders }}" as="p" hint-placeholder-count="3">
+          <article class="tm-card">
+            <div class="tm-lockup" style="position:relative;display:inline-flex;margin-bottom:clamp(22px,2.6vw,30px);">
+              <span aria-hidden="true" class="tm-ring" style="animation-delay:{{ p.delay }}"></span>
+              <span aria-hidden="true" class="tm-orb" style="animation:spinSlow 26s linear infinite;"></span>
+              <span class="tm-mono plinth" aria-hidden="true">{{ p.mono }}</span>
+            </div>
+            <h2 style="margin:0;font-family:var(--f-display);font-size:clamp(20px,2.3vw,24px);line-height:1.16;letter-spacing:-.025em;font-weight:800;color:var(--text-strong);text-wrap:pretty;">{{ p.name }}</h2>
+            <div style="margin-top:8px;font-family:var(--f-caps);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--text-brand);">{{ p.role }}</div>
+            <p class="tm-body" style="margin:15px 0 0;font-size:14.5px;line-height:1.62;color:var(--text-muted);text-wrap:pretty;">{{ p.scope }}</p>
+            <div class="tm-tags">
+              <sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="3">
+                <span style="padding:6px 11px;border-radius:var(--r-pill);background:var(--mint-50);border:1px solid var(--line-soft);font-size:12px;font-weight:600;color:var(--text-brand);white-space:nowrap;">{{ t }}</span>
+              </sc-for>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:clamp(46px,6vw,84px) clamp(16px,4vw,64px);background:var(--surface-soft);">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="max-width:42em;margin-bottom:clamp(28px,3.6vw,44px);" data-rv="">
+        <span class="tm-eyebrow" style="color:var(--text-brand);">How we work</span>
+        <h2 style="margin:15px 0 0;font-family:var(--f-display);font-size:clamp(26px,3.6vw,42px);line-height:1.1;letter-spacing:-.032em;font-weight:800;color:var(--text-strong);text-wrap:pretty;">A small team, close to the people who use it.</h2>
+      </div>
+      <div data-rv-stagger="" class="tm-vals" style="display:grid;gap:clamp(14px,1.8vw,20px);">
+        <sc-for list="{{ values }}" as="v" hint-placeholder-count="4">
+          <div class="tm-val" data-lift="true">
+            <span class="plinth" style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+              <x-import component-from-global-scope="VerdantDesignSystem_000710.Icon" name="{{ v.icon }}" size="{{ 21 }}" hint-size="21px,21px"></x-import>
+            </span>
+            <div style="font-family:var(--f-display);font-size:17px;font-weight:750;letter-spacing:-.018em;color:var(--text-strong);margin-bottom:7px;">{{ v.title }}</div>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:var(--text-muted);text-wrap:pretty;">{{ v.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section data-band="deep" style="position:relative;overflow:hidden;background:var(--forest);color:var(--on-brand);padding:clamp(46px,6vw,84px) clamp(16px,4vw,64px);">
+    <div aria-hidden="true" class="sp-slow" style="position:absolute;top:-220px;left:-140px;width:540px;height:540px;border-radius:50%;border:1px solid rgba(255,255,255,.14);pointer-events:none;"></div>
+    <div aria-hidden="true" style="position:absolute;bottom:-160px;right:-90px;width:360px;height:360px;border-radius:50%;border:1px dashed rgba(95,232,177,.2);pointer-events:none;"></div>
+    <div style="position:relative;max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(20px,3vw,40px);" data-rv="s">
+      <div style="flex:1 1 340px;min-width:0;">
+        <span class="tm-eyebrow" style="color:var(--mint-400);">Join us</span>
+        <h2 style="margin:15px 0 0;font-family:var(--f-display);font-size:clamp(24px,3.4vw,40px);line-height:1.08;letter-spacing:-.032em;font-weight:850;color:var(--white);max-width:16em;text-wrap:pretty;">If you have taught medicine, or built for people who do — we should talk.</h2>
+        <p style="margin:15px 0 0;font-size:clamp(15px,1.9vw,17px);line-height:1.62;color:var(--on-dark-muted);max-width:32em;text-wrap:pretty;">We hire slowly and in the open. Tell us what you would fix about medical assessment first.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:11px;">
+        <x-import component-from-global-scope="VerdantDesignSystem_000710.Button" variant="secondary" size="lg" href="mailto:info@medsy.ai?subject=Working%20at%20Medsy" hint-size="auto,52px">Write to us</x-import>
+        <a class="btn btn-lg btn-onDark" href="/aboutus" target="_top">Why we exist</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<dc-import name="Site Footer" current="team" hint-size="100%,420px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  renderVals() {
+    /* Names, titles and each office's areas of responsibility are as supplied
+       by Medsy; the description says what that office owns — never an invented
+       career history. Tags repeat the supplied areas in the supplied order.
+       Photographs can drop in later without touching the layout: the monogram
+       plinth is already the portrait slot. */
+    return {
+      leaders: [
+        {
+          mono: 'RK', delay: '0s',
+          name: 'Rajkumar K R', role: 'Founder & CEO',
+          scope: 'Sets Medsy\u2019s vision and strategy, and owns the product roadmap\u00a0\u2014 what gets built, in what order, and why.',
+          tags: ['Strategy', 'Product roadmap', 'Vision']
+        },
+        {
+          mono: 'S', delay: '-8s',
+          name: 'Siva', role: 'Chief Growth Officer',
+          scope: 'Leads growth and marketing, and owns Medsy\u2019s relationships with the colleges and universities it serves.',
+          tags: ['Institutions', 'Marketing', 'Growth']
+        },
+        {
+          mono: 'K', delay: '-16s',
+          name: 'Kalaiprasath', role: 'Chief Operating Officer',
+          scope: 'Runs delivery and institutional rollout\u00a0\u2014 onboarding, training faculty, and keeping deployments on schedule.',
+          tags: ['Operations', 'Faculty training']
+        }
+      ],
+      values: [
+        { icon: 'users', title: 'Faculty in the room', body: 'Every format we ship was reviewed by someone who has set a paper and marked it.' },
+        { icon: 'target', title: 'One question at a time', body: 'We would rather tag 124,105 items properly than claim a million untagged ones.' },
+        { icon: 'shield-check', title: 'Evidence, not adjectives', body: 'If a claim cannot be shown in a report, it does not go on a slide.' },
+        { icon: 'zap', title: 'Ship, watch, correct', body: 'Small releases, in real colleges, with the people using them close enough to complain.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

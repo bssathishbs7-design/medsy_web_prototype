@@ -1,0 +1,19 @@
+.common-carousel-wrapper {
+  width: 100%;
+
+  .slick-slider {
+    width: 100%;
+  }
+
+  .slick-track {
+    display: flex !important;
+  }
+
+  .slick-slide {
+    padding: 0 6px;
+  }
+
+  .slick-list {
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,33 @@
+.blog-page-main-wrapper {
+  width: 100%;
+  height: auto;
+  // height: calc(100dvh - 85px);
+  // overflow-y: auto;
+}
+
+// .blog-page-header-wrapper {
+//   width: 100%;
+//   position: fixed;
+//   z-index: 999;
+//   background-color: #faf9f9;
+// }
+// .blog-page-main-content-wrapper {
+//   padding-top: 70px;
+// }
+// @media (max-width: 480px) {
+//   .blog-page-main-content-wrapper {
+//     padding-top: 53px;
+//   }
+// }
+
+@media (max-width: 920px) {
+  .blog-page-main-wrapper {
+    width: 100%;
+    height: unset;
+  }
+}
+
+.inner-main-container:has(.blog-page-main-wrapper) {
+  height: 100vh !important;
+  overflow: auto !important;
+}

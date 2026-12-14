@@ -1,0 +1,23 @@
+/* ============================================================
+   MEDSY — DESIGN SYSTEM ENTRY POINT
+   Consumers link this one file. It reaches every token, font,
+   base style and component class in the system.
+   Order matters: fonts + tokens first, then base, then components.
+   ============================================================ */
+@import url("./tokens/fonts.css");
+@import url("./tokens/colors.css");
+@import url("./tokens/typography.css");
+@import url("./tokens/spacing.css");
+@import url("./tokens/effects.css");
+@import url("./base.css");
+@import url("./components.css");
+@import url("./patterns.css");
+@import url("./prose.css");
+@import url("./learning.css");
+@import url("./diagrams.css");
+@import url("./guidance.css");
+@import url("./ai.css");
+@import url("./controls.css");
+@import url("./clinical.css");
+@import url("./viz.css");
+@import url("./tokens/themes.css");

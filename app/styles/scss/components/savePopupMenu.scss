@@ -1,0 +1,30 @@
+.popup {
+  background-color: var(--commonContainerBackground) !important;
+  .menu-1 {
+    box-shadow: 0px 1px 3px 0px var(--Shadow1), 0px 5px 5px 0px var(--Shadow2),
+      0px 11px 7px 0px var(--Shadow3), 0px 20px 8px 0px var(--Shadow4),
+      0px 32px 9px 0px var(--Shadow5);
+    border-radius: 8px;
+    .move-menu {
+      padding: 10px 16px;
+      .menu {
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 21px;
+        letter-spacing: 0%;
+        color: var(--popNormalTextColor);
+      }
+    }
+
+    .delete-menus {
+      padding: 10px 16px;
+      .deletes {
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 21px;
+        letter-spacing: 0%;
+        color: var(--deleteButtonText);
+      }
+    }
+  }
+}

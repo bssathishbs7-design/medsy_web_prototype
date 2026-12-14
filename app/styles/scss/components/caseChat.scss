@@ -1,0 +1,52 @@
+.case-chat-limit {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.case-chat-limit-warn {
+  color: #d32f2f;
+  opacity: 1;
+}
+
+.case-chat-result {
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--componentselectionbuttonbordercolor);
+
+  ul {
+    margin: 4px 0 0 18px;
+  }
+}
+
+// Section titles in the result (Answer, Explanation, ...) stand above their text.
+.case-chat-section {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+
+  p {
+    margin: 0;
+  }
+}
+
+.case-chat-heading {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.case-chat-mark {
+  font-weight: 600;
+  font-size: 16px;
+  color: #00a575;
+}
+
+.case-chat-error {
+  color: #d32f2f;
+  font-size: 13px;
+}
+
+.case-chat-best {
+  font-size: 13px;
+  opacity: 0.75;
+}

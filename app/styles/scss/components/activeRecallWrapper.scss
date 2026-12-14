@@ -1,0 +1,189 @@
+.active-recall-cards {
+  //   display: flex;
+  //   flex-direction: row;
+  //   flex-wrap: wrap;
+  //   height: calc(100vh - 64px);
+  //   overflow: auto;
+  //   gap: 20px;
+  //   padding: 20px;
+
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(23%, 1fr));
+  grid-template-rows: repeat(auto-fill, 185px);
+  grid-gap: 16px;
+  gap: 16px;
+  padding: 16px;
+  background-color: var(--secondaryBackgroundColor);
+  height: calc(100vh - 98px);
+  overflow-y: auto;
+
+  .active-recall-single-card {
+    padding: 16px;
+    border: 1px solid var(--collapseBorderColor);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    height: fit-content;
+    background-color: var(--commonContainerBackground);
+    box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+      0px 26px 26px 0px var(--cardShadow2), 0px 59px 35px 0px var(--cardShadow3),
+      0px 104px 42px 0px var(--cardShadow4),
+      0px 163px 46px 0px var(--cardShadow5);
+
+    .active-recall-btn-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+
+      .active-recall-btn {
+        color: var(--primaryButtonTextColor);
+        border: 1px solid var(--primaryButtonTextColor);
+        border-radius: 8px;
+        padding: 4px 8px;
+        background-color: var(--background-color);
+        font-weight: 600;
+        font-size: 10px;
+        line-height: 15px;
+        letter-spacing: 0%;
+        white-space: nowrap;
+      }
+    }
+
+    .active-recall-breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primaryButtonTextColor);
+      background: rgba(0, 0, 0, 0.03);
+      border-radius: 6px;
+      padding: 6px 10px 6px 10px;
+      box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.04);
+      transition: background 0.2s;
+      height: 56px;
+      overflow: hidden;
+    }
+    .breadcrumb-item {
+      color: var(--primaryButtonTextColor);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition: color 0.2s;
+      max-width: 84px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .breadcrumb-separator {
+      color: var(--secondaryTextColor);
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 2px;
+      user-select: none;
+    }
+
+    .active-recall-card-header-text {
+      font-weight: 400;
+      font-size: 14px;
+      color: var(--cardTitleColor);
+      line-height: 21px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      text-align: left;
+      text-underline-position: from-font;
+      -webkit-text-decoration-skip-ink: none;
+      text-decoration-skip-ink: none;
+    }
+
+    .active-recall-date {
+      font-weight: 400;
+      font-size: 10px;
+      line-height: 16px;
+      letter-spacing: 0.4px;
+      color: var(--secondaryTextColor);
+    }
+
+    .active-recall-learning-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .active-recall-learning-bottom-right-section {
+        display: flex;
+        gap: 10px;
+
+        .active-recall-active-text {
+          color: var(--dark-brown-color);
+          font-weight: 500;
+          font-size: 15px;
+          letter-spacing: 0;
+        }
+
+        .active-recall-completed-text {
+          color: var(--primaryButtonTextColor);
+          font-weight: 500;
+          font-size: 15px;
+          letter-spacing: 0;
+        }
+      }
+
+      .go-to-learn-container {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+
+        .go-to-learn-link {
+          text-decoration: none;
+          color: var(--primaryButtonTextColor);
+          font-weight: 500;
+          font-size: 16px;
+          line-height: 24px;
+          letter-spacing: 0.15px;
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+}
+
+.active-recall-tooltip {
+  background-color: transparent !important;
+
+  .MuiTooltip-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .active-recall-cards {
+    grid-template-columns: repeat(auto-fill, minmax(31%, 1fr));
+  }
+}
+
+@media (max-width: 675px) {
+  .active-recall-cards {
+    grid-template-columns: repeat(auto-fill, minmax(48%, 1fr));
+  }
+}
+
+@media (max-width: 510px) {
+  .active-recall-cards {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-rows: repeat(auto-fill, 184px);
+  }
+}
+
+@media (max-width: 449px) {
+  .active-recall-cards {
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    grid-template-rows: repeat(auto-fill, 185px);
+  }
+}

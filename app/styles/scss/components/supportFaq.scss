@@ -1,0 +1,57 @@
+.support-page-faq-main-wrapper {
+    border-radius: 8px;
+
+    .faq-para {
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0.15px;
+        color: var(--supportFaqParagraphColor);
+    }
+
+    .faq-question-main-wrapper {
+        .faq-question-wrapper {
+            padding: 16px;
+            border-radius: 8px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding-bottom: 0px;
+            border: 1px solid var(--primaryBorderColor);
+            background-color: var(--commonContainerBackground);
+            box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+                0px 26px 26px 0px var(--cardShadow2),
+                0px 59px 35px 0px var(--cardShadow3),
+                0px 104px 42px 0px var(--cardShadow4),
+                0px 163px 46px 0px var(--cardShadow5), ;
+
+            .faq-question-btn {
+                justify-content: space-between;
+
+                .faq-question {
+                    font-weight: 400;
+                    font-size: 12px;
+                    line-height: 100%;
+                    letter-spacing: -2%;
+                    color: var(--secondaryTextColor);
+                }
+            }
+
+            .faq-answer {
+                overflow: hidden;
+                font-weight: 500;
+                font-size: 12px;
+                line-height: 16px;
+                letter-spacing: 0.5px;
+                color: var(--secondaryTextColor);
+                transition: max-height 0.3s ease-in-out;
+            }
+
+        }
+
+        .active {
+            padding-bottom: 16px;
+        }
+    }
+}

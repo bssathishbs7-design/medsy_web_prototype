@@ -1,0 +1,69 @@
+.Accuracy-main-wrapper {
+    width: 50%;
+    padding: 16px;
+    background-color: var(--primaryBackgroundColor);
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+    0px 26px 26px 0px var(--cardShadow2),
+    0px 59px 35px 0px var(--cardShadow3),
+    0px 104px 42px 0px var(--cardShadow4),
+    0px 163px 46px 0px var(--cardShadow5),;
+}
+
+.progress-bar-para {
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    color: var(--popNormalTextColor);
+}
+
+.performance-overview-doughnut-chart-main-container {
+    width: 50%;
+    padding: 16px;
+    background-color: var(--primaryBackgroundColor);
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    max-height: 160px;
+    min-height: 160px;
+    box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+    0px 26px 26px 0px var(--cardShadow2),
+    0px 59px 35px 0px var(--cardShadow3),
+    0px 104px 42px 0px var(--cardShadow4),
+    0px 163px 46px 0px var(--cardShadow5),;
+
+    .score-para {
+        margin-left: 29px;
+        margin-top: 30px;
+    }
+
+    .circular-progressbar {
+        .MuiCircularProgress-circle {
+            color:var(--progressBarColor)!important;
+        }
+    }
+}
+
+.performance-overview-para {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+    color: var(--popNormalTextColor);
+}
+
+@media (max-width:768px) {
+    .knowledge-and-mastery-main-wrapper {
+        flex-direction: column;
+    }
+
+    .Accuracy-main-wrapper {
+        width: 100%;
+    }
+
+    .performance-overview-doughnut-chart-main-container {
+        width: 100%;
+    }
+
+}

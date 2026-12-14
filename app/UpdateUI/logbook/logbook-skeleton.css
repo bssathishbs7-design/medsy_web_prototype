@@ -1,0 +1,167 @@
+/* Self-contained: this paints before logbook.css and its tokens have loaded. */
+.lb-skeleton-page,
+.lb-skeleton-body {
+  --lb-skeleton-fill: rgba(15, 61, 46, 0.07);
+  --lb-skeleton-shine: rgba(255, 255, 255, 0.55);
+  --lb-skeleton-card: #ffffff;
+  --lb-skeleton-line: rgba(15, 61, 46, 0.1);
+}
+.theme-dark :is(.lb-skeleton-page, .lb-skeleton-body),
+[data-theme="dark"] :is(.lb-skeleton-page, .lb-skeleton-body),
+[data-theme="oled"] :is(.lb-skeleton-page, .lb-skeleton-body) {
+  --lb-skeleton-fill: rgba(231, 244, 237, 0.08);
+  --lb-skeleton-shine: rgba(231, 244, 237, 0.08);
+  --lb-skeleton-card: #0f1d16;
+  --lb-skeleton-line: rgba(231, 244, 237, 0.1);
+}
+
+.vx-content.lb-skeleton-page {
+  display: grid;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 16px;
+  background: transparent;
+}
+.lb-skeleton-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.75fr);
+  gap: 14px;
+}
+.lb-skeleton-body {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.lb-skeleton-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 4px;
+}
+.lb-skeleton-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.lb-skeleton-panels.is-wide-first {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+.lb-skeleton-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  min-height: 228px;
+  padding: 16px;
+  border: 1px solid var(--lb-skeleton-line);
+  border-radius: 14px;
+  background: var(--lb-skeleton-card);
+}
+
+.lb-skeleton-block {
+  display: block;
+  height: 14px;
+  border-radius: 8px;
+  background-color: var(--lb-skeleton-fill);
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    var(--lb-skeleton-shine) 50%,
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  animation: lb-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+.lb-skeleton-block.is-crumbs {
+  width: 180px;
+  height: 30px;
+}
+.lb-skeleton-block.is-kicker {
+  width: 84px;
+  height: 28px;
+  border-radius: 999px;
+}
+.lb-skeleton-block.is-title {
+  width: 180px;
+  height: 34px;
+}
+.lb-skeleton-block.is-chips {
+  width: min(420px, 100%);
+  height: 36px;
+  border-radius: 999px;
+}
+.lb-skeleton-block.is-create-card {
+  height: auto;
+  min-height: 228px;
+  border-radius: 14px;
+}
+.lb-skeleton-block.is-metric {
+  height: 72px;
+  border-radius: 14px;
+}
+.lb-skeleton-block.is-heading {
+  width: 40%;
+  height: 18px;
+  margin-bottom: 4px;
+}
+.lb-skeleton-block.is-row {
+  height: 32px;
+}
+@keyframes lb-skeleton-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-skeleton-block {
+    background-image: none;
+    animation: none;
+  }
+}
+
+.lb-skeleton-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lb-directory-status {
+  margin: 16px;
+  padding: 16px;
+  border: 1px solid rgba(229, 72, 77, 0.32);
+  border-radius: 14px;
+  background: #fdecea;
+  color: #b42318;
+}
+
+@media (max-width: 1240px) {
+  .lb-skeleton-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .vx-content.lb-skeleton-page {
+    padding: 12px;
+  }
+  .lb-skeleton-block.is-create-card {
+    min-height: 200px;
+  }
+  .lb-skeleton-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lb-skeleton-panels,
+  .lb-skeleton-panels.is-wide-first {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

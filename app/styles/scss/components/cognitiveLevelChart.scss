@@ -1,0 +1,15 @@
+.cognitive-chart-container {
+  height: 381px;
+  width: 100%;
+  position: relative;
+
+  .cognitive-level-text {
+    color: var(--table-header-bg);
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    text-align: start;
+    padding: 17px 29px;
+  }
+}

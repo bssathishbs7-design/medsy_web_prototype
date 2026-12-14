@@ -1,0 +1,11 @@
+[
+    {"content":"# Lesson Notes: Anatomical Terminology - Summary\n\nIn this lesson, we explored the fundamental concepts of anatomical terminology essential for medical professionals. The anatomical position serves as the reference point for describing the location of various body parts. We also examined the three primary anatomical planes: sagittal, frontal, and transverse, which help divide the body for better understanding and communication.\n\nUnderstanding laterality is crucial for recognizing the left and right distinctions in anatomy, which aids in clinical assessments and procedures. Furthermore, we discussed key body movements, including flexion, extension, abduction, and adduction, which describe how body parts move relative to one another.\n\nThese concepts form the basis of anatomical terminology and are vital for any healthcare professional to master for effective practice and communication."},
+    {"content":"```json\n{\n  \"type\": \"image\",\n  \"content\": \"Summary diagram highlighting the anatomical position, planes, laterality, and movements.\"\n}\n```",
+    "asset_sequence": 0, "loaded": false},
+    {"content":""},
+    {"content":"```json\n{\n  \"type\": \"video\",\n  \"content\": \"Summary video recapping the key concepts of anatomical terminology.\"\n}\n```", "asset_sequence": 1, "loaded": false},
+    {"content":""},
+    {"content":"```json\n{\n  \"type\": \"image\",\n  \"content\": \"Infographic summarizing the anatomical planes and movements.\"\n}\n```", "asset_sequence": 2, "loaded": false},
+    {"content":""},
+    {"content":"```json\n{\n  \"type\": \"video\",\n  \"content\": \"Video summarizing the importance of anatomical terminology in medicine.\"\n}\n```", "asset_sequence": 3, "loaded": false}
+]

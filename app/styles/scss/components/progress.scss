@@ -1,0 +1,55 @@
+.progress-main-container {
+  width: 35.6%;
+  height: calc(100vh - 429px);
+  padding-right: 5px;
+
+  .progress-header {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.15px;
+    color: var(--cardTitleColor);
+  }
+  .progress-container {
+    gap: 24px;
+    background-color: var(--commonContainerBackground);
+    border: 1px solid var(--primaryBorderColor);
+    overflow-y: auto;
+    max-height: calc(100vh - 420px);
+
+    border-radius: 8px;
+    padding: 16px 24px;
+
+    .progress-bar-container {
+      .progress-bar-title {
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0%;
+        color: var(--cardTitleColor);
+      }
+      .progress-bars {
+        border-radius: 8px !important;
+        background-color: var(--progressBarBackgroundColor) !important;
+        .MuiLinearProgress-bar {
+          border-radius: 0px !important;
+        }
+      }
+    }
+    .no-progress-bar-para {
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.4px;
+      color: var(--secondaryTextColor);
+    }
+  }
+  .go-to-competative-btn {
+    padding: 8px 12px;
+    background-color: var(--primaryButtonTextColor);
+    outline: none;
+    border: none;
+    border-radius: 8px;
+    color: var(--primaryBackgroundColor);
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Battery body -->
+  <rect x="8" y="28" width="72" height="44" rx="8" ry="8" fill="#4CAF50" stroke="#2E7D32" stroke-width="3"/>
+  <!-- Battery terminal -->
+  <rect x="80" y="40" width="12" height="20" rx="4" ry="4" fill="#2E7D32"/>
+  <!-- Battery charge fill -->
+  <rect x="13" y="33" width="57" height="34" rx="5" ry="5" fill="#66BB6A"/>
+  <!-- Charge level bars -->
+  <rect x="16" y="36" width="12" height="28" rx="3" ry="3" fill="#fff" opacity="0.9"/>
+  <rect x="31" y="36" width="12" height="28" rx="3" ry="3" fill="#fff" opacity="0.9"/>
+  <rect x="46" y="36" width="12" height="28" rx="3" ry="3" fill="#fff" opacity="0.9"/>
+  <rect x="61" y="36" width="8" height="28" rx="3" ry="3" fill="#fff" opacity="0.3"/>
+  <!-- Lightning bolt -->
+  <polygon points="53,34 44,52 51,52 47,68 58,48 50,48" fill="#FFF176" stroke="#F9A825" stroke-width="1"/>
+</svg>

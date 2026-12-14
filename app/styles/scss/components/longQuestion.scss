@@ -1,0 +1,46 @@
+.long-question-main-container {
+  padding: 24px;
+  overflow-y: auto;
+  height: calc(100vh - 200px);
+  width: 100%;
+  background-color: var(--primaryBackgroundColor);
+  .long-question-main-title-container {
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 24px;
+    letter-spacing: 0.5px;
+  }
+  .long-question-container {
+    .long-question-main-question-container {
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0.5px;
+      color: var(--lessonNotesTitleColor);
+    }
+    .long-question-question-answer-container {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 21px;
+      letter-spacing: -2%;
+      color: var(--lessonNotesTextColor);
+      padding-left: 8px;
+      .all-mark-question-answer-container {
+        padding: 16px 0;
+        .question-container {
+          align-self: flex-start;
+          font-weight: 500;
+          font-size: 16px;
+          line-height: 24px;
+          letter-spacing: 0.5px;
+          color: var(--lessonNotesTitleColor);
+        }
+        .answer-container {
+          .diagram-to-draw-title-container {
+            color: var(--lessonNotesTitleColor);
+          }
+        }
+      }
+    }
+  }
+}

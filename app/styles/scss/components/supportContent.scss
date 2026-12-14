@@ -1,0 +1,99 @@
+.support-content-main-wrapper {
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid var(--primaryBorderColor);
+  background-color: var(--commonContainerBackground);
+  box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+    0px 26px 26px 0px var(--cardShadow2), 0px 59px 35px 0px var(--cardShadow3),
+    0px 104px 42px 0px var(--cardShadow4), 0px 163px 46px 0px var(--cardShadow5);
+  .support-docs-wrapper {
+    padding: 20px 40px;
+    // min-height: 21vh;
+    border-radius: 8px;
+    border: 1px solid var(--supportDocsBorderColor);
+    background-color: #4a6f4a;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    row-gap: 10px;
+
+    justify-content: space-between;
+
+    .support-docs-para {
+      font-weight: 400;
+      font-size: 24px;
+      line-height: 32px;
+      letter-spacing: 0px;
+      color: var(--primaryButtonTextColor);
+    }
+  }
+  .support-content-title {
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    color: var(--termsAndConditionsContentTextColor);
+  }
+  .support-content {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    color: var(--termsAndConditionsContentTextColor);
+  }
+}
+
+.about-details-main-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .about-text-bold {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .location-wrapper {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .about-text-normal {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 400;
+  }
+
+  .width-70 {
+    width: 70%;
+  }
+
+  .abouts-with-icon {
+    display: flex;
+    column-gap: 5px;
+  }
+
+  .about-icon {
+    background: #fff;
+    border-radius: 8px;
+    fill: #4a6f4a !important;
+    font-size: 1.1rem !important;
+  }
+
+  .email-icon-wrapper {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+
+    .abouts-with-icon {
+      align-items: center;
+    }
+  }
+
+  .abouts-email-mobile-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+}

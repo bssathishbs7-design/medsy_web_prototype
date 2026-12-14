@@ -1,0 +1,28 @@
+.time-spend-card {
+  width: 32.4%;
+  border-radius: 16px;
+  padding: 16px;
+  border-width: 1px;
+  background-color: var(--timeSpendCardBackGroundColor);
+  border: 1px solid var(--yearCardIconBorderColor);
+
+  .time-spend-card-icon-container {
+    padding: 12px;
+  }
+  .time-spend-card-content-container {
+    .time-spend-title {
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.4px;
+      color: var(--secondaryTextColor);
+    }
+    .time-spend-count {
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 28px;
+      letter-spacing: 0px;
+      color: var(--cardTitleColor);
+    }
+  }
+}

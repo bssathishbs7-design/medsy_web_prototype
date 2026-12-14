@@ -1,0 +1,121 @@
+.student-about-medsy-right-section-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 0 5px;
+
+  .single-feedback-rating-card {
+    padding: 15px;
+    box-shadow: 0 2px 6.2px 0 var(--feedbackCardShadow);
+    border-radius: 8px;
+    background-color: var(--cardSubTitle);
+    box-sizing: border-box;
+    display: flex;
+    gap: 13px;
+    align-items: center;
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: var(--primaryGreenBtnColor);
+      line-height: 23px;
+    }
+
+    .user-college,
+    .user-education-data {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: var(--secondaryGrayText);
+      line-height: 20px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 198px;
+    }
+
+    .start-rating-input-wrapper {
+      padding-top: 2px;
+    }
+  }
+}
+
+.single-feedback-rating-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 309px;
+  border-radius: 10px;
+  padding: 12px 0 0 0;
+
+  .user-name {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--primaryGreenBtnColor);
+    line-height: 23px;
+  }
+
+  .user-college,
+  .user-education-data {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--secondaryGrayText);
+    line-height: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 198px;
+  }
+
+  .start-rating-input-wrapper {
+    padding-top: 2px;
+  }
+}
+
+::-webkit-scrollbar {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .student-about-medsy-right-section-wrapper {
+    display: flex !important;
+    gap: 7px !important;
+    padding-right: unset !important;
+  }
+
+  .medsy-landing-page-main-container
+    .students-about-medsy-container
+    .students-medsy-sub-container {
+    .single-feedback-rating-card {
+      width: unset;
+      margin-right: unset !important;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .student-about-medsy-right-section-wrapper-container {
+    height: fit-content !important;
+
+    .student-about-medsy-right-section-wrapper {
+      flex-direction: row;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 5px !important;
+
+      .single-feedback-rating-card {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+        border-bottom: none;
+        margin-right: 12px;
+      }
+    }
+  }
+}

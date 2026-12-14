@@ -1,0 +1,224 @@
+.report-problem-main-component {
+  width: 60%;
+  background-color: var(--commonContainerBackground);
+  box-shadow: 0px 1px 3px 0px #5765751a, 0px 5px 5px 0px #57657514,
+    0px 11px 7px 0px #5765750d, 0px 20px 8px 0px #57657503,
+    0px 32px 9px 0px #57657500;
+  gap: 24px;
+  padding: 24px;
+  border-radius: 8px;
+  .problem-location-breadcrumbs {
+    .problem-location-text {
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.5px;
+      color: var(--popNormalTextColor);
+    }
+    .breadcrumbs-path {
+      padding: 8px 12px;
+      border: 1px dashed var(--primaryBorderColor);
+      border-radius: 8px;
+      //---
+      .breadcrumps-data {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+
+        .breadcrumps-home-container {
+          border: 1px solid var(--primaryBorderColor);
+          width: fit-content;
+          padding: 8px 12px;
+          border-radius: 8px;
+          max-height: 39px !important;
+        }
+        .accordion-item {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+
+          p {
+            font-size: 11px;
+            line-height: 16px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+          }
+        }
+
+        a {
+          display: block;
+          text-decoration: none;
+          font-size: 11px;
+          font-weight: 500;
+          line-height: 16px;
+          letter-spacing: 0.5px;
+          text-align: left;
+          text-overflow: ellipsis;
+          overflow: hidden;
+          white-space: nowrap;
+          max-width: 100px;
+          color: var(--primaryTextColor);
+        }
+        .MuiPaper-root {
+          --Paper-shadow: unset !important;
+        }
+        .MuiAccordion-heading {
+          border-radius: 8px !important;
+          border: none !important;
+        }
+        .MuiButtonBase-root {
+          max-height: 32px !important;
+          min-height: 38px;
+          min-width: fit-content;
+          max-width: fit-content;
+          border-radius: 8px !important;
+          padding: 8px !important;
+          border: 1px solid var(--primaryBorderColor) !important;
+        }
+        .MuiAccordionSummary-content {
+          margin: 0% !important;
+          p {
+            color: var(--primaryTextColor);
+            font-size: 11px;
+            line-height: 16px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            width: fit-content;
+          }
+        }
+
+        .MuiCollapse-root {
+          background-color: var(--commonContainerBackground);
+          border-radius: 8px;
+          z-index: 1000;
+        }
+        .MuiAccordion-root {
+          border-radius: 8px !important;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          background-color: var(--commonContainerBackground);
+        }
+        .MuiAccordionSummary-content {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          max-width: 90px;
+        }
+        .MuiAccordionSummary-content.Mui-expanded {
+          margin: 0 !important;
+          padding: 0px 0px 0px 0px !important;
+        }
+        .MuiAccordionDetails-root {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          padding: 10px !important;
+          position: absolute;
+          z-index: 1000;
+          background-color: var(--commonContainerBackground) !important;
+          border: 1px solid var(--primaryBorderColor) !important;
+          color: var(--primaryTextColor);
+          width: 100%;
+          border-radius: 8px !important;
+          cursor: pointer;
+        }
+        // .Mui-expanded {
+        //   margin: 0 !important;
+        //   padding-top: 0 !important;
+        // }
+        // .MuiAccordion-root::before {
+        //   display: none !important;
+        // }
+      }
+    }
+  }
+  .report-form {
+    gap: 24px;
+    .problem-category {
+      .label-category {
+        color: var(--popNormalTextColor);
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.5px;
+      }
+      .category-select {
+        width: 100%;
+        border-radius: 8px;
+        border: 1px solid var(--primaryBorderColor);
+        background-color: var(--commonContainerBackground);
+        outline: none;
+        padding: 6px;
+      }
+      .category-select:has(.default-select:checked) {
+        color: var(--inputPlaceHolderText) !important;
+        font-weight: 500;
+        font-size: 12px;
+        letter-spacing: 0px;
+        option {
+          color: var(--cardTitleColor);
+        }
+      }
+    }
+    .problem-faced-div {
+      .label-problem {
+        color: var(--popNormalTextColor);
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.5px;
+      }
+
+      textarea {
+        width: 100%;
+        height: 100px;
+        border-radius: 8px;
+        border-width: 1px;
+        border: 1px solid var(--primaryBorderColor);
+        background-color: var(--commonContainerBackground);
+        outline: none;
+        padding: 10px;
+        resize: none;
+        color: var(--cardTitleColor);
+      }
+      textarea::placeholder {
+        color: var(--inputPlaceHolderText);
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0px;
+      }
+    }
+    .submit-report {
+      width: 100%;
+      justify-content: center;
+      background-color: var(--commonContainerBackground);
+      border: 1px solid var(--primaryBorderColor);
+      color: var(--primaryButtonTextColor);
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 100%;
+      letter-spacing: 0%;
+      border-radius: 8px;
+      padding: 10px;
+      outline: none;
+    }
+    .active {
+      cursor: pointer;
+      &:hover {
+        border: 1px solid var(--primaryButtonTextColor);
+        transform: scale(1.01);
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+      }
+    }
+    .disabled {
+      cursor: not-allowed;
+    }
+  }
+}
+@media (max-width: 920px) {
+  .report-problem-main-component {
+    width: 80%;
+  }
+}

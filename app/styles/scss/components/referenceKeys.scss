@@ -1,0 +1,77 @@
+
+.reference-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.rk-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  padding: 1rem 1.25rem;
+}
+
+.rk-card-header {
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+}
+
+.rk-title {
+  font-size: 1.25rem; /* ~20px */
+  font-weight: 600;
+  color: #333;
+}
+
+.rk-subtitle {
+  font-size: 1.1rem; /* ~18px */
+  font-weight: 600;
+  color: #444;
+}
+
+.rk-card-content {
+  font-size: 1rem; /* make everything a decent size */
+  color: #555;
+}
+
+.rk-list {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+}
+
+.rk-bold {
+  font-weight: 500;
+  color: #222;
+}
+
+.rk-confidence {
+  font-size: 0.9rem;
+  margin-left: 0.25rem;
+  color: #777;
+}
+
+.rk-markdown {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.rk-entities {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.75rem;
+}
+
+.rk-entity {
+  background: #f7f7f7;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.rk-entity-meta {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 0.25rem;
+}
+

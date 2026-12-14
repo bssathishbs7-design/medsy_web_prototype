@@ -1,0 +1,209 @@
+.analytics-page-heading-name-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+
+  .learning-progress-para {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.15px;
+    color: var(--cardTitleColor);
+  }
+  .go-to-learn-container {
+    align-items: center;
+
+    .go-to-learn-link {
+      text-decoration: none;
+      color: var(--primaryButtonTextColor);
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0.15px;
+    }
+  }
+}
+.analytics-page-chart-calender-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.analytics-lesson-completion-chart-wrapper {
+  width: 59%;
+  background-color: var(--commonContainerBackground);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--primaryBorderColor);
+  box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+    0px 26px 26px 0px var(--cardShadow2), 0px 59px 35px 0px var(--cardShadow3),
+    0px 104px 42px 0px var(--cardShadow4), 0px 163px 46px 0px var(--cardShadow5);
+
+  .chart-completion-paragraph {
+    color: var(--secondaryTextColor);
+    align-self: flex-start;
+  }
+
+  .dashboard-analytics-lesson-completion-radial-bar-chart-wrapper {
+    width: 100%;
+    background-color: var(--commonContainerBackground);
+    border-radius: 10px;
+    gap: 8px;
+    display: flex;
+    justify-content: center;
+    height: 100%;
+  }
+}
+
+.analytics-progress-bar-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progressbar-main-wrapper {
+  gap: 8px !important;
+}
+
+.Progressbar-wrapper {
+  height: 68px;
+  border-radius: 8px;
+  padding: 16px 24px 16px 24px;
+  align-items: center;
+  background-color: var(--completedBarsBackgroundColor);
+  margin-top: 0px !important;
+
+  .progressbar-para {
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    color: var(--secondaryTextColor);
+  }
+}
+
+.progress-bars {
+  height: 12px !important;
+  border-radius: 8px !important;
+  background-color: var(--progressBarBackgroundColor) !important;
+
+  .MuiLinearProgress-bar1 {
+    background-color: var(--progressBarColor) !important;
+  }
+}
+
+.analytics-page-calender-wrapper {
+  width: calc(100% - 60%);
+  gap: 24px;
+  padding: 0px;
+  display: flex;
+  flex-direction: column;
+}
+
+.analytics-page-calender-first-container {
+  width: 100%;
+  border: 1px solid var(--primaryBorderColor);
+  border-radius: 8px;
+  background-color: var(--commonContainerBackground);
+  padding: 16px;
+  box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+    0px 26px 26px 0px var(--cardShadow2), 0px 59px 35px 0px var(--cardShadow3),
+    0px 104px 42px 0px var(--cardShadow4), 0px 163px 46px 0px var(--cardShadow5);
+  height: 100%;
+}
+
+.analytics-page-calender-second-container {
+  width: 100%;
+  border: 1px solid var(--primaryBorderColor);
+  border-radius: 8px;
+  padding: 16px;
+  background-color: var(--commonContainerBackground);
+  box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+    0px 26px 26px 0px var(--cardShadow2), 0px 59px 35px 0px var(--cardShadow3),
+    0px 104px 42px 0px var(--cardShadow4), 0px 163px 46px 0px var(--cardShadow5);
+}
+
+// @media (min-width:1300px) and (max-width:1300px) {
+//     .Progressbar-wrapper {
+//         height: 73px;
+//     }
+
+// }
+
+@media screen and (max-width: 1200px) {
+  .analytics-page-chart-calender-wrapper {
+    flex-direction: column;
+    height: auto;
+    gap: 20px;
+  }
+
+  .analytics-lesson-completion-chart-wrapper {
+    width: 100%;
+    height: auto;
+    padding: 16px;
+  }
+
+  .analytics-page-calender-wrapper {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .analytics-lesson-completion-chart-wrapper {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 6px;
+  }
+
+  .Progressbar-wrapper {
+    height: 56px;
+    padding: 12px 16px;
+  }
+
+  .analytics-spider-chart-main-wrapper {
+    margin-top: 8px;
+  }
+
+  .analytics-page-calender-first-container {
+    height: fit-content;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .dashboard-analytics-lesson-completion-radial-bar-chart-wrapper {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .analytics-lesson-completion-chart-wrapper {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    gap: 4px;
+  }
+
+  .Progressbar-wrapper {
+    height: 48px;
+    padding: 8px 12px;
+  }
+
+  .chart-completion-paragraph {
+    margin-left: 12px;
+  }
+
+  .analytics-page-calender-first-container {
+    height: fit-content;
+  }
+
+  .analytics-page-calender-second-container {
+    height: auto;
+  }
+}

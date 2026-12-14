@@ -1,0 +1,170 @@
+.mobile-marketing-hero-section {
+  .marketing-hero-content {
+    padding: 18px 24px 60px;
+    // overflow: auto;
+    // height: calc(100vh - 70px);
+
+    .marketing-hero-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 19px;
+      align-items: center;
+      padding: 10px 5.5px;
+      margin-bottom: 11px;
+    }
+
+    .marketing-trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 11.5px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primaryGreenBtnColor);
+      border-radius: 50px;
+      border: 1px solid var(--marketing-badge-border);
+      background: var(--marketing-badge-bg);
+      white-space: nowrap;
+
+      .marketing-trust-badge-text {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        background: linear-gradient(
+          270deg,
+          var(--marketing-badge-lg) 0%,
+          var(--marketing-text-green) 100%
+        );
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .marketing-trust-icon {
+        font-size: 16px;
+      }
+    }
+
+    .marketing-heading {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex-shrink: 0;
+      .marketing-heading-text {
+        color: #000;
+        text-align: center;
+        font-family: Inter;
+        font-size: 48px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 57px;
+        letter-spacing: 0.48px;
+        .heading-text-one {
+          color: #0e6844;
+          font-family: Inter;
+          font-size: 48px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: 57px;
+          letter-spacing: 0.48px;
+        }
+        .heading-text-system {
+          color: #5fe8b2;
+          font-family: Inter;
+          font-size: 48px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: 57px;
+          letter-spacing: 0.48px;
+        }
+        .heading-text-2one {
+          color: #5fe8b2;
+          font-family: Inter;
+          font-size: 48px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: 57px;
+        }
+        .heading-text-solution {
+          color: #0e6844;
+          font-family: Inter;
+          font-size: 48px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: 57px;
+        }
+        .heading-text-for-mbbs {
+          color: #000;
+          font-family: Inter;
+          font-size: 48px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: 57px;
+        }
+      }
+    }
+
+    .marketing-sub-heading {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex-shrink: 0;
+
+      .marketing-sub-heading-text {
+        color: #000;
+        text-align: center;
+        font-family: Inter;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 23px;
+        padding: 0px 18.5px;
+      }
+    }
+  }
+
+  .marketing-hero-section-carousel {
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 12px;
+    height: 86px;
+
+    .feature-card {
+      padding: 14px 15px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      height: 86px;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .feature-title {
+      color: #212529;
+      font-family: Inter;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 24px;
+      width: 60%;
+    }
+
+    .feature-image-wrapper {
+      width: 58px;
+      height: 58px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      border-radius: 4px;
+    }
+
+    .slick-slide {
+      padding: 0 4px;
+    }
+  }
+}

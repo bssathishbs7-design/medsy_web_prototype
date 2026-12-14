@@ -1,0 +1,159 @@
+.analytics-page-main-wrapper {
+  height: calc(100dvh - 108px);
+  overflow-y: auto;
+  gap: 40px;
+  padding: 24px;
+  width: 100%;
+}
+.analytics-spider-chart-main-wrapper {
+  width: 100%;
+  border-radius: 8px;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 24px;
+}
+
+.analytics-insights-main-container {
+  width: 100%;
+  padding-top: 24px;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.analytics-exam-preparation-main-container {
+  width: 100%;
+  padding-top: 24px;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.analytics-year-container {
+  width: 100%;
+  padding-top: 24px;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.total-time-spent-charts-container {
+  padding-top: 10px;
+}
+
+@media screen and (max-width: 1200px) {
+  .analytics-page-main-wrapper {
+    gap: 20px;
+    padding: 16px;
+  }
+
+  .analytics-spider-chart-main-wrapper {
+    width: 100%;
+    height: auto;
+    margin-top: 10px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .analytics-page-main-wrapper {
+    gap: 24px;
+    padding: 16px;
+  }
+
+  .total-time-spent-charts-container {
+    display: flex;
+    flex-direction: column;
+
+    .total-time-spent-main,
+    .engagement-score-main {
+      width: 100%;
+    }
+  }
+
+  .analytics-spider-chart-main-wrapper {
+    margin-top: 8px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .analytics-page-main-wrapper {
+    gap: 24px;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 768px) and (min-width: 390px) {
+  .analytics-wrapper-sub {
+    // display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    .topic-engagement-main {
+      width: 100% !important;
+    }
+    .activity-date-main {
+      width: 100% !important;
+      height: auto !important;
+    }
+    .activity-time-main {
+      width: 100% !important;
+    }
+    .overall-score-main {
+      width: 100% !important;
+    }
+    .engagement-score-main {
+      width: 100% !important;
+    }
+    .progression-score-main {
+      width: 100% !important;
+    }
+    .exam-preparation-main {
+      width: 100% !important;
+    }
+    .exam-preparation-sub {
+      width: 100% !important;
+    }
+    .exam-preparation-sub-header {
+      width: 100% !important;
+    }
+  }
+}
+@media (max-width: 390px) {
+  .analytics-wrapper-sub {
+    // display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    .topic-engagement-main {
+      width: 100% !important;
+    }
+    .activity-date-main {
+      width: 100% !important;
+      height: auto !important;
+    }
+    .activity-time-main {
+      width: 100% !important;
+    }
+    .overall-score-main {
+      width: 100% !important;
+    }
+    .engagement-score-main {
+      width: 100% !important;
+    }
+    .progression-score-main {
+      width: 100% !important;
+    }
+    .exam-preparation-main {
+      width: 100% !important;
+    }
+    .exam-preparation-sub {
+      width: 100% !important;
+    }
+    .exam-preparation-sub-header {
+      width: 100% !important;
+    }
+  }
+}

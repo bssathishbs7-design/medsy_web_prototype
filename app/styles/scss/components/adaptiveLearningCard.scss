@@ -1,0 +1,53 @@
+.adaptive-learning-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 30%;
+
+  .adaptive-learning-single-card-wrapper {
+    .adaptive-learning-title {
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.25px;
+      color: var(--primaryBlackTextColor);
+      padding-bottom: 7px;
+    }
+
+    .adaptive-learning-single-card {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--mcqAnswerRadioButtonColor);
+      background-color: var(--background-color);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      padding: 35px 0 45px 0;
+      cursor: pointer;
+
+      .adaptive-learning-card-value {
+        font-weight: 700;
+        font-size: 58px;
+        line-height: 58px;
+        letter-spacing: 0.25px;
+        color: var(--secondaryBorderColor);
+        text-align: center;
+      }
+
+      .adaptive-learning-card-name {
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 140%;
+        letter-spacing: 0%;
+        color: var(--secondaryBorderColor);
+        text-align: center;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .adaptive-learning-cards {
+    width: 100% !important;
+  }
+}

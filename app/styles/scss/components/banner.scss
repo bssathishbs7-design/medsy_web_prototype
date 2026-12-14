@@ -1,0 +1,91 @@
+.banner-container {
+  width: 49.29%;
+  padding: 16px;
+  border: 1px solid var(--primaryBorderColor);
+  border-radius: 8px;
+  height: calc(100vh - 140px);
+  box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+    0px 26px 26px 0px var(--cardShadow2) 0px 59px 35px 0px var(--cardShadow3),
+    0px 104px 42px 0px var(--cardShadow4), 0px 163px 46px 0px var(--cardShadow5);
+  background-color: var(--commonContainerBackground);
+
+  .banner-inner-container {
+    overflow-y: auto;
+    height: calc(100vh - 172px);
+    padding-right: 16px;
+
+    .image-container {
+      width: 100%;
+      height: 25vh;
+      background-color: var(--bannerBackgroundColor);
+      // border: 1px solid rgba(168, 242, 206, 1);
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid var(--bannerBorderColor);
+      .banner-text {
+        font-size: 24px;
+        font-weight: 400;
+        color: var(--bannerTextColor);
+      }
+      span {
+        font-size: 24px;
+        font-weight: 400;
+        color: var(--bannerTextColor);
+      }
+      .banner-img {
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 8px !important;
+      }
+    }
+    .content-container {
+      padding-top: 16px;
+      .content-header {
+        gap: 4px;
+        p:first-child {
+          font-size: 16px;
+          font-weight: 400;
+          line-height: 24px;
+          text-align: left;
+          text-underline-position: from-font;
+          text-decoration-skip-ink: none;
+          color: var(--cardTitleColor);
+        }
+        p:last-child {
+          font-size: 12px;
+          font-weight: 500;
+          line-height: 16px;
+          letter-spacing: 0.5px;
+          text-align: left;
+          text-underline-position: from-font;
+          text-decoration-skip-ink: none;
+          color: var(--secondaryTextColor);
+        }
+      }
+      .content-body {
+        gap: 8px;
+        p {
+          font-size: 12px;
+          font-weight: 500;
+          line-height: 16px;
+          letter-spacing: 0.5px;
+          text-align: left;
+          text-underline-position: from-font;
+          text-decoration-skip-ink: none;
+          color: var(--secondaryTextColor);
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 780px) {
+  .banner-container {
+    width: 100%;
+    .banner-inner-container {
+      height: calc(100vh - 472px);
+    }
+  }
+}

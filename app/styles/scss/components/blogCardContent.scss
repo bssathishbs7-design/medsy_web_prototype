@@ -1,0 +1,302 @@
+// .blog-card-content-main-wrapper {
+//   height: calc(100vh - 155px);
+//   overflow: hidden;
+// }
+
+.blog-card-content-main-container {
+  width: 100%;
+
+  .blog-content-header-text-container,
+  .blog-content-details-wrapper {
+    padding-left: 14% !important;
+    padding-right: 14% !important;
+    width: 100%;
+
+    p {
+      color: var(--primaryBlackTextColor);
+    }
+
+    .blog-card-content {
+      width: 46.3%;
+      height: 520px;
+      padding: unset;
+    }
+
+    .card-image {
+      .blog-card-content {
+        width: 100%;
+      }
+    }
+  }
+
+  .blog-content-header-text-container {
+    padding: 9px 14% 21px 14%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    .blog-content-header-text {
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 40px;
+      letter-spacing: 0;
+      color: var(--subjectGreenText);
+      -webkit-line-clamp: 2;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 41%;
+    }
+
+    .blog-published-text {
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 14px;
+      letter-spacing: 0;
+      color: var(--blogPublishedTextColor);
+    }
+  }
+
+  .blog-content-details-wrapper {
+    padding: 50px 14% 0 14%;
+  }
+
+  .related-blogs-para-wrapper {
+    padding-bottom: 5px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--cardSubTitle);
+
+    .related-para {
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 14px;
+      letter-spacing: 0;
+      color: var(--blogPublishedTextColor);
+      padding-bottom: 46px;
+    }
+  }
+
+  .related-para-cards {
+    padding: 17px;
+    border: 1px solid #e1e1e1;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: var(--cardSubTitle);
+
+    .related-img {
+      height: 102px;
+      width: 102px;
+    }
+
+    .blog-right-card-content {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+
+      .related-para {
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 23px;
+        letter-spacing: 0;
+        color: var(--primaryGreenBtnColor);
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .blog-created-date {
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 14px;
+        letter-spacing: 0;
+        color: var(--blackTextColor);
+      }
+    }
+  }
+}
+
+.related-para-cards-main-wrapper {
+  display: flex;
+  gap: 26px;
+}
+
+.blog-card-related-blog-main-wrapper::-webkit-scrollbar {
+  display: none !important;
+}
+
+.blog-card-content {
+  width: 46.3%;
+  height: 520px;
+  padding: unset;
+}
+
+.back-to-blog-btn-card {
+  display: none !important;
+  width: 100%;
+
+  max-height: fit-content;
+  padding: 8px 12px 8px 12px;
+  border: 1px solid #dbe4e6;
+  border-radius: 8px;
+  align-items: center;
+  background: white;
+  cursor: pointer;
+}
+.content-para {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+  color: #757575;
+}
+.card-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  // background-size: cover;
+  // background-repeat: no-repeat;
+  border: 1px solid #a8f2ce;
+  img {
+    height: 100%;
+    width: 100%;
+    border-radius: 8px;
+  }
+}
+.blog-card-related-blog-main-wrapper {
+  width: 25.1%;
+  height: fit-content;
+  background-color: var(--cardSubTitle);
+  border-radius: 8px;
+  height: 520px;
+  overflow-y: auto;
+}
+.related-blogs-para-wrapper {
+  padding: 8px 12px 8px 12px;
+}
+.related-img {
+  height: 54px;
+  min-width: 31%;
+  border-radius: 8px;
+}
+
+.related-para-cards {
+  padding: 8px;
+
+  .related-para {
+    font-weight: 500;
+    font-size: 12px;
+    color: #5c5f5c;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 1024px) {
+  .blog-card-content-main-wrapper {
+    height: calc(100vh - 155px);
+    overflow: hidden;
+    padding: 24px;
+  }
+  .blog-card-content {
+    padding: 0px;
+    width: 100%;
+    padding-bottom: 30px;
+  }
+
+  .card-image {
+    height: 51.3vh;
+  }
+  .blog-card-related-blog-main-wrapper {
+    width: 70%;
+    padding-bottom: 30px;
+  }
+}
+@media (max-width: 920px) {
+  .blog-card-content-main-wrapper {
+    height: calc(100vh - 135px);
+    overflow: hidden;
+  }
+  .blog-card-related-blog-main-wrapper {
+    height: calc(100vh - 135px);
+    overflow-y: auto;
+  }
+}
+@media (max-width: 768px) {
+  .blog-card-content-main-wrapper {
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+    padding: 24px;
+    height: max-content;
+    .blog-card-content {
+      height: max-content;
+    }
+
+    .blog-card-content-main-container {
+      padding: 0 14%;
+      width: 100%;
+    }
+  }
+  .blog-card-content {
+    padding: 0px;
+    width: 100%;
+  }
+  .card-image {
+    height: 51.3vh;
+  }
+  .blog-card-related-blog-main-wrapper {
+    width: 70%;
+  }
+
+  .blog-content-details-wrapper,
+  .blog-content-header-text-container {
+    padding: 16px 25px !important;
+  }
+
+  .blog-card-content-main-container .blog-content-details-wrapper {
+    padding: 16px 25px !important;
+  }
+
+  .blog-card-content-main-container .blog-content-header-text-container {
+    padding: 0 25px !important;
+  }
+
+  .blog-content-header-main-wrapper {
+    padding: 16px 25px !important;
+  }
+
+  .blog-content-header-text {
+    width: 100% !important;
+  }
+}
+@media (max-width: 480px) {
+  .back-to-blog-btn-card {
+    display: flex !important;
+  }
+}
+@media (max-width: 768px) {
+  .blog-card-content-main-wrapper {
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 25px;
+    gap: 24px;
+  }
+  .blog-card-content {
+    padding: 0px;
+    width: 100%;
+  }
+  .card-image {
+    height: 51.3vh;
+  }
+  .blog-card-related-blog-main-wrapper {
+    width: 100%;
+  }
+}

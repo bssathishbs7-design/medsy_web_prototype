@@ -1,0 +1,668 @@
+.my-assessment-container {
+  padding: 0px;
+
+  .assessment-header-section {
+    display: flex;
+    flex-direction: column;
+    background: var(--background-color);
+    padding: 9px 14px 11px 14px;
+    gap: 8px;
+    border-bottom: 1px solid var(--assessment-header-border-color);
+
+    .header-banner {
+      padding: 16px;
+      border-radius: 5px;
+      border: 1px solid var(--orange-border-color);
+      background: var(--light-orange-bg);
+      color: var(--thick-orange-color);
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      text-transform: capitalize;
+      text-align: center;
+
+      &.completed-tab-banner {
+        background: var(--completed-assessment-header-bg);
+        border: 1px solid var(--completed-assessment-border);
+        color: var(--completed-tab-banner-color);
+      }
+
+      &.incompleted-tab-banner {
+        background: var(--incompleted-tab-banner-bg);
+        border: 1px solid var(--incomplete-card-header-border-color);
+        color: var(--status-absent-text-color);
+      }
+
+      &.result-tab-banner {
+        background: var(--result-assessment-card-bg);
+        border: 1px solid var(--result-assessment-card-border);
+        color: var(--result-tab-banner-color);
+      }
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 11px;
+
+      .stat-card:first-child {
+        border: 1px solid var(--total-assesment-card-border);
+
+        .stat-count {
+          color: var(--total-assessment-count-color);
+        }
+      }
+
+      .stat-card:nth-child(2) {
+        border: 1px solid var(--new-assessmen-card-border);
+        .stat-count {
+          color: var(--new-assessment-count-color);
+        }
+      }
+
+      .stat-card:nth-child(3) {
+        border: 1px solid var(--completed-assessment-border);
+        .stat-count {
+          color: var(--completed-assessment-count-color);
+        }
+      }
+      .stat-card:nth-child(4) {
+        border: 1px solid var(--incomplete-assessment-card-border);
+        .stat-count {
+          color: var(--incompleted-assessment-count-color);
+        }
+      }
+      .stat-card:last-child {
+        border: 1px solid var(--result-assessment-card-border);
+        .stat-count {
+          color: var(--result-assesment-count-color);
+        }
+      }
+
+      .stat-card {
+        background: var(--background-color);
+        border-radius: 10px;
+        padding: 17.5px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        position: relative;
+        transition: transform 0.2s, box-shadow 0.2s;
+
+        .badge {
+          position: absolute;
+          top: 8px;
+          right: 8px;
+          background: #ef4444;
+          color: white;
+          width: 22px;
+          height: 22px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 11px;
+          font-weight: 600;
+        }
+
+        .icon-wrapper {
+          width: 48px;
+          height: 48px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          position: relative;
+
+          span {
+            position: absolute;
+            top: -7px;
+            left: -8px;
+          }
+
+          &.purple {
+            background: #ede9fe;
+            color: #7c3aed;
+          }
+
+          &.orange {
+            background: #ffedd5;
+            color: #f97316;
+          }
+
+          &.green {
+            background: #d1fae5;
+            color: #10b981;
+          }
+
+          &.red {
+            background: #fee2e2;
+            color: #ef4444;
+          }
+
+          &.blue {
+            background: #dbeafe;
+            color: #3b82f6;
+          }
+        }
+
+        .stat-content {
+          flex: 1;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+
+          .stat-title {
+            color: var(--savedDropDownTextColor);
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            text-transform: capitalize;
+          }
+
+          .stat-count {
+            text-align: start;
+            font-size: 20px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: normal;
+            text-transform: capitalize;
+          }
+        }
+      }
+    }
+  }
+
+  .controls-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 8px 14px;
+    background: var(--assessment-tabs-bg);
+
+    .tabs {
+      display: flex;
+      border-radius: 5px 0 0 5px;
+
+      .tab:first-child {
+        border-radius: 5px 0 0 5px;
+        border-right: unset;
+      }
+
+      .tab:last-child {
+        border-radius: 0px 5px 5px 0px;
+        border-left: unset;
+      }
+
+      .tab:nth-child(2) {
+        border-right: unset;
+      }
+
+      .tab {
+        padding: 12px;
+        border: none;
+        background: var(--background-color);
+        color: var(--secondaryTextColor);
+        text-align: center;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        cursor: pointer;
+        min-width: 119px;
+        border: 1px solid var(--assessment-tabs-border);
+
+        &.active {
+          background: var(--secondaryBorderColor);
+          color: var(--background-color);
+        }
+      }
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 400px;
+
+      .search-input {
+        width: 100%;
+        padding: 10px 40px 10px 16px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+
+        &::placeholder {
+          color: #9ca3af;
+        }
+
+        &:focus {
+          border-color: #10b981;
+        }
+      }
+
+      .search-icon {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6b7280;
+        pointer-events: none;
+      }
+    }
+  }
+
+  .assessments-grid {
+    // display: grid;
+    // grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    display: flex;
+    gap: 10px;
+    padding: 19px 14px;
+    background-color: var(--background-color);
+    height: calc(100vh - 323px);
+    overflow: auto;
+    flex-wrap: wrap;
+
+    .empty-text {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      color: var(--savedDropDownTextColor);
+      font-size: 18px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: normal;
+      text-transform: capitalize;
+    }
+
+    &.results-grid {
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    }
+
+    .card-completed {
+      .card-tags {
+        border: 1px solid var(--completed-assessment-border);
+        width: fit-content;
+        padding: 5px 10px;
+        background: var(--completed-assessment-header-bg);
+        .tag {
+          padding: unset !important;
+          color: var(--completed-assessment-header-text-color);
+          font-size: 12px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 16px;
+
+          p {
+            font-weight: 700;
+          }
+        }
+      }
+    }
+
+    .card-active {
+      border: 1px solid var(--orange-border-color);
+
+      .card-tags {
+        border: 1px solid var(--orange-border-color);
+        width: fit-content;
+        padding: 5px 10px;
+        background: var(--light-orange-bg);
+        .tag {
+          padding: unset !important;
+          color: var(--new-assessment-count-color);
+          font-size: 12px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 16px;
+
+          p {
+            font-weight: 700;
+          }
+        }
+      }
+    }
+
+    .assessment-card {
+      background: var(--background-color);
+      border-radius: 12px;
+      padding: 21px 15px 17px 16px;
+      height: fit-content;
+      min-width: 386px;
+      max-width: 386px;
+
+      .card-header {
+        margin-bottom: 9px;
+
+        .card-title {
+          color: var(--blackTextColor);
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: 16px;
+          padding-bottom: 11px;
+          white-space: nowrap;
+          width: 100%;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .card-meta {
+          color: var(--secondaryTextColor);
+          font-size: 12px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 16px;
+        }
+      }
+
+      .card-tags {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+        border-radius: 150px;
+
+        .tag {
+          padding: 4px 12px;
+          border-radius: 6px;
+          font-size: 12px;
+          font-weight: 500;
+          display: flex;
+        }
+      }
+
+      .card-details {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0px;
+        margin-bottom: 7px;
+        padding: 7px 0;
+        border-top: 1px solid var(--assessment-gray-border);
+
+        .detail-item:last-child {
+          border-right: unset;
+        }
+
+        .detail-item {
+          display: flex;
+          gap: 5.5px;
+          flex-direction: column;
+          border-right: 1px solid var(--assessment-gray-border);
+          width: 116px;
+
+          .detail-label {
+            color: var(--assessment-date-label-color);
+            font-size: 10px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 16px;
+            text-align: center;
+          }
+
+          .detail-value {
+            color: var(--assessment-date-value-color);
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 16px;
+            text-align: center;
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            padding: 0 5px;
+          }
+        }
+      }
+
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+
+        .checking-time {
+          color: var(--savedDropDownTextColor);
+          font-size: 12px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: 16px;
+          span {
+            color: var(--assessment-card-time-color);
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 16px;
+
+            &.urgent {
+              color: var(--assessment-card-time-color);
+              font-size: 12px;
+              font-style: normal;
+              font-weight: 700;
+              line-height: 16px;
+            }
+          }
+        }
+
+        .start-btn {
+          padding: 10.5px 24px;
+          border: none;
+          border-radius: 5px;
+          background: var(--new-assessment-count-color);
+          color: var(--background-color);
+          cursor: pointer;
+          white-space: nowrap;
+          font-size: 12px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: 16px;
+
+          &.disabled {
+            background: var(--disable-start-assessment-btn-bg);
+            color: var(--disable-start-assessment-btn-color);
+            cursor: not-allowed;
+          }
+        }
+      }
+
+      &.card-completed {
+        border: 1px solid var(--assessment-completed-card-border);
+
+        .results-footer {
+          display: flex;
+          justify-content: center;
+          padding: 12px;
+
+          .results-message {
+            color: var(--completed-assessment-header-text-color);
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 16px;
+            white-space: nowrap;
+          }
+        }
+      }
+
+      &.card-incompleted {
+        border: 1px solid var(--incompleted-assessment-card-border);
+
+        .card-tags {
+          border: 1px solid var(--incomplete-card-header-border-color);
+          width: fit-content;
+          padding: 5px 10px;
+          background: var(--incomplete-assessment-card-border);
+          .tag {
+            padding: unset !important;
+            color: var(--status-absent-text-color);
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 16px;
+
+            p {
+              font-weight: 700;
+            }
+          }
+        }
+
+        .incomplete-footer {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+
+          .status-info {
+            color: var(--savedDropDownTextColor);
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 16px;
+
+            .status-absent {
+              color: var(--status-absent-text-color);
+              font-size: 12px;
+              font-style: normal;
+              font-weight: 700;
+              line-height: 16px;
+            }
+          }
+
+          .preview-btn {
+            padding: 10px 20px;
+            border: none;
+            font-size: 12px;
+            font-style: normal;
+            border-radius: 5px;
+            font-weight: 700;
+            line-height: 16px;
+            background: var(--status-absent-text-color);
+            color: var(--background-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+          }
+        }
+      }
+
+      &.card-result {
+        border: 1px solid var(--result-assessment-card-border);
+
+        .card-tags {
+          border: 1px solid var(--result-assessment-card-border-color);
+          width: fit-content;
+          padding: 5px 10px;
+          background: var(--result-assessment-card-bg);
+          .tag {
+            padding: unset !important;
+            color: var(--result-assessment-card-color);
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 16px;
+
+            p {
+              font-weight: 700;
+            }
+          }
+        }
+
+        .completed-footer {
+          flex-direction: row;
+          justify-content: flex-start;
+          gap: 11px;
+
+          .action-btn {
+            padding: 10px 20px;
+            border: none;
+            color: var(--background-color);
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+
+            &.download-btn {
+              background: var(--result-assessment-card-color);
+              color: var(--background-color);
+              opacity: 0.6;
+              cursor: not-allowed;
+              pointer-events: none;
+            }
+
+            &.analytics-btn {
+              background: var(--result-assesment-count-color);
+              color: var(--background-color);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .my-assessment-container {
+    padding: 16px;
+
+    .header-banner {
+      padding: 16px 20px;
+      font-size: 13px;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .controls-section {
+      flex-direction: column;
+      align-items: stretch;
+
+      .tabs {
+        overflow-x: auto;
+        padding-bottom: 8px;
+      }
+
+      .search-box {
+        max-width: 100%;
+      }
+    }
+
+    .assessments-grid {
+      grid-template-columns: 1fr;
+
+      .assessment-card {
+        .card-details {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .card-footer {
+          flex-direction: column;
+          align-items: stretch;
+
+          .start-btn {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}

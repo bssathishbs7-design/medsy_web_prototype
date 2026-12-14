@@ -1,0 +1,140 @@
+.insights-main-wrapper {
+    width: 100%;
+    padding-top: 24px;
+    gap: 16px;
+    .analytics-page-insights-heading-name-wrapper {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+      
+        .learning-progress-para {
+          font-weight: 500;
+          font-size: 16px;
+          line-height: 24px;
+          letter-spacing: 0.15px;
+          color: var(--cardTitleColor);
+        }
+      
+        .go-to-learn-container {
+          align-items: center;
+      
+          .go-to-learn-link {
+            text-decoration: none;
+            color: var(--primaryButtonTextColor);
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 24px;
+            letter-spacing: 0.15px;
+          }
+        }
+      }
+}
+
+.insights-lowest-performance-wrapper {
+    width: 51%;
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    background-color: var(--commonContainerBackground);
+    padding: 16px;
+    box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+    0px 26px 26px 0px var(--cardShadow2),
+    0px 59px 35px 0px var(--cardShadow3),
+    0px 104px 42px 0px var(--cardShadow4),
+    0px 163px 46px 0px var(--cardShadow5),;
+}
+
+.insights-lowest-performance-para {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4;
+    color: var(--secondaryTextColor);
+    margin-bottom: 8px;
+
+}
+
+.insights-lowest-performance-cards-main-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    .insights-lowest-performance-card {
+        height: 56px;
+        width: 100%;
+        background-color: var(--completedBarsBackgroundColor);
+        border-radius: 8px;
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+        padding: 16px 24px 16px 24px;
+        gap: 8px;
+        .insights-lowest-performance-card-para {
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 16px;
+            letter-spacing: 0.5;
+            color:var(--secondaryTextColor);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+            display: block;
+        }
+
+        .go-to-learn-container {
+            align-items: center;
+
+            .go-to-learn-link {
+                text-decoration: none;
+                color: var(--primaryButtonTextColor);
+                font-weight: 500;
+                font-size: 16px;
+                line-height: 24px;
+                letter-spacing: 0.15px;
+            }
+        }
+    }
+}
+
+.insights-weak-areas-wrapper {
+    width: 51%;
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    background-color: var(--commonContainerBackground);
+    padding: 16px;
+    box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+    0px 26px 26px 0px var(--cardShadow2),
+    0px 59px 35px 0px var(--cardShadow3),
+    0px 104px 42px 0px var(--cardShadow4),
+    0px 163px 46px 0px var(--cardShadow5),;
+}
+
+@media (max-width: 1024px) {
+    .insights-main-wrapper {
+        height: auto;
+    }
+
+    .insights-lowest-performance-wrapper,
+    .insights-weak-areas-wrapper {
+        height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .insights-performance-weak-main-wrapper{
+        flex-direction: column;
+        height: auto;
+    }
+
+    .insights-lowest-performance-card {
+        padding: 12px 16px;
+    }
+    .insights-lowest-performance-wrapper,
+    .insights-weak-areas-wrapper {
+        width: 100%;
+        height: auto;
+    }
+
+    .go-to-learn-link {
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,60 @@
+.slider-container {
+  position: relative;
+  overflow: hidden;
+  width: 483px;
+}
+
+.student-about-medsy-left-section {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+
+.medsy-feedback-card {
+  min-width: 100%;
+  flex-shrink: 0;
+}
+
+.slider-container {
+  position: relative;
+}
+
+.dotted-indicator-container {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 768px) {
+  .student-about-medsy-left-section {
+    height: unset !important;
+    width: 100%;
+  }
+
+  .dotted-indicator-container {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translate(-50%, 0);
+  }
+
+  .student-about-medsy-content {
+    width: 100%;
+    white-space: wrap;
+    -webkit-line-clamp: 6;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  .medsy-feedback-card {
+    height: fit-content;
+  }
+
+  .slider-container {
+    width: calc(100vw - 50px) !important;
+    height: fit-content;
+  }
+}

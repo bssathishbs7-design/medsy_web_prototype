@@ -1,0 +1,37 @@
+.announcement-main-wrapper {
+    width: 30.4%;
+    height: fit-content;
+    max-height:calc(100vh - 108px);
+    background-color: var(--commonContainerBackground);
+    border-radius: 8px;
+    overflow-y: auto;
+    .announcement-wrapper {
+        padding: 8px 12px;
+        .announcement-title {
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 100%;
+            letter-spacing: 0%;
+            color: var(--secondaryTextColor);
+        }
+    }
+
+    .announcement-content-main-wrapper {
+        padding: 8px;
+        .announcement-card {
+            padding: 8px;
+            .announcement-img{
+                height: 54px !important;
+                min-width: 96px !important;
+                border-radius: 8px !important;
+            }
+            .announcement-card-para {
+                font-weight: 400;
+                font-size: 12px;
+                line-height: 100%;
+                letter-spacing: -2%;
+                color: var(--secondaryTextColor);
+            }
+        }
+    }
+}

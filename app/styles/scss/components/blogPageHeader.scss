@@ -1,0 +1,120 @@
+.blog-header-main-wrapper {
+  width: 99vw;
+  justify-content: space-between;
+  padding: 51px 14.5% 34px 14.5%;
+  background-color: var(--cardSubTitle) !important;
+}
+
+.blog-header-buttons-wrapper {
+  display: flex;
+  gap: 31px;
+  position: relative;
+
+  .MuiButtonBase-root {
+    font-weight: 500;
+    font-size: 20px !important;
+    line-height: 14px !important;
+    letter-spacing: 0 !important;
+    color: var(--landingPageThirdBackgroundColor);
+    width: fit-content;
+    padding: unset;
+    text-transform: none;
+  }
+}
+
+.blog-home-tab-indicator {
+  background-color: var(--primaryGreenBtnColor);
+  position: absolute;
+  position: absolute;
+}
+
+.blog-tab-indicator-blog {
+  height: 2px;
+  width: 62px;
+  top: 35px;
+}
+
+.blog-tab-indicator-announcements {
+  height: 2px;
+  width: 160px;
+  top: 35px;
+  left: 87px;
+}
+
+.blog-tab-indicator-articles {
+  height: 2px;
+  width: 150px;
+  top: 35px;
+  left: 265px;
+}
+
+.common-btn-styles {
+  // padding: 8px 12px 8px 12px !important;
+  // border: 1px solid var(--blogButtonBorderColor);
+  // border-radius: 8px;
+  // background-color: var(--commonContainerBackground);
+  // font-size: 14px !important;
+
+  // line-height: 100% !important;
+  // letter-spacing: 0 !important;
+  // text-transform: capitalize !important;
+  // color: #206a4e !important;
+  color: var(--primaryGreenBtnColor) !important;
+}
+
+// .header-unselected-btn1 {
+//   min-width: 64px;
+// }
+// .header-unselected-btn2 {
+//   min-width: 129px;
+//   max-width: 128px;
+// }
+// .header-unselected-btn3 {
+//   min-width: 132px;
+// }
+
+// .header-button1 {
+//   min-width: 64px;
+//   max-width: 64px;
+//   font-weight: 600 !important;
+// }
+// .header-button2 {
+//   min-width: 129px;
+//   max-width: 128px;
+//   font-weight: 600 !important;
+// }
+// .header-button3 {
+//   min-width: 132px;
+//   font-weight: 600 !important;
+// }
+
+.filter-btn-wrapper {
+  background-color: var(--cardSubTitle);
+  border: 1px solid var(--sortFilterBorder);
+  padding: 8px 12px 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.sort-para {
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 100%;
+  color: var(--sortFilterTextColor);
+}
+@media (min-width: 480px) {
+  .blog-para-wrapper {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .blog-header-main-wrapper {
+    padding: 8px 25px;
+    background-color: var(--cardSubTitle) !important;
+    color: var(--landingPageThirdBackgroundColor);
+  }
+
+  .blog-header-buttons-wrapper {
+    display: none !important;
+  }
+}

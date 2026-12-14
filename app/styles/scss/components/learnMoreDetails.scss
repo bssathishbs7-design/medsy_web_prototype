@@ -1,0 +1,70 @@
+.marketing-learn-more-box-wrapper {
+  border-radius: 10px;
+  background: #fff;
+  padding: 25px;
+  padding-top: 19px;
+  .marketing-learn-more-main-wrapper {
+    display: flex;
+    gap: 14px;
+    flex-direction: column;
+    align-items: center;
+
+    .learn-more-title {
+      color: #005e3d;
+      text-align: center;
+      font-family: Inter;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 21px;
+      padding: 2.5px 5px;
+    }
+
+    .learn-more-list-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      .learn-more-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 5px;
+      }
+
+      .learn-more-check-icon {
+        color: #1cce87;
+        font-size: 18px !important;
+      }
+
+      .learn-more-text {
+        color: #212529;
+        font-family: Inter;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 19px; /* 158.333% */
+      }
+    }
+
+    .learn-more-close-btn {
+      display: flex;
+      width: 100px;
+      height: 40px;
+      padding: 10px 15px;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      border-radius: 5px;
+      border: 1px solid #1cce87;
+      background: #0e6844;
+      color: #fff;
+      text-align: center;
+      font-family: Inter;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: normal;
+    }
+  }
+}

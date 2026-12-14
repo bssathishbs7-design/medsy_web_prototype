@@ -1,0 +1,131 @@
+.Exam-preparation-main-wrapper {
+    width: 100%;
+    padding-top: 24px;
+    .analytics-page-exam-heading-name-wrapper {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+      
+        .learning-progress-para {
+          font-weight: 500;
+          font-size: 16px;
+          line-height: 24px;
+          letter-spacing: 0.15px;
+          color: var(--cardTitleColor);
+        }
+      
+        .go-to-learn-container {
+          align-items: center;
+      
+          .go-to-learn-link {
+            text-decoration: none;
+            color: var(--primaryButtonTextColor);
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 24px;
+            letter-spacing: 0.15px;
+          }
+        }
+      }
+}
+
+.exam-preparation-recent-score-wrapper {
+    width: 51%;
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    background-color: var(--commonContainerBackground);
+    padding: 16px;
+    box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+    0px 26px 26px 0px var(--cardShadow2),
+    0px 59px 35px 0px var(--cardShadow3),
+    0px 104px 42px 0px var(--cardShadow4),
+    0px 163px 46px 0px var(--cardShadow5),;
+}
+
+.exam-preparation-recent-score-para {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4;
+    color: var(--secondaryTextColor);
+    margin-bottom: 8px;
+
+}
+
+.exam-preparation-recent-score-cards-main-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .exam-preparation-recent-score-card {
+        height: 48px;
+        width: 100%;
+        background-color: var(--completedBarsBackgroundColor);
+        border-radius: 8px;
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+        padding: 16px 24px 16px 24px;
+
+        .exam-preparation-recent-score-card-para {
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 16px;
+            letter-spacing: 0.5;
+            color: var(--secondaryTextColor);
+        }
+
+        .go-to-learn-container {
+            align-items: center;
+
+            .go-to-learn-link {
+                text-decoration: none;
+                color: var(--primaryButtonTextColor);
+                font-weight: 500;
+                font-size: 16px;
+                line-height: 24px;
+                letter-spacing: 0.15px;
+            }
+        }
+    }
+}
+
+.exam-preparation-leaderboard-wrapper {
+    height: fit-content;
+    width: 51%;
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    background-color: var(--commonContainerBackground);
+    padding: 16px;
+    box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+    0px 26px 26px 0px var(--cardShadow2),
+    0px 59px 35px 0px var(--cardShadow3),
+    0px 104px 42px 0px var(--cardShadow4),
+    0px 163px 46px 0px var(--cardShadow5),;
+}
+
+@media screen and (max-width: 768px) {
+    .exam-preparation-score-leaderboard-main-wrapper{
+        flex-direction: column;
+        height: auto;
+    }
+
+    .exam-preparation-recent-score-wrapper,
+    .exam-preparation-leaderboard-wrapper {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .exam-preparation-score-leaderboard-main-wrapper{
+        gap: 8px;
+    }
+
+    .exam-preparation-recent-score-card-para {
+        font-size: 10px !important;
+    }
+
+    .go-to-learn-link {
+        font-size: 12px !important;
+    }
+}

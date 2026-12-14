@@ -1,0 +1,33 @@
+.mastery-radar-chart-main {
+  width: 49.2%;
+  //   height: calc(100vh - 476px);
+  height: 424px;
+  .mastery-radar-chart-header {
+    .mastery-radar-chart-header-text {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.25px;
+      text-align: left;
+      color: var(--blackTextColor);
+    }
+  }
+  .mastery-radar-chart-body {
+    width: 100%;
+    // height: calc(100vh - 500px);
+    height: 400px;
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    background-color: var(--primaryBackgroundColor);
+    padding: 16px;
+    .mastery-radar-chart-body-top {
+      .mastery-radar-chart-body-text {
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 16px;
+        letter-spacing: 0.4px;
+        color: var(--secondaryTextColor);
+      }
+    }
+  }
+}

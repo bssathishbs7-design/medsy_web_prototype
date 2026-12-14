@@ -1,0 +1,49 @@
+.blog-component-main-wrapper {
+  width: 100%;
+  height: unset;
+}
+.blog-component-header-wrapper {
+  width: 100%;
+  z-index: 10;
+  background-color: #faf9f9;
+}
+
+// .medsy-landing-page-header {
+//   position: sticky;
+// }
+
+@media (max-width: 480px) {
+  .blog-component-main-content-wrapper {
+    padding-top: 53px;
+  }
+}
+@media (max-width: 920px) {
+  .blog-component-main-wrapper {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .blog-component-main-wrapper {
+    width: 100%;
+    height: auto;
+
+    .blog-component-main-content-wrapper {
+      padding-top: 10px;
+
+      .blog-content-header-text-container {
+        padding: 9px 25px;
+
+        .desktop-view-line-break {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+.inner-main-container:has(.blog-component-main-wrapper) {
+  height: 100vh !important;
+  overflow: auto !important;
+}

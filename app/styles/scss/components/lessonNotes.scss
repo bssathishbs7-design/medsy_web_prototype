@@ -1,0 +1,41 @@
+.lesson-notes-container {
+  display: flex;
+  flex-direction: column;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+  width: 100%;
+
+  .lesson-notes-intro {
+    background-color: var(--primaryBackgroundColor);
+
+    padding: 24px 0px 0px 0px;
+    gap: 8px;
+    border-radius: 8px 0px 0px 0px;
+    opacity: 0px;
+    border: 1px solid var(--primaryBorderColor);
+  }
+  .lesson-notes-main-content {
+    background-color: var(--primaryBackgroundColor);
+
+    padding: 24px 0px 0px 0px;
+    gap: 8px;
+    border-radius: 8px 0px 0px 0px;
+    opacity: 0px;
+    border: 1px solid var(--primaryBorderColor);
+  }
+  .lesson-notes-summary {
+    background-color: var(--primaryBackgroundColor);
+
+    padding: 24px 0px 0px 0px;
+    gap: 8px;
+    border-radius: 8px 0px 0px 0px;
+    opacity: 0px;
+    border: 1px solid var(--primaryBorderColor);
+  }
+}

@@ -1,0 +1,233 @@
+.skill-assessment-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.skill-assessment-popup {
+  width: min(1000px, 100%);
+  height: min(622px, calc(100dvh - 56px));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 22px 28px;
+  color: #0f172a;
+}
+
+.skill-assessment-popup--rules-only {
+  width: 950px;
+  height: min(450px, calc(100dvh - 56px));
+  overflow: hidden;
+}
+
+/* Optional per-page overrides (keeps changes scoped) */
+.skill-assessment-popup--ospe {
+}
+
+.skill-assessment-popup--osce {
+}
+
+.skill-assessment-popup__header {
+  text-align: center;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.skill-assessment-popup__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: #c26d10;
+}
+
+.skill-assessment-popup__title h2 {
+  margin: 0;
+  font-family: Inter;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.skill-assessment-popup__title-icon {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  color: #d97706;
+}
+
+.skill-assessment-popup__subtitle {
+  margin: 0;
+  color: #475569;
+  font-family: Inter;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.skill-assessment-popup__rules {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 10px;
+}
+
+.skill-assessment-popup__rule {
+  padding: 8px 12px;
+  border-radius: 3px;
+background: #FFF5DF;
+border: 1px solid #FADA96;
+  color: #0f172a;
+  font-family: Inter;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.skill-assessment-popup__rule b {
+color: #2D302F;
+font-family: Inter;
+font-size: 14px;
+font-style: normal;
+font-weight: 700;
+line-height: 18px;
+}
+
+.skill-assessment-popup__before {
+  margin-top: 2px;
+}
+
+.skill-assessment-popup__before h3 {
+  margin: 0 0 8px 0;
+  font-family: Inter;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 16px;
+  color: #0f172a;
+}
+
+.skill-assessment-popup__before ol {
+  margin: 0;
+  padding-left: 18px;
+  font-family: Inter;
+  font-size: 13px;
+  line-height: 20px;
+  color: #0f172a;
+}
+
+.skill-assessment-popup__before li + li {
+  margin-top: 3px;
+}
+
+.skill-assessment-popup__ack {
+  margin: 10px 0 10px;
+  text-align: center;
+}
+
+.skill-assessment-popup__ack p {
+  margin: 0;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  color: #000;
+  text-align: center;
+  font-family: Inter;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: normal;
+}
+
+.skill-assessment-popup__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.skill-assessment-popup__btn {
+display: flex;
+height: 45px;
+padding: 10px 35px;
+justify-content: center;
+align-items: center;
+gap: 5px;
+font-family: Inter;
+font-size: 12px;
+font-style: normal;
+font-weight: 700;
+line-height: 16px;
+}
+
+.skill-assessment-popup__btn--close {
+border-radius: 5px;
+border: 1px solid #F11919;
+background: #FFF;
+color: #F11919;
+
+}
+
+.skill-assessment-popup__btn--start {
+border-radius: 5px;
+border: 1px solid #00A575;
+background: #FFF;
+color: #00A575;
+
+}
+
+.skill-assessment-popup--rules-only .skill-assessment-popup__actions {
+  justify-content: center;
+}
+
+.skill-assessment-popup--rules-only .skill-assessment-popup__btn--close {
+  border: 1.5px solid #9ca3af;
+  color: #6b7280;
+}
+
+.skill-assessment-popup__btn:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 768px) {
+  .skill-assessment-popup-overlay {
+    padding: 16px;
+  }
+
+  .skill-assessment-popup {
+    height: calc(100dvh - 32px);
+    padding: 14px 14px;
+  }
+
+  .skill-assessment-popup__title h2 {
+    font-size: 16px;
+    line-height: 21px;
+  }
+
+  .skill-assessment-popup__rule {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .skill-assessment-popup__actions {
+    flex-direction: column;
+    margin-top: 8px;
+  }
+
+  .skill-assessment-popup__btn {
+    width: 100%;
+  }
+}

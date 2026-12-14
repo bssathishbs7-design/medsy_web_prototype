@@ -1,0 +1,328 @@
+.billing-subscription {
+  padding: 0px 24px;
+  .user-options-selector1 {
+    padding-bottom: 15px;
+    padding-left: 15px;
+    overflow-x: auto;
+
+    .opt-box {
+      // justify-content: space-evenly;
+      width: 100%;
+      .option-item1 {
+        .user-option1 {
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 21px;
+          letter-spacing: 0%;
+          color: var(--popNormalTextColor);
+          border: none;
+          background-color: transparent;
+          padding: 8px 12px;
+          border-radius: 8px;
+          border: 1px solid transparent;
+          text-transform: capitalize;
+          &:hover {
+            background-color: var(--commonContainerBackground);
+            color: var(--primaryButtonTextColor);
+            border: 1px solid var(--primaryBorderColor);
+          }
+        }
+        .active1 {
+          background-color: var(--commonContainerBackground);
+          color: var(--primaryButtonTextColor);
+          border: 1px solid var(--primaryBorderColor);
+        }
+      }
+    }
+  }
+  .subscription-info {
+    height: max-content;
+    background-color: var(--commonContainerBackground);
+    border-radius: 8px;
+    box-shadow: 0px 1px 3px 0px var(--cardShadow1),
+      0px 5px 5px 0px var(--cardShadow2), 0px 11px 7px 0px var(--cardShadow3),
+      0px 20px 8px 0px var(--cardShadow4), 0px 32px 9px 0px var(--cardShadow5);
+    padding: 24px;
+    .subscribed-plan {
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.5px;
+      color: var(--savedDropDownTextColor);
+      .curr-plan {
+        text-transform: capitalize;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 16px;
+        letter-spacing: 0.5px;
+        color: var(--savedDropDownTextColor);
+      }
+    }
+    .subscription-date {
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.5px;
+      color: var(--popNormalTextColor);
+    }
+    .previous-payments {
+      color: var(--primaryButtonTextColor);
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.1px;
+      border: 1px solid var(--primaryButtonTextColor);
+      background-color: var(--commonContainerBackground);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+  }
+  .subscription-cards-1 {
+    gap: 24px;
+    // padding: 24px;
+    // padding-top: 60px;
+    width: max-content;
+    .subcription-popup-container {
+      background-color: var(--primaryBackgroundColor);
+      padding: 48px;
+      border-radius: 8px;
+      border: 1px solid var(--primaryBorderColor);
+      color: var(--subscriptionTextColor);
+    }
+    .package-card {
+      height: max-content;
+      width: 304px;
+      min-height: 550px;
+      border: 1px solid var(--primaryBorderColor);
+      background-color: var(--commonContainerBackground);
+      border-radius: 8px;
+      box-shadow: 0px 1px 3px 0px var(--cardShadow1),
+        0px 5px 5px 0px var(--cardShadow2), 0px 11px 7px 0px var(--cardShadow3),
+        0px 20px 8px 0px var(--cardShadow4), 0px 32px 9px 0px var(--cardShadow5);
+      padding: 24px;
+      gap: 20px;
+      .package-type {
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 28px;
+        letter-spacing: -0.1px;
+        color: var(--cardTitleColor);
+        text-transform: capitalize;
+      }
+      .material-access {
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0.1px;
+        color: var(--popNormalTextColor);
+      }
+      .price {
+        font-weight: 700;
+        font-size: 28px;
+        line-height: 36px;
+        letter-spacing: -0.2px;
+        color: var(--cardTitleColor);
+        .gst-text {
+          display: block;
+          line-height: normal;
+          font-size: 10px;
+          font-family: "Inter" !important;
+          color: #757575;
+        }
+      }
+      .defualt-plan {
+        border: 1px solid var(--primaryBorderColor);
+        border-radius: 8px;
+        background-color: var(--commonContainerBackground);
+        outline: none;
+        color: var(--popNormalTextColor);
+        padding: 10px;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0px;
+      }
+      .plan-btn {
+        border-radius: 8px;
+        background-color: var(--commonContainerBackground);
+        outline: none;
+        border: 1px solid var(--primaryButtonTextColor);
+        color: var(--primaryButtonTextColor);
+        padding: 10px;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0px;
+        cursor: pointer;
+        &:hover {
+          background-color: var(--primaryButtonTextColor);
+          border: 1px solid var(--primaryTextColor);
+          color: var(--background-color);
+        }
+      }
+
+      .feature-list {
+        gap: 8px;
+        padding-bottom: 50px;
+        .feature-item {
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 20px;
+          letter-spacing: 0.1px;
+          color: var(--popNormalTextColor);
+        }
+      }
+
+      .active {
+        color: var(--primaryButtonTextColor);
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 28px;
+      }
+      &:hover {
+        border: 1px solid var(--primaryButtonTextColor);
+        box-shadow: 0px 38px 83px 0px #0c5a4614, 0px 152px 152px 0px #0c5a4612,
+          0px 341px 205px 0px #0c5a460a, 0px 606px 242px 0px #0c5a4603,
+          0px 947px 265px 0px #0c5a4600;
+        z-index: 30;
+        transform: scale(1.1);
+        transition: 260ms;
+      }
+    }
+  }
+  .subscription-cards {
+    gap: 24px;
+    padding: 24px;
+    padding-top: 60px;
+
+    .package-card {
+      height: max-content;
+      width: 304px;
+      min-height: 550px;
+      border: 1px solid var(--primaryBorderColor);
+      background-color: var(--commonContainerBackground);
+      border-radius: 8px;
+      box-shadow: 0px 1px 3px 0px var(--cardShadow1),
+        0px 5px 5px 0px var(--cardShadow2), 0px 11px 7px 0px var(--cardShadow3),
+        0px 20px 8px 0px var(--cardShadow4), 0px 32px 9px 0px var(--cardShadow5);
+      padding: 24px;
+      gap: 20px;
+      .package-type {
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 28px;
+        letter-spacing: -0.1px;
+        color: var(--cardTitleColor);
+        text-transform: capitalize;
+      }
+      .material-access {
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0.1px;
+        color: var(--popNormalTextColor);
+      }
+      .month-text {
+        font-size: 20px;
+      }
+      .price {
+        font-weight: 700;
+        font-size: 28px;
+        line-height: 36px;
+        letter-spacing: -0.2px;
+        color: var(--cardTitleColor);
+        .gst-text {
+          display: block;
+          line-height: normal;
+          font-size: 10px;
+          font-family: "Inter" !important;
+          color: #757575;
+        }
+      }
+      .defualt-plan {
+        border: 1px solid var(--primaryBorderColor);
+        border-radius: 8px;
+        background-color: var(--commonContainerBackground);
+        outline: none;
+        color: var(--popNormalTextColor);
+        padding: 10px;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0px;
+      }
+      .plan-btn {
+        border-radius: 8px;
+        background-color: var(--commonContainerBackground);
+        outline: none;
+        border: 1px solid var(--primaryButtonTextColor);
+        color: var(--primaryButtonTextColor);
+        padding: 10px;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0px;
+        cursor: pointer;
+        &:hover {
+          background-color: var(--primaryButtonTextColor);
+          border: 1px solid var(--primaryTextColor);
+          color: var(--background-color);
+        }
+      }
+
+      .feature-list {
+        gap: 8px;
+        padding-bottom: 50px;
+        .feature-item {
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 20px;
+          letter-spacing: 0.1px;
+          color: var(--popNormalTextColor);
+        }
+      }
+      .free-trial-text {
+        font-size: 20px !important;
+      }
+      .active {
+        color: var(--primaryButtonTextColor);
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 28px;
+      }
+      &:hover {
+        border: 1px solid var(--primaryButtonTextColor);
+        box-shadow: 0px 38px 83px 0px #0c5a4614, 0px 152px 152px 0px #0c5a4612,
+          0px 341px 205px 0px #0c5a460a, 0px 606px 242px 0px #0c5a4603,
+          0px 947px 265px 0px #0c5a4600;
+        z-index: 30;
+        transform: scale(1.1);
+        transition: 260ms;
+      }
+    }
+  }
+}
+
+@media (max-width: 750px) {
+  .billing-subscription {
+    .subscription-cards {
+      width: 100%;
+      flex-wrap: wrap;
+      .package-card {
+        width: 47.3%;
+      }
+    }
+  }
+}
+
+@media (max-width: 520px) {
+  .billing-subscription {
+    .subscription-cards {
+      width: 100%;
+      flex-wrap: wrap;
+      .package-card {
+        width: 100%;
+      }
+    }
+  }
+}

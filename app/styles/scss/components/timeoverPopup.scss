@@ -1,0 +1,346 @@
+.timeover-modal-popup {
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .confirmation-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    border: none;
+
+    .confirmation-container {
+      background: var(--background-color);
+      border-radius: 8px;
+      width: 815px;
+      overflow-y: auto;
+      outline: none;
+      border: none;
+      padding: 0;
+    }
+
+    .confirmation-header {
+      padding: 18.5px;
+      border-radius: 10px 10px 0 0;
+      background: var(--timeover-text-bg);
+      text-align: center;
+
+      .confirmation-title {
+        margin: 0;
+        color: var(--background-color);
+        font-size: 34px;
+        font-style: normal;
+        font-weight: 900;
+        line-height: normal;
+      }
+    }
+
+    .confirmation-content {
+      padding: 16px 23px 38px 23px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .student-details-section {
+      margin-bottom: 17px;
+      border-radius: 6px;
+
+      .details-grid {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 11px;
+
+        .detail-row:first-child {
+          width: 292px;
+        }
+
+        .detail-row:nth-child(2) {
+          width: 282px;
+        }
+
+        .detail-row:nth-child(3) {
+          width: 179px;
+        }
+
+        .detail-row {
+          display: flex;
+          align-items: center;
+          padding: 12px 10px;
+          border: 1px solid var(--coursePageBorder);
+          background: #fdfdfd;
+
+          .detail-label {
+            color: var(--secondaryTextColor);
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 16px;
+            white-space: nowrap;
+          }
+
+          .detail-value {
+            color: var(--secondaryTextColor);
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 16px;
+            white-space: nowrap;
+            width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+        }
+      }
+    }
+
+    .exam-info-section {
+      margin-bottom: 17px;
+
+      .exam-title-section {
+        text-align: center;
+        padding-bottom: 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: start;
+
+        .exam-main-title {
+          margin: 0 0 16px 0;
+          color: var(--secondaryBorderColor);
+          font-size: 20px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: 16px;
+        }
+
+        .exam-subtitle {
+          margin: 0;
+          color: var(--secondaryTextColor);
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 16px;
+        }
+      }
+
+      .exam-stats-section {
+        display: flex;
+        gap: 11px;
+        .stat-row {
+          display: flex;
+          align-items: center;
+          padding: 16px;
+          justify-content: center;
+          border-radius: 6px;
+          &:first-child {
+            border-radius: 3px;
+            border: 1px solid var(--no-of-question-card-border);
+            background: var(--no-of-question-card-bg);
+            padding: 16px 27px !important;
+            width: 214px;
+            text-align: center;
+
+            .stat-label {
+              color: var(--no-of-question-text);
+              text-align: center;
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 400;
+              line-height: normal;
+            }
+
+            .stat-value {
+              color: var(--no-of-question-text);
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 600;
+              line-height: normal;
+            }
+          }
+
+          &:nth-child(2) {
+            border-radius: 3px;
+            border: 1px solid var(--no-of-question-card-border);
+            background: var(--no-of-question-card-bg);
+            padding: 16px 27px !important;
+            width: 262px;
+            text-align: center;
+
+            .stat-label {
+              color: var(--secondaryBorderColor);
+              text-align: center;
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 400;
+              line-height: normal;
+            }
+
+            .stat-value {
+              color: var(--secondaryBorderColor);
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 600;
+              line-height: normal;
+              white-space: nowrap;
+            }
+          }
+
+          &:last-child {
+            border-radius: 3px;
+            border: 1px solid var(--not-attempt-card-border);
+            background: var(--not-attmpt-card-bg);
+            padding: 16px 27px !important;
+            width: 277px;
+            text-align: center;
+
+            .stat-label {
+              color: var(--not-attempt-text-color);
+              text-align: center;
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 400;
+              line-height: normal;
+            }
+
+            .stat-value {
+              color: var(--not-attempt-text-color);
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 600;
+              line-height: normal;
+            }
+          }
+
+          .stat-label {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 14px;
+          }
+
+          .stat-value {
+            font-weight: 700;
+            font-size: 14px;
+            text-align: center;
+          }
+        }
+      }
+    }
+
+    .best-of-luck-text {
+      padding-top: 10px;
+      color: var(--duration-card-text-color);
+      text-align: center;
+      font-size: 24px;
+      font-style: normal;
+      font-weight: 800;
+      line-height: normal;
+    }
+
+    .instruction-text-wrapper {
+      color: var(--savedDropDownTextColor);
+      text-align: center;
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 30px;
+      max-width: 518px;
+      display: flex;
+      flex-direction: column;
+      padding-top: 6px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .timeover-modal-popup {
+    .confirmation-modal {
+      .confirmation-container {
+        width: 95%;
+        max-width: 95%;
+      }
+
+      .confirmation-header {
+        padding: 16px;
+
+        .confirmation-title {
+          font-size: 16px;
+        }
+      }
+
+      .confirmation-content {
+        padding: 20px;
+      }
+
+      .student-details-section {
+        padding: 16px;
+
+        .details-grid {
+          .detail-row {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+
+            .detail-label {
+              width: 100%;
+              font-size: 13px;
+            }
+
+            .detail-value {
+              font-size: 13px;
+              padding-left: 0;
+            }
+          }
+        }
+      }
+
+      .exam-info-section {
+        .exam-title-section {
+          .exam-main-title {
+            font-size: 15px;
+          }
+
+          .exam-subtitle {
+            font-size: 13px;
+          }
+        }
+
+        .exam-stats-section {
+          .stat-row {
+            padding: 12px;
+
+            .stat-label {
+              font-size: 13px;
+            }
+
+            .stat-value {
+              font-size: 13px;
+              padding: 4px 12px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .timeover-modal-popup {
+    .confirmation-modal {
+      .confirmation-header {
+        padding: 14px;
+
+        .confirmation-title {
+          font-size: 15px;
+        }
+      }
+
+      .confirmation-content {
+        padding: 16px;
+      }
+    }
+  }
+}

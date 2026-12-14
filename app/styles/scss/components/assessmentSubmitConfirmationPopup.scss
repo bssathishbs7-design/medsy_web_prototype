@@ -1,0 +1,72 @@
+.exam-submit-confirmation-popup {
+  width: 815px;
+  padding: 95px 111px 83px 111px;
+  border-radius: 10px;
+  background: var(--background-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  height: fit-content;
+  outline: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  .confiremation-bold-text {
+    color: var(--blackTextColor);
+    text-align: center;
+    font-size: 34px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    text-align: center;
+  }
+
+  .confiremation-medium-text {
+    padding-top: 18px;
+    color: var(--blackTextColor);
+    text-align: center;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 39px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .confirmation-btn-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding-top: 28px;
+
+    .go-back-btn {
+      border-radius: 5px;
+      border: 1px solid var(--analyticsCalenderTextColor);
+      background: var(--background-color);
+      color: var(--analyticsCalenderTextColor);
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 16px;
+      padding: 14.5px 35px;
+      cursor: pointer;
+    }
+
+    .submit-assessment-btn {
+      border-radius: 5px;
+      background: var(--secondaryBorderColor);
+      color: var(--background-color);
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 16px;
+      padding: 14.5px 30px;
+      border: 1px solid var(--secondaryBorderColor);
+      cursor: pointer;
+    }
+  }
+}

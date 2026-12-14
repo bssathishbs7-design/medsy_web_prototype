@@ -1,0 +1,43 @@
+.dashboard-lessons-completed-bar-chart-main-container {
+  // height: 46.1vh;
+  width: 100%;
+  background-color: var(--chartBackgroundColor);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  height: 100%;
+}
+.bar-chart-container {
+  width: 100% !important;
+  height: 30vh !important;
+}
+
+@media screen and (max-width: 1024px) {
+  .dashboard-lessons-completed-bar-chart-main-container {
+    height: auto;
+    padding: 8px;
+    align-items: center;
+  }
+  .bar-chart-container {
+    height: 30vh !important;
+  }
+}
+@media screen and (max-width: 768px) {
+  .dashboard-lessons-completed-bar-chart-main-container {
+    height: auto;
+    padding: 6px;
+  }
+  .bar-chart-container {
+    height: 25vh !important;
+  }
+}
+@media screen and (max-width: 480px) {
+  .dashboard-lessons-completed-bar-chart-main-container {
+    height: auto;
+  }
+  .bar-chart-container {
+    height: 36vh !important;
+  }
+}

@@ -1,0 +1,68 @@
+.course-completion-main {
+  width: 49.5%;
+  //   height: calc(100vh - 476px);
+  height: 424px;
+  .course-completion-header {
+    .course-completion-header-text {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.25px;
+      text-align: left;
+      color: var(--blackTextColor);
+    }
+  }
+  .course-completion-body {
+    width: 100%;
+    // height: calc(100vh - 500px);
+    height: 400px;
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    background-color: var(--primaryBackgroundColor);
+    padding: 16px;
+    .course-completion-body-top {
+      display: flex;
+      flex-direction: column;
+      height: 92px;
+      border-radius: 8px;
+      padding: 24px;
+      gap: 8px;
+      border: 1px solid var(--primaryBorderColor);
+      // justify-content: space-between;
+      .course-completion-top {
+        justify-content: space-between;
+        .course-completion-top-overall-text {
+          font-weight: 400;
+          font-size: 16px;
+          line-height: 100%;
+          color: var(--commonBlackTextColor);
+        }
+        .course-completion-top-text {
+          font-weight: 400;
+          font-size: 16px;
+          line-height: 100%;
+          color: var(--secondaryTextColor);
+        }
+      }
+      .course-completion-bottom {
+      }
+    }
+  }
+}
+.course-progress-bars {
+  height: 12px !important;
+  border-radius: 8px !important;
+  background-color: var(--progressBarBackgroundColor) !important;
+  .MuiLinearProgress-bar {
+    border-radius: 0px !important;
+  }
+  .MuiLinearProgress-bar1 {
+    background-color: var(--progressBarColor) !important;
+  }
+}
+.css-1yscjcf-MuiChartsAxis-root-MuiChartsXAxis-root .MuiChartsAxis-line {
+  stroke: none !important;
+}
+.css-ra8wgq-MuiChartsAxis-root-MuiChartsYAxis-root .MuiChartsAxis-line {
+  stroke: var(--barchartLine);
+}

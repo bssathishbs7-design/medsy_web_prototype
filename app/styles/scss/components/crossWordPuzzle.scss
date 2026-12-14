@@ -1,0 +1,553 @@
+$bg-primary: #f8f8f5;
+$bg-secondary: #ffffff;
+$text-primary: #000000;
+$text-secondary: #333333;
+$accent-green: #00a575;
+$accent-green-light: #e8fff0;
+$accent-green-lighter: #e8f5f0;
+$border-color: #d4d4d4;
+$hover-bg: #f0f0f0;
+$grid-black: #000000;
+$error-red: #d32f2f;
+
+.crossword-creator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: calc(100vh - 285px);
+  width: 100%;
+  background-color: var(--background-color);
+  border-radius: 8px;
+  padding: 20px;
+  overflow-y: auto;
+  border: 1px solid var(--componentselectionbuttonbordercolor);
+
+  .puzzle-preview {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+    width: 100%;
+    height: calc(100% - 80px);
+
+    .preview-grid-container {
+      background-color: $bg-secondary;
+      padding: 15px;
+      border-radius: 12px;
+      border: 2px solid $border-color;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      max-height: 100%;
+      overflow: auto;
+
+      .crossword-grid.preview-grid {
+        border: 3px solid $grid-black;
+        background-color: $grid-black;
+        display: inline-block;
+
+        .grid-row {
+          display: flex;
+          margin: 0;
+          padding: 0;
+        }
+
+        .grid-cell.preview-cell {
+          width: 35px;
+          height: 35px;
+          border: 1px solid $grid-black;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 700;
+          font-size: 16px;
+          position: relative;
+
+          &.filled {
+            background-color: white;
+            color: $text-primary;
+          }
+
+          &.empty {
+            background-color: $grid-black;
+            border: 1px solid white;
+          }
+
+          .cell-number {
+            position: absolute;
+            top: 2px;
+            left: 3px;
+            font-size: 9px;
+            font-weight: 600;
+            color: $text-primary;
+            pointer-events: none;
+          }
+
+          .preview-cell-letter {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: $text-primary;
+            text-transform: uppercase;
+          }
+        }
+      }
+    }
+  }
+
+  .play-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+
+    .preview-container {
+      display: grid;
+      grid-template-columns: auto 400px;
+      gap: 30px;
+
+      @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .grid-section {
+      max-height: 60vh;
+      overflow-y: auto;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+
+      .puzzle-wrapper {
+        background-color: $bg-secondary;
+        padding: 10px;
+        border-radius: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        overflow-x: auto;
+        overflow-y: auto;
+        max-height: 80vh;
+        flex-shrink: 0;
+        width: 100%;
+      }
+    }
+
+    .crossword-grid {
+      display: inline-block;
+      border: 3px solid $grid-black;
+      background-color: $grid-black;
+
+      .grid-row {
+        display: flex;
+        margin: 0;
+        padding: 0;
+      }
+
+      .grid-cell {
+        width: 40px;
+        height: 40px;
+        border: 1px solid $grid-black;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 18px;
+        transition: background-color 0.2s ease;
+        position: relative;
+
+        &.filled {
+          background-color: white;
+          color: $text-primary;
+        }
+
+        &.filled.revealed.submitted {
+          background-color: #d4edda !important;
+          border-color: #c3e6cb !important;
+        }
+
+        &.empty {
+          background-color: $grid-black;
+          border: 1px solid white;
+        }
+
+        &.highlighted {
+          background-color: $accent-green-lighter;
+        }
+
+        &.selected-clue {
+          background-color: #d4edda;
+        }
+
+        .cell-number {
+          position: absolute;
+          top: 2px;
+          left: 3px;
+          font-size: 10px;
+          font-weight: 600;
+          color: $text-primary;
+          pointer-events: none;
+        }
+
+        .cell-input {
+          width: 100%;
+          height: 100%;
+          border: none;
+          background: transparent;
+          text-align: center;
+          font-size: 18px;
+          font-weight: 700;
+          color: $text-primary;
+          text-transform: uppercase;
+          cursor: pointer;
+          padding: 0;
+
+          &:focus {
+            outline: none;
+            background-color: rgba(45, 134, 89, 0.1);
+          }
+
+          &:disabled {
+            cursor: not-allowed;
+            background-color: transparent;
+          }
+        }
+      }
+    }
+
+    .play-grid {
+      .grid-cell {
+        cursor: pointer;
+
+        &:hover.filled {
+          background-color: $accent-green-lighter;
+        }
+      }
+    }
+
+    .clues-section {
+      background-color: $bg-secondary;
+      padding: 13px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      max-height: 60vh;
+      overflow-y: auto;
+
+      .clues-column {
+        .clues-title {
+          margin-top: 0;
+          margin-bottom: 15px;
+          color: $accent-green;
+          font-size: 1.3rem;
+          font-weight: 700;
+          border-bottom: 2px solid $accent-green;
+          padding-bottom: 8px;
+        }
+
+        .clue-item {
+          padding: 12px 15px;
+          margin-bottom: 10px;
+          background-color: $bg-primary;
+          border: 1px solid $border-color;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          display: flex;
+          align-items: center;
+
+          &:hover,
+          &.active-clue {
+            border-color: $accent-green;
+            background-color: $accent-green-lighter;
+          }
+
+          strong {
+            color: $accent-green;
+            margin-right: 5px;
+          }
+
+          .clue-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+
+            .clue-text {
+              font-size: 14px;
+              color: $text-primary;
+              line-height: 1.5;
+              text-align: start;
+            }
+
+            .letter-count {
+              font-size: 12px;
+              color: $text-secondary;
+              font-style: italic;
+            }
+          }
+
+          .letter-count {
+            font-size: 12px;
+            color: $text-secondary;
+            font-style: italic;
+            white-space: nowrap;
+          }
+        }
+      }
+    }
+
+    .play-actions {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+  }
+
+  .puzzle-controls {
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+  }
+
+  .crossword-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+
+  .crossword-popup {
+    background-color: var(--background-color);
+    border-radius: 12px;
+    max-width: 1400px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid $border-color;
+    background-color: $accent-green;
+    color: white;
+    border-radius: 12px 12px 0 0;
+
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .close-popup {
+      background: none;
+      border: none;
+      font-size: 28px;
+      color: white;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+    }
+  }
+
+  .popup-content {
+    overflow: auto;
+    flex: 1;
+    padding: 20px;
+
+    .play-page {
+      max-height: calc(80vh - 75px);
+      overflow: auto;
+      display: flex;
+      gap: 20px;
+    }
+  }
+}
+
+.btn-primary {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: $accent-green;
+  color: white;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-secondary {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: $bg-secondary;
+  color: $text-primary;
+  border: 2px solid $border-color;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    border-color: $accent-green;
+    background-color: $hover-bg;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.btn-reveal {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fff3e0;
+  color: #f57c00;
+  border: 2px solid #f57c00;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    background-color: #f57c00;
+    color: white;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.crossword-grid {
+  .grid-cell {
+    &.correct-word {
+      background-color: #d4edda !important;
+      border-color: #c3e6cb !important;
+
+      .cell-input {
+        background-color: #d4edda !important;
+        color: #155724 !important;
+      }
+    }
+
+    &.incorrect-word {
+      background-color: #f8d7da !important;
+      border-color: #f5c6cb !important;
+
+      .cell-input {
+        background-color: #f8d7da !important;
+        color: #721c24 !important;
+      }
+    }
+
+    &.submitted {
+      .cell-input {
+        cursor: default;
+        pointer-events: none;
+      }
+    }
+  }
+}
+
+.crossword-grid.preview-grid {
+  .grid-cell.preview-cell {
+    &.correct-word {
+      background-color: #d4edda !important;
+      border-color: #c3e6cb !important;
+
+      .preview-cell-letter {
+        background-color: #d4edda !important;
+        color: #155724 !important;
+      }
+    }
+
+    &.incorrect-word {
+      background-color: #f8d7da !important;
+      border-color: #f5c6cb !important;
+
+      .preview-cell-letter {
+        background-color: #f8d7da !important;
+        color: #721c24 !important;
+      }
+    }
+  }
+}
+
+.lesson-notes-left-container:has(.crossword-creator) {
+  padding-bottom: unset !important;
+}
+
+.crossword-score {
+  margin: 12px 0;
+  font-weight: 600;
+  font-size: 18px;
+  color: $accent-green;
+  text-align: center;
+}
+
+.crossword-error {
+  margin: 8px 0;
+  color: $error-red;
+  text-align: center;
+}

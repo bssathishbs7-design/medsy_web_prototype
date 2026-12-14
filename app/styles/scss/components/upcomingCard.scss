@@ -1,0 +1,24 @@
+.upcoming-card-container {
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--primaryBorderColor);
+  background-color: var(--commonContainerBackground);
+  .upcoming-card-title {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.5px;
+    color: var(--cardTitleColor);
+  }
+  .upcoming-card-content {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+    color: var(--secondaryTextColor);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 80%;
+  }
+}

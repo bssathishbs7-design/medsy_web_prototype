@@ -1,0 +1,685 @@
+#desktop-view-element {
+  display: block;
+}
+
+#mobile-view-element {
+  display: none;
+}
+
+.institution-footer {
+  margin-top: 200px !important;
+
+  .landing-page-styled-img {
+    display: none !important;
+  }
+}
+
+.landing-page-footer-container
+  .institution-container.footer-card-main-container {
+  // height: 231px !important;
+  // box-shadow: 0px 29px 11.6px rgba(0, 0, 0, 0.25);
+  top: -126px;
+
+  .footer-card-image {
+    // height: 231px;
+    // box-shadow: 0px 29px 11.6px rgba(0, 0, 0, 0.25);
+    border-radius: 26px;
+  }
+}
+
+.footer-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.landing-page-footer-container {
+  // height: 100%;
+  margin-top: 520px;
+  background-color: var(--primaryGreenBtnColor);
+  position: relative;
+  width: -webkit-fill-available;
+  max-width: var(--screen-width);
+
+  .marketing-hero-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    .marketing-hero-caption {
+      color: #fff;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 31px;
+      z-index: 33;
+    }
+  }
+
+  .marketing-cta-button {
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: none;
+    border-radius: 999px;
+    padding: 14.5px 38px;
+    border-radius: 6px;
+    background: var(--marketing-light-green);
+    border: 2px solid var(--marketing-light-green);
+    color: var(--cardSubTitle);
+
+    &:hover {
+      background: var(--cardSubTitle);
+      color: var(--marketing-light-green);
+      border: 2px solid var(--marketing-light-green);
+    }
+  }
+
+  .landing-page-styled-img-wrapper {
+    position: relative;
+    display: flex;
+
+    .landing-page-styled-img {
+      position: absolute;
+      right: 0;
+      bottom: 154px;
+    }
+  }
+
+  .footer-card-main-container {
+    position: absolute;
+    top: -133px;
+    width: 967px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 257px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    .footer-card-image {
+      position: absolute;
+    }
+
+    .footer-card-left-section img {
+      position: relative;
+      bottom: 95px;
+    }
+
+    .footer-card-right-section {
+      .footer-header-text {
+        font-weight: 700;
+        font-size: 24px;
+        line-height: 36px;
+        letter-spacing: 0;
+        color: var(--cardSubTitle);
+        position: relative;
+      }
+
+      .footer-green-bold-text {
+        font-weight: 400;
+        font-size: 24px;
+        line-height: 36px;
+        letter-spacing: 0;
+        color: var(--secondaryGreenTextColor);
+      }
+
+      .footer-botton-container {
+        padding: 19px 0 0 0;
+        display: flex;
+        gap: 9px;
+
+        .join-free-btn,
+        .request-campus-btn {
+          padding: 17px 22px 17px 25px;
+          white-space: nowrap;
+        }
+      }
+
+      .join-free-btn {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 14px;
+        letter-spacing: 0;
+        color: var(--primaryGreenBtnColor);
+        padding: 16px 23px 18px 24px;
+        border-radius: 100px;
+        text-transform: none;
+        background-color: var(--secondaryGreenTextColor);
+
+        &:hover {
+          color: var(--secondaryGreenTextColor);
+          background-color: var(--primaryGreenBtnColor);
+        }
+      }
+
+      .request-campus-btn {
+        border: 1px solid var(--primaryGreenBtnColor);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 14px;
+        letter-spacing: 0;
+        color: var(--primaryGreenBtnColor);
+        background-color: var(--cardSubTitle);
+        padding: 16px 25px 18px 26px;
+        border-radius: 100px;
+        text-transform: none;
+
+        &:hover {
+          color: var(--cardSubTitle);
+          background-color: var(--primaryGreenBtnColor);
+        }
+      }
+    }
+  }
+
+  .footer-content-container {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+
+    .footer-content-top-section {
+      display: flex;
+      padding: 142px 0 21px 0;
+      height: 405px;
+      gap: 4.5%;
+      background-color: var(--darkGreenTextColor);
+      width: -webkit-fill-available;
+      justify-content: center;
+
+      .footer-medsy-logo-container {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        padding-top: 23px;
+
+        .medical-education-text {
+          font-weight: 400;
+          font-size: 16px;
+          line-height: 24px;
+          letter-spacing: 0;
+          color: var(--cardSubTitle);
+          text-align: center;
+          max-width: 166px;
+        }
+      }
+
+      .footer-header-text {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 24px;
+        letter-spacing: 0;
+        color: var(--secondaryGreenTextColor);
+        padding-bottom: 7px;
+      }
+
+      .footer-data-text {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+        letter-spacing: 0;
+        color: var(--cardSubTitle);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .address-follow-us-data-container {
+        display: flex;
+        flex-direction: column;
+        gap: 39px;
+        max-width: 247px;
+      }
+
+      .follow-us-data-container {
+        .follow-us-icons-container {
+          padding-top: 8px;
+          display: flex;
+          gap: 13px;
+
+          .footer-follow-us-icon-wrapper {
+            height: 25px;
+
+            img {
+              cursor: pointer;
+            }
+          }
+        }
+      }
+
+      .contact-data-container {
+        display: flex;
+        justify-content: flex-start;
+        flex-direction: column;
+
+        .single-contact-icon-data-wrapper {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+        }
+      }
+
+      .quick-link-container {
+        max-width: 186px;
+        position: relative;
+
+        .medsy-rights-text {
+          font-weight: 400;
+          font-size: 16px;
+          line-height: 24px;
+          letter-spacing: 0;
+          color: var(--cardSubTitle);
+          padding-top: 19px;
+          position: absolute;
+          white-space: nowrap;
+          right: -16px;
+        }
+      }
+    }
+
+    .footer-content-bottom-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 0;
+      background-color: var(--footerBottonGreenColor);
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+
+      .footer-bottom-section-text {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+        letter-spacing: 0;
+        color: var(--cardSubTitle);
+      }
+    }
+  }
+}
+
+.institution-footer-section {
+  padding: 33px 51px 31px 53px;
+  width: 874px;
+
+  .elevate-campus-text {
+    position: relative;
+    color: var(--background-color);
+    font-size: 34px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    text-align: center;
+  }
+
+  .elevation-highlight-text {
+    color: var(--secondaryGreenTextColor);
+    font-size: 34px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    position: relative;
+
+    .elavate-underline-image {
+      position: absolute;
+      top: 40px;
+      left: -14px;
+    }
+  }
+
+  .elevation-content-text {
+    position: relative;
+    color: var(--background-color);
+    text-align: center;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 28px;
+    max-width: 742px;
+    padding: 15px 20px 0 20px;
+  }
+
+  .footer-botton-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 23px;
+
+    .request-campus-demo-btn {
+      display: flex;
+      width: 200px;
+      height: 50px;
+      padding: 10px;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      border-radius: 50px;
+      background: var(--request-camp-btn-bg);
+      color: var(--background-color);
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      text-transform: none;
+
+      &:hover {
+        background: var(--background-color);
+        color: var(--request-camp-btn-bg);
+        border: 1px solid var(--request-camp-btn-bg);
+      }
+    }
+  }
+}
+.institution-container {
+  position: absolute;
+  top: -160px !important;
+  width: 874px !important;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 254px;
+}
+
+@media (max-width: 768px) {
+  #mobile-view-element {
+    display: block !important;
+  }
+
+  #desktop-view-element {
+    display: none !important;
+  }
+
+  .header-tabs-container {
+    display: none !important;
+  }
+
+  .landing-page-footer-container.institution-footer {
+    margin-top: 300px !important;
+    padding-top: 100px;
+
+    #landing-page-styled-img {
+      display: none !important;
+    }
+  }
+
+  .institution-container.footer-card-main-container {
+    top: -246px !important;
+  }
+
+  .landing-page-styled-img-wrapper .landing-page-styled-img {
+    position: absolute;
+    right: 0;
+    bottom: 304px !important;
+  }
+
+  .footer-card-main-container {
+    position: absolute;
+    width: 343px !important;
+    flex-direction: column-reverse;
+    left: 50% !important;
+    top: -260px !important;
+    height: unset !important;
+    transform: translateX(-50%);
+    justify-content: space-between;
+
+    .footer-card-left-section img {
+      position: relative;
+      bottom: 25px !important;
+    }
+
+    .footer-card-right-section {
+      padding: 51px 13px 0 13px;
+
+      .footer-header-text {
+        text-align: center;
+        position: relative;
+        line-height: 37px !important;
+      }
+
+      .footer-botton-container {
+        display: flex;
+        flex-direction: column;
+        gap: 28px !important;
+        padding: 10px 32px 1px 32px !important;
+
+        .join-free-btn,
+        .request-campus-btn {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  .mobile-view-footer-content {
+    display: flex;
+    flex-direction: column;
+    height: unset !important;
+
+    .mobile-footer-logo-wrapper {
+      margin-top: 410px;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      gap: 17px;
+
+      .medical-education-text {
+        font-weight: 600 !important;
+        line-height: 24px !important;
+        font-size: 20px !important;
+        max-width: unset !important;
+        color: var(--cardSubTitle);
+      }
+    }
+
+    .mobile-footer-other-content-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 21px;
+      row-gap: 14px;
+      padding: 21px 25px 14px 25px;
+      background-color: var(--darkGreenTextColor);
+
+      .footer-header-text {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 24px;
+        letter-spacing: 0;
+        color: var(--secondaryGreenTextColor);
+        padding-bottom: 7px;
+      }
+
+      .footer-data-text {
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: 0;
+        color: var(--cardSubTitle);
+        text-decoration: none;
+      }
+
+      .address-data-container {
+        width: 46%;
+      }
+
+      .footer-medsy-logo-container {
+        margin-top: 428px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 17px;
+
+        .medical-education-text {
+          font-weight: 600 !important;
+          line-height: 24px !important;
+          font-size: 20px !important;
+          max-width: unset !important;
+        }
+      }
+
+      .follow-us-data-container {
+        width: 46%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        .follow-us-icons-container {
+          display: flex;
+          gap: 11.5px;
+        }
+      }
+
+      .address-follow-us-data-container {
+        display: flex;
+        flex-direction: column;
+        gap: 39px;
+        max-width: 247px;
+      }
+
+      .contact-data-container {
+        display: flex;
+        justify-content: start;
+        flex-direction: column;
+        width: 46%;
+
+        .single-contact-icon-data-wrapper {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+        }
+      }
+
+      .quick-link-container {
+        width: 46%;
+        position: relative;
+      }
+
+      .footer-content-bottom-section {
+        padding: 7px 0 !important;
+
+        .footer-bottom-section-text {
+          font-weight: 400 !important;
+          line-height: 24px !important;
+          font-size: 14px !important;
+        }
+      }
+
+      .medsy-rights-text {
+        position: unset !important;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0;
+        color: var(--cardSubTitle);
+        padding-top: 14px;
+        margin-inline: auto;
+      }
+    }
+
+    .footer-content-bottom-section {
+      padding: 7px 0 !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--footerBottonGreenColor);
+      // margin-top: 14px;
+
+      a {
+        text-decoration: none;
+      }
+
+      .footer-bottom-section-text {
+        font-weight: 400 !important;
+        line-height: 24px !important;
+        font-size: 14px !important;
+        color: var(--cardSubTitle);
+      }
+    }
+  }
+
+  .institution-container {
+    width: 371px !important;
+    height: 553px !important;
+  }
+
+  .landing-page-footer-container:has(.institution-container) {
+    .mobile-footer-logo-wrapper {
+      margin-top: 235px;
+    }
+  }
+
+  .institution-footer-section {
+    width: 371px;
+    height: 553px;
+    padding: 71px 12px 69px 24px;
+
+    .elevate-campus-text {
+      color: var(--background-color);
+      text-align: center;
+      font-size: 34px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 43px;
+      padding: 0 12px 0 24px;
+    }
+
+    .elevate-campus-text {
+      color: var(--background-color);
+      text-align: center;
+      font-size: 34px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 43px;
+
+      .elevation-highlight-text {
+        color: var(--secondaryGreenTextColor);
+        font-size: 34px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 43px;
+
+        .elavate-underline-image {
+          position: absolute;
+          top: 89px;
+          left: -195px;
+        }
+      }
+    }
+
+    .elevation-content-text {
+      padding: 36px 9px 33px 9px;
+      color: var(--background-color);
+      text-align: center;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      line-height: 1.8;
+    }
+
+    .footer-botton-container {
+      .request-campus-demo-btn {
+        background: var(--background-color);
+        color: var(--blackTextColor);
+        padding: 17px 39px;
+        width: unset;
+      }
+    }
+  }
+}
+
+@media (max-width: 390px) {
+  .institution-container.footer-card-main-container {
+    top: -140px !important;
+  }
+
+  .landing-page-footer-container.institution-footer {
+    padding-top: 200px;
+    margin-top: 200px !important;
+  }
+
+  .landing-page-styled-img-wrapper {
+    .landing-page-styled-img {
+      width: 300px !important;
+    }
+  }
+}

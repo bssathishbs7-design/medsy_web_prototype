@@ -1,0 +1,28 @@
+.mcq-header {
+  display: flex;
+  justify-content: space-between;
+  color: var(--commonBlackTextColor);
+  font-size: 18px;
+  .mcq-collapse {
+    button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px 8px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 18px;
+      text-align: left;
+      width: 102px;
+      height: 34px;
+      background-color: var(--primaryBackgroundColor);
+      border: 1px solid var(--collapseBorderColor);
+      border-radius: 8px;
+    }
+  }
+}
+
+.hide-mcq-header {
+  display: none !important;
+}

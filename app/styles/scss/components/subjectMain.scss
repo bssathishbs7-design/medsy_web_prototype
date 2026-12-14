@@ -1,0 +1,55 @@
+.subject-container {
+  .subject-right-container {
+    height: calc(100vh - 200px);
+    scrollbar-width: thin;
+    scrollbar-color: var(--mcqmenuContainerBackgroundColor) transparent;
+
+    ::-webkit-scrollbar-thumb {
+      width: 2px;
+      background-color: var(--mcqmenuContainerBackgroundColor) !important;
+      border-radius: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--mcqmenuContainerBackgroundColor) !important;
+    }
+
+    .lesson-notes-main-contioner {
+      overflow-y: auto !important;
+      // padding: 0 16px 0 16px;
+      width: 100%;
+      padding-bottom: 50px;
+
+      .common-markdown-renderer-container {
+        padding-bottom: 124px;
+      }
+    }
+  }
+  .subject-left-container {
+    .second-header {
+      padding-bottom: 24px;
+    }
+  }
+  .fullscreen {
+    background: var(--secondaryBackgroundColor);
+  }
+  .fullscreen-enabled {
+    position: relative !important;
+    padding: 3.34% 5%;
+    // .chat-container {
+    //   border-left: 1px solid var(--primaryBorderColor);
+    //   width: 99.8%;
+    //   margin-left: -159px;
+    // }
+  }
+
+  // .chat-container {
+  //   margin-left: -24px;
+  // }
+}
+
+@media (max-width: 768px) {
+  .subject-right-container {
+    height: calc(100vh - 210px) !important;
+  }
+}

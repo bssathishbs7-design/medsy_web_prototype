@@ -1,0 +1,171 @@
+.mcqList-container {
+  width: 100%;
+  border-radius: 8px;
+
+  .mcq-no-data-text {
+    color: var(--commonTertiaryTextColor);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    text-align: left !important;
+    letter-spacing: 0;
+  }
+
+  .selected-component {
+    color: var(--selectedtextcolor) !important;
+    background-color: var(--selectedcardbackground);
+    border: 1px solid var(--secondaryBorderColor);
+  }
+  .mcq-accordian {
+    border: 1px solid var(--mcqMenuContainerBorderColor);
+    border-radius: 8px !important;
+    background-color: var(--commonContainerBackground);
+    color: white !important;
+  }
+  .mcq-header-collapse {
+    span {
+      display: none !important;
+    }
+    .test-series-header-wrapper {
+      display: none !important;
+    }
+    .mcq-text:hover {
+      display: block !important;
+    }
+  }
+  .mcqlist-expand-icon {
+    display: none !important;
+  }
+  .mcq-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+
+    .mcq-header-cont1 {
+      display: flex;
+      gap: 8px;
+      margin: 0%;
+      padding: 0%;
+      align-items: center;
+      width: 100%;
+
+      .MuiTypography-root {
+        color: var(--tertiaryTextColor);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 18px;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .test-series-header-wrapper {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+      }
+    }
+    .span {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 18px;
+      text-align: left;
+      text-underline-position: from-font;
+      text-decoration-skip-ink: none;
+      color: var(--commonTertiaryTextColor);
+    }
+    .selected-span {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 18px;
+      text-align: left;
+      text-underline-position: from-font;
+      text-decoration-skip-ink: none;
+      color: var(--primaryTextColor);
+    }
+    .selected-test-series-span {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 100%;
+      letter-spacing: 0px;
+      color: var(--selectedtextcolor) !important;
+    }
+  }
+  .mcq-body-collapse {
+    display: none !important;
+  }
+  .mcq-body {
+    padding: 8px 12px !important;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(6px, 1vh, 10px);
+
+    button {
+      width: 100%;
+      min-width: 0;
+      height: clamp(30px, 4vh, 38px);
+      padding: 4px;
+      gap: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--mcqButtonBorderColor);
+      background-color: var(--commonContainerBackground);
+      color: var(--commonBlackTextColor);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .MuiPaper-root {
+    box-shadow: none !important;
+  }
+  .MuiButtonBase-root {
+    min-height: 32px !important;
+  }
+
+  .MuiAccordionSummary-content {
+    margin: 0 !important;
+    border-radius: 8px !important;
+  }
+}
+
+/* Keep nested Active Recall lists compact despite the outer accordion padding. */
+#lesson-notes-main-contioner .mcqList-container .mcq-body {
+  padding: clamp(6px, 1vh, 10px) 8px !important;
+}
+#lesson-notes-main-contioner .component-selection-accordian-details:has(.mcqList-container),
+#lesson-notes-main-contioner .component-selection-accordian-details > div:has(> .mcqList-container) {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#lesson-notes-main-contioner .lesson-notes-right-container .MuiAccordionDetails-root:has(.mcqList-container) {
+  padding-inline-end: 6px !important;
+}
+#lesson-notes-main-contioner .mcqList-container .mcq-header-cont1 .MuiTypography-root {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@media (pointer: coarse) {
+  .mcqList-container .mcq-body button { min-height: 44px; }
+}
+
+.mcqList-container {
+  .mcq-text {
+    display: none !important;
+    color: var(--tertiaryTextColor);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+}
+
+.mcqList-container:hover {
+  .mcq-text {
+    display: block !important;
+  }
+}

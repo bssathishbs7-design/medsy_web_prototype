@@ -1,0 +1,55 @@
+.marketing-mobile-cta-container {
+  border-radius: 8px;
+  border: 1px solid #b8ffe3;
+  background: #e7ffed;
+  display: flex;
+  padding: 10px;
+  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+
+  .mobile-cta-text {
+    padding: 5.5px 0px;
+    display: flex;
+    gap: 4px;
+    flex-direction: column;
+  }
+
+  .cta-top-text {
+    color: #000;
+    font-family: Inter;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .cta-bottom-text {
+    color: #0e6844;
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+  }
+
+  .mobile-cta-button {
+    text-transform: none !important;
+    white-space: nowrap;
+    text-align: center;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    border-radius: 5px;
+    color: #fff;
+    background: #0e6844;
+    display: flex;
+    width: 177px;
+    height: 44px;
+    padding: 10px;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+  }
+}

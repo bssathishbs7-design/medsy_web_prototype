@@ -1,0 +1,73 @@
+.mobile-view-model {
+  justify-content: center;
+  flex-direction: column;
+  // display: none !important;
+  // border-top-left-radius: 8px;
+  // border-top-right-radius: 8px;
+  .model-main {
+    background-color: var(--background-color) !important;
+    .model-header {
+      width: 100%;
+      padding: 18px 16px;
+      align-items: center;
+      background-color: var(--background-color);
+    }
+    .option-items {
+      .view-type {
+        padding: 0px 16px;
+        background-color: var(--background-color) !important;
+        .title-text {
+          font-weight: 500;
+          font-size: 12px;
+          line-height: 16px;
+          letter-spacing: 0.5px;
+          color: var(--cardTitleColor);
+        }
+        .check-radio {
+          border: 1px solid var(--collapseBorderColor);
+          border-radius: 8px;
+          .radio-item {
+            padding: 12px 12px;
+            background-color: var(--secondaryBackgroundColor);
+            p {
+              color: var(--mobileViewOptionText);
+            }
+          }
+          .radio-item:first-child {
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+          }
+          .radio-item:last-child {
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+          }
+          .active {
+            background-color: var(--background-color);
+            p {
+              color: var(--cardTitleColor);
+            }
+          }
+        }
+      }
+      .apply-btn-div {
+        width: 100%;
+        padding: 8px 16px 16px 16px;
+
+        .apply-btn {
+          border: 1px solid var(--primaryButtonTextColor);
+          color: var(--primaryButtonTextColor);
+          border-radius: 8px;
+          font-weight: 500;
+          font-size: 14px;
+          line-height: 20px;
+          letter-spacing: 0.1px;
+          width: 100%;
+          padding: 6px 0px;
+          background-color: var(--background-color);
+          cursor: pointer;
+        }
+      }
+    }
+  }
+}
+

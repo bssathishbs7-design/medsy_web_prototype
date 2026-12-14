@@ -1,0 +1,25 @@
+[33mf626ad24[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mlanding-page-institution-copy[m[33m, [m[1;31morigin/marketing-page-dev1[m[33m, [m[1;32mmarketing-page-dev1[m[33m)[m HEAD@{0}: pull origin marketing-page-dev1: Fast-forward
+[33m65d7bef7[m[33m ([m[1;31morigin/landing-page-institution-copy[m[33m, [m[1;31morigin/landing-page-institution[m[33m, [m[1;32mlanding-page-institution[m[33m)[m HEAD@{1}: checkout: moving from landing-page-institution to landing-page-institution-copy
+[33m65d7bef7[m[33m ([m[1;31morigin/landing-page-institution-copy[m[33m, [m[1;31morigin/landing-page-institution[m[33m, [m[1;32mlanding-page-institution[m[33m)[m HEAD@{2}: reset: moving to origin/landing-page-institution
+[33mf626ad24[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mlanding-page-institution-copy[m[33m, [m[1;31morigin/marketing-page-dev1[m[33m, [m[1;32mmarketing-page-dev1[m[33m)[m HEAD@{3}: checkout: moving from marketing-page-dev1 to landing-page-institution
+[33mf626ad24[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mlanding-page-institution-copy[m[33m, [m[1;31morigin/marketing-page-dev1[m[33m, [m[1;32mmarketing-page-dev1[m[33m)[m HEAD@{4}: checkout: moving from landing-page-institution to marketing-page-dev1
+[33mf626ad24[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mlanding-page-institution-copy[m[33m, [m[1;31morigin/marketing-page-dev1[m[33m, [m[1;32mmarketing-page-dev1[m[33m)[m HEAD@{5}: reset: moving to HEAD
+[33mf626ad24[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mlanding-page-institution-copy[m[33m, [m[1;31morigin/marketing-page-dev1[m[33m, [m[1;32mmarketing-page-dev1[m[33m)[m HEAD@{6}: pull origin marketing-page-dev1: Fast-forward
+[33m65d7bef7[m[33m ([m[1;31morigin/landing-page-institution-copy[m[33m, [m[1;31morigin/landing-page-institution[m[33m, [m[1;32mlanding-page-institution[m[33m)[m HEAD@{7}: checkout: moving from marketing-page-dev1 to landing-page-institution
+[33mf626ad24[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mlanding-page-institution-copy[m[33m, [m[1;31morigin/marketing-page-dev1[m[33m, [m[1;32mmarketing-page-dev1[m[33m)[m HEAD@{8}: commit (merge): work in hover changes
+[33mca0a0f1b[m HEAD@{9}: commit: work in png change
+[33m862a421f[m HEAD@{10}: commit (merge): pull in vidhya
+[33md795aae2[m HEAD@{11}: commit: work in style issue fix in marketing page
+[33m49c365ca[m HEAD@{12}: pull: Merge made by the 'ort' strategy.
+[33m5016164a[m HEAD@{13}: commit: work in marketing page design
+[33m820700df[m HEAD@{14}: pull origin marketing-page: Fast-forward
+[33m50416928[m HEAD@{15}: checkout: moving from marketing-page to marketing-page-dev1
+[33m50e24587[m[33m ([m[1;32mmarketing-page[m[33m)[m HEAD@{16}: checkout: moving from marketing-page-dev1 to marketing-page
+[33m50416928[m HEAD@{17}: commit: work in faq bug fix
+[33m4231c35d[m HEAD@{18}: checkout: moving from marketing-page to marketing-page-dev1
+[33m50e24587[m[33m ([m[1;32mmarketing-page[m[33m)[m HEAD@{19}: checkout: moving from landing-page-institution to marketing-page
+[33m65d7bef7[m[33m ([m[1;31morigin/landing-page-institution-copy[m[33m, [m[1;31morigin/landing-page-institution[m[33m, [m[1;32mlanding-page-institution[m[33m)[m HEAD@{20}: commit: work in landing page
+[33m36324955[m HEAD@{21}: commit: work in landing page popup
+[33mc43f007c[m HEAD@{22}: commit: work in card side
+[33mf77f87b3[m HEAD@{23}: commit: work in landing page
+[33mb168b6b8[m HEAD@{24}: commit: work in landing page

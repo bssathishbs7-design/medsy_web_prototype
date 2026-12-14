@@ -1,0 +1,26 @@
+.conversation-history-container {
+  background-color: var(--commonContainerBackground);
+  gap: 8px;
+ 
+
+  .odd-chat-text {
+    background-color: var(--supprtDocsBackgroundColor);
+    align-self: start;
+    border-radius: 8px;
+    padding: 12px 16px;
+    border: 1px solid var(--collapseBorderColor);
+    text-wrap: wrap;
+  }
+  .even-chat-text {
+    text-align: start;
+    border-radius: 8px;
+    padding: 12px 16px;
+    align-self: end;
+    background-color: var(--commonContainerBackground);
+    border: 1px solid var(--primaryBorderColor);
+    text-wrap: wrap;
+  }
+  .chat-loader {
+    align-self: start;
+  }
+}

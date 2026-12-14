@@ -1,0 +1,12 @@
+.report-problem-server {
+  width: 100%;
+  height: calc(100vh - 82px);
+  overflow-y: hidden;
+  align-items: center;
+  padding: 40px;
+}
+@media (max-width: 920px) {
+  .report-problem-server {
+    height: calc(100vh - 64px);
+  }
+}

@@ -1,0 +1,4785 @@
+/* Logbook styles (ported from Sathish), merged in their original load order.
+   This repo's ospe-activity.css and my-skills.css are imported separately by MyLogbook.jsx. */
+
+/* ---------- LogbookStorageRecovery.css ---------- */
+.logbook-scope .lb-storage-recovery {
+  display: grid;
+  gap: var(--s-2);
+  width: 100%;
+  color: var(--text-body);
+}
+.logbook-scope .lb-storage-recovery .lb-btn {
+  justify-self: start;
+}
+
+/* ---------- page-navigation-header.css ---------- */
+.page-navigation-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 30px;
+  color: #6f7a87;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.page-navigation-history {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.page-navigation-history button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.page-navigation-history button:hover,
+.page-navigation-history button:focus-visible {
+  background: #eef6f3;
+  color: #0f766e;
+  outline: none;
+}
+
+.page-navigation-history button:disabled {
+  color: #cbd5df;
+  cursor: not-allowed;
+}
+
+.page-navigation-divider {
+  width: 1px;
+  height: 24px;
+  flex: 0 0 auto;
+  background: #e2e8f0;
+}
+
+.page-navigation-crumbs {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-navigation-crumbs li {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-navigation-crumbs li + li::before {
+  content: "/";
+  margin: 0 5px;
+  color: #a7b0bd;
+  font-weight: 600;
+}
+
+.page-navigation-crumbs .is-current {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.theme-dark .page-navigation-header {
+  color: #92a3b8;
+}
+
+.theme-dark .page-navigation-history button {
+  color: #9fb0c8;
+}
+
+.theme-dark .page-navigation-history button:hover,
+.theme-dark .page-navigation-history button:focus-visible {
+  background: rgba(45, 212, 191, 0.12);
+  color: #8df0c7;
+}
+
+.theme-dark .page-navigation-history button:disabled {
+  color: #52637a;
+}
+
+.theme-dark .page-navigation-divider {
+  background: rgba(94, 116, 145, 0.46);
+}
+
+.theme-dark .page-navigation-crumbs li + li::before {
+  color: #667892;
+}
+
+.theme-dark .page-navigation-crumbs .is-current {
+  color: #eef6ff;
+}
+
+@media (max-width: 640px) {
+  .page-navigation-header {
+    gap: 9px;
+    font-size: 0.8rem;
+  }
+
+  .page-navigation-history button {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* ---------- LogbookApprovalSummary.css ---------- */
+.logbook-scope.is-approval .lb-approval-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--s-2);
+  margin: 0;
+}
+.logbook-scope.is-approval .lb-approval-totals > div {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: start;
+  align-items: start;
+  gap: var(--s-1);
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-soft);
+  min-width: 0;
+}
+.logbook-scope.is-approval .lb-approval-totals dt {
+  order: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-small, 0.875rem);
+  line-height: 1.5;
+}
+.logbook-scope.is-approval .lb-approval-totals dd {
+  margin: 0;
+  min-height: 0;
+  flex-shrink: 0;
+  color: var(--text-strong);
+  font-family: var(--f-code);
+  font-size: calc(var(--fs-small, 0.875rem) * 1.25);
+  line-height: 1.2;
+  font-weight: 700;
+}
+.logbook-scope.is-approval .lb-approval-totals dd.is-unconfigured {
+  font-family: var(--f-body);
+  font-size: var(--fs-small, 0.875rem);
+  line-height: 1.5;
+}
+.lb-approval-notices:empty {
+  display: none;
+}
+.lb-approval-notices {
+  display: grid;
+  gap: var(--s-3);
+}
+.logbook-scope.is-approval .lb-approval-chain {
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-card);
+}
+.lb-approval-chain > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  padding-bottom: var(--s-2);
+}
+.logbook-scope.is-approval .lb-signoff-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.logbook-scope.is-approval .lb-signoff-steps li {
+  display: grid;
+  grid-template-columns: var(--s-5) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-2);
+  border-top: 1px solid var(--border);
+  padding-block: var(--s-2);
+}
+.logbook-scope.is-approval .lb-signoff-steps li:last-child {
+  padding-bottom: var(--s-1);
+}
+.lb-signoff-steps li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.logbook-scope.is-approval .lb-signoff-steps strong {
+  display: block;
+  font-size: var(--fs-small, 0.875rem);
+  line-height: var(--s-5);
+  color: var(--text-strong);
+}
+.logbook-scope.is-approval .lb-signoff-steps small {
+  display: block;
+  margin-top: 0;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.lb-approval-step-number {
+  display: grid;
+  place-items: center;
+  width: var(--s-5);
+  height: var(--s-5);
+  flex: 0 0 var(--s-5);
+  border-radius: var(--r-pill);
+  background: var(--surface-soft);
+  color: var(--text-brand);
+  font-family: var(--f-code);
+  font-weight: 700;
+}
+.is-signed > .lb-approval-step-number,
+.is-current > .lb-approval-step-number {
+  background: var(--forest);
+  color: var(--on-brand);
+}
+.is-returned > .lb-approval-step-number {
+  background: var(--activity-amber-soft);
+  color: var(--text-body);
+}
+.lb-approval-step-state {
+  font-size: var(--fs-small, 0.875rem);
+  color: var(--text-muted);
+  text-align: right;
+}
+.is-current > .lb-approval-step-state {
+  color: var(--text-brand);
+  font-weight: 600;
+}
+@media (max-width: 479px) {
+  .logbook-scope.is-approval .lb-signoff-steps li {
+    grid-template-columns: var(--s-5) minmax(0, 1fr);
+  }
+  .lb-approval-step-state {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+/* ---------- LogbookConfirm.css ---------- */
+.logbook-scope .lb-confirm {
+  display: grid;
+  gap: var(--s-3);
+}
+
+/* ---------- LogbookDrawer.css ---------- */
+.lb-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  padding: 0;
+  margin: 0;
+  width: min(640px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-body);
+  box-shadow: var(--shadow-lg);
+}
+.lb-drawer::backdrop {
+  background: rgb(45 45 45 / 45%);
+}
+.lb-drawer-panel {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.lb-drawer-head {
+  display: flex;
+  gap: var(--s-4);
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--s-5);
+  border-bottom: 1px solid var(--border);
+}
+.lb-drawer-head h2 {
+  margin: var(--s-2) 0;
+}
+.lb-drawer-head p {
+  color: var(--text-muted);
+  margin: 0;
+}
+.lb-drawer-body {
+  padding: var(--s-5);
+  display: grid;
+  gap: var(--s-5);
+}
+.lb-drawer-foot {
+  margin-top: auto;
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: var(--s-3);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  padding: var(--s-4) var(--s-5);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+@media (max-width: 767px) {
+  .lb-drawer-body,
+  .lb-drawer-head {
+    padding: var(--s-4);
+  }
+}
+
+/* The entry drawer keeps its header and actions visible while the form scrolls. */
+.lb-drawer.is-entry-form {
+  border-radius: 0;
+  overflow: hidden;
+}
+.logbook-scope.lb-drawer.is-entry-form {
+  background-color: var(--surface);
+}
+.lb-drawer.is-entry-form .lb-drawer-panel {
+  min-height: 0;
+  height: 100%;
+}
+.lb-drawer.is-entry-form .lb-drawer-head {
+  flex-shrink: 0;
+  padding: var(--s-4) var(--s-5);
+  background: var(--activity-card-fill);
+}
+.lb-drawer.is-entry-form .lb-drawer-head h2 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  margin: var(--s-1) 0;
+}
+.lb-drawer.is-entry-form .lb-drawer-head p {
+  font-size: 13px;
+}
+.lb-drawer.is-entry-form .lb-drawer-head .lb-eyebrow {
+  color: var(--text-brand);
+}
+@media (max-width: 767px) {
+  .lb-drawer.is-entry-form {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  .lb-drawer.is-entry-form .lb-drawer-panel {
+    height: 100%;
+  }
+  .lb-drawer.is-entry-form .lb-drawer-head {
+    padding: var(--s-4);
+  }
+}
+
+.lb-drawer[open] {
+  animation: lb-drawer-enter var(--dur-overlay) var(--ease-emphasized) both;
+}
+.lb-drawer[open]::backdrop {
+  animation: lb-backdrop-enter var(--dur-overlay) var(--ease-standard) both;
+}
+.lb-drawer[open].is-closing {
+  animation: lb-drawer-exit var(--dur-overlay) var(--ease-exit) both;
+  pointer-events: none;
+}
+.lb-drawer[open].is-closing::backdrop {
+  animation: lb-backdrop-exit var(--dur-overlay) var(--ease-exit) both;
+}
+@keyframes lb-drawer-enter {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes lb-drawer-exit {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes lb-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lb-backdrop-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-drawer[open],
+  .lb-drawer[open]::backdrop,
+  .lb-drawer[open].is-closing,
+  .lb-drawer[open].is-closing::backdrop {
+    animation: none;
+  }
+}
+
+.logbook-scope.lb-drawer.is-compact-dialog {
+  inset: 0;
+  margin: auto;
+  width: min(calc(var(--s-9) * 6), calc(100% - var(--s-4) * 2));
+  height: fit-content;
+  max-height: calc(100dvh - var(--s-4) * 2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.lb-drawer.is-compact-dialog .lb-drawer-panel {
+  min-height: 0;
+  max-height: calc(100dvh - var(--s-4) * 2 - 2px);
+}
+.lb-drawer.is-compact-dialog .lb-drawer-head {
+  flex-shrink: 0;
+  align-items: center;
+  padding: var(--s-3) var(--s-4);
+}
+.lb-drawer.is-compact-dialog .lb-drawer-head h2 {
+  font-size: calc(var(--fs-small, 0.875rem) * 1.3);
+  margin: 0 0 var(--s-1);
+}
+.lb-drawer.is-compact-dialog .lb-drawer-body {
+  overflow-y: auto;
+  min-height: 0;
+}
+.lb-drawer.is-compact-dialog .lb-drawer-foot {
+  flex-shrink: 0;
+  padding: var(--s-3) var(--s-4);
+}
+.lb-drawer.is-compact-dialog[open] {
+  animation: lb-backdrop-enter var(--dur-overlay) var(--ease-standard) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-drawer.is-compact-dialog[open] {
+    animation: none;
+  }
+}
+
+/* ---------- LogbookSignoff.css ---------- */
+.lb-signoff-list {
+  display: grid;
+  gap: var(--s-2);
+}
+.lb-signoff-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  text-align: left;
+  padding: var(--s-3);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  color: var(--text-strong);
+  cursor: pointer;
+}
+.lb-signoff-row > span {
+  display: grid;
+  gap: var(--s-1);
+}
+.lb-signoff-row small {
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+}
+.lb-signoff-row:hover {
+  border-color: var(--forest);
+  background: var(--surface-soft);
+}
+.lb-signoff-row:active {
+  transform: translateY(1px) scale(0.97);
+}
+.lb-signoff-row:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: var(--s-1);
+}
+.lb-signoff-steps {
+  display: grid;
+  gap: var(--s-3);
+  padding-left: var(--s-5);
+}
+.lb-signoff-steps li small {
+  display: block;
+  color: var(--text-muted);
+}
+.lb-subject-approval {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--activity-card-fill);
+}
+.lb-subject-approval h3 {
+  font-size: 13px;
+  margin: 0;
+}
+.lb-subject-approval p {
+  margin: 0;
+  font-size: 12px;
+}
+.logbook-scope .lb-subject-approval .lb-subject-approval-notice {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+}
+.logbook-scope .lb-subject-approval .lb-signoff-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  align-items: center;
+  gap: var(--s-3);
+  border-radius: var(--r-sm);
+}
+.lb-subject-approval .lb-signoff-summary {
+  min-width: 0;
+  justify-items: start;
+}
+.lb-subject-approval .lb-signoff-summary .lb-status {
+  width: fit-content;
+}
+.lb-subject-approval .lb-signoff-chevron {
+  justify-self: end;
+}
+@media (max-width: 767px) {
+  .logbook-scope .lb-subject-approval .lb-signoff-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .lb-subject-approval .lb-signoff-summary {
+    grid-column: 1;
+  }
+  .lb-subject-approval .lb-signoff-chevron {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+@media (max-width: 767px) {
+  .lb-signoff-row {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+/* Sign-off-specific presentation; other logbook drawers retain their layout. */
+.logbook-scope.lb-drawer.is-approval {
+  width: min(calc(var(--s-9) * 6 + var(--s-7)), 100%);
+  overflow: hidden;
+}
+.logbook-scope.is-approval .lb-drawer-panel {
+  height: 100%;
+  min-height: 0;
+}
+.logbook-scope.is-approval .lb-drawer-head {
+  align-items: center;
+  flex-shrink: 0;
+  padding: var(--s-3);
+}
+.logbook-scope.is-approval .lb-drawer-head h2 {
+  margin: 0;
+  font-size: calc(var(--fs-small, 0.875rem) * 1.5);
+  color: var(--text-strong);
+}
+.logbook-scope.is-approval .lb-approval-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  align-content: start;
+  padding: var(--s-3);
+  gap: var(--s-3);
+}
+.logbook-scope.is-approval .lb-drawer-foot {
+  flex-shrink: 0;
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+}
+.logbook-scope.is-approval .lb-approval-body p {
+  margin: 0;
+  line-height: 1.5;
+}
+.logbook-scope.is-approval .lb-approval-body h3 {
+  margin: 0;
+  font-size: calc(var(--fs-small, 0.875rem) * 1.3);
+  color: var(--text-strong);
+}
+.lb-approval-identity {
+  display: grid;
+  gap: var(--s-1);
+}
+.lb-approval-identity-top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.logbook-scope.is-approval .lb-approval-identity h3 {
+  font-size: calc(var(--fs-small, 0.875rem) * 1.5);
+}
+.lb-approval-identity p {
+  color: var(--text-muted);
+}
+.lb-approval-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--surface-soft);
+  color: var(--text-brand);
+  font-size: var(--fs-small, 0.875rem);
+  line-height: 1.4;
+  font-weight: 600;
+}
+.lb-approval-status.is-submitted,
+.lb-approval-status.is-returned {
+  background: var(--activity-amber-soft);
+  color: var(--text-body);
+}
+.lb-approval-status.is-current,
+.lb-approval-status.is-completed {
+  background: var(--forest);
+  color: var(--on-brand);
+}
+.lb-approval-warning {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--activity-amber-soft);
+  color: var(--text-body);
+}
+.lb-approval-warning > svg {
+  flex-shrink: 0;
+}
+.lb-approval-warning > div {
+  display: grid;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.lb-approval-signature {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-soft);
+}
+.lb-approval-signature > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-2);
+}
+.lb-approval-signature .lb-actions {
+  justify-content: flex-end;
+}
+.logbook-scope.is-approval .lb-btn {
+  border-radius: calc(var(--r-sm) / 2);
+}
+.logbook-scope.is-approval .lb-approval-open {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  gap: var(--s-2);
+  padding-inline: var(--s-3);
+  background: var(--surface-soft);
+  color: var(--text-brand);
+}
+.lb-approval-open > svg {
+  flex-shrink: 0;
+}
+.lb-approval-open > svg:last-child {
+  margin-left: auto;
+}
+.lb-approval-details {
+  border-top: 1px solid var(--border);
+  padding-top: var(--s-4);
+}
+.lb-approval-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.lb-approval-details[open] > :not(summary) {
+  margin-top: var(--s-3) !important;
+}
+@media (max-width: 767px) {
+  .logbook-scope.is-approval .lb-drawer-head,
+  .logbook-scope.is-approval .lb-approval-body,
+  .lb-approval-signature,
+  .lb-approval-warning {
+    padding: var(--s-3);
+  }
+}
+
+/* ---------- LogbookPendingGroups.css ---------- */
+.logbook-scope .lb-pending-groups {
+  display: grid;
+  gap: var(--s-4);
+}
+.logbook-scope .lb-pending-groups .lb-actions {
+  flex-wrap: wrap;
+}
+.logbook-scope .lb-pending-groups h3 {
+  margin: 0;
+  color: var(--text-strong);
+}
+
+/* ---------- LogbookCommentBadge.css ---------- */
+.logbook-scope .lb-entry-indicators {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-left: var(--s-2);
+  padding: var(--s-1) var(--s-1) 0 0;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.logbook-scope .lb-chat-indicator {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: var(--s-5);
+  height: var(--s-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--surface-soft);
+  color: var(--text-brand);
+}
+.logbook-scope .lb-attachment-indicator {
+  display: inline-grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+.logbook-scope .lb-comment-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  min-width: var(--s-4);
+  height: var(--s-4);
+  padding: 0 var(--s-1);
+  border-radius: var(--r-pill);
+  background: var(--danger-ink);
+  color: var(--on-brand);
+  font-family: var(--f-code);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transform: translate(25%, -25%);
+}
+.logbook-scope .lb-title-with-indicators {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.logbook-scope .lb-title-with-indicators > strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.logbook-scope.lb-page
+  :is(
+    .admin-entry,
+    .admin-history-row,
+    .lb-entry-row,
+    .lb-recent-row,
+    .lb-action-row,
+    .admin-quick-result,
+    .lb-assigned-task
+  ):has(.lb-chat-indicator[data-unread="true"]) {
+  background: color-mix(in srgb, var(--mint-200) 35%, var(--surface-card));
+  border-color: var(--forest-300);
+  box-shadow: inset 0 0 0 1px var(--forest-300);
+}
+.logbook-scope.lb-page
+  .lb-entry-row:has(.lb-chat-indicator[data-unread="true"])::before {
+  display: none;
+}
+
+/* ---------- LogbookPagination.css ---------- */
+.lb-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  color: var(--text-muted);
+}
+
+/* ---------- LogbookViews.css ---------- */
+.lb-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-4);
+}
+.lb-metric {
+  display: grid;
+  gap: var(--s-3);
+  text-align: left;
+  padding: var(--s-5);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  color: var(--text-body);
+}
+button.lb-metric {
+  cursor: pointer;
+}
+.lb-metric strong {
+  font-size: 28px;
+  line-height: 1.25;
+  color: var(--text-strong);
+  font-family: var(--f-code);
+  font-variant-numeric: tabular-nums;
+}
+.lb-metric small {
+  color: var(--text-muted);
+}
+.lb-entry-list {
+  display: grid;
+}
+.lb-entry-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  gap: var(--s-3);
+  text-align: left;
+  align-items: center;
+  padding: var(--s-4) 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-strong);
+  cursor: pointer;
+}
+.lb-entry-row:last-child {
+  border-bottom: 0;
+}
+.lb-entry-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--s-7);
+  height: var(--s-7);
+  border-radius: var(--r-sm);
+  background: var(--surface-soft);
+  color: var(--text-brand);
+}
+.lb-entry-copy {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: var(--s-2);
+}
+.lb-entry-copy strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lb-entry-copy small,
+.lb-entry-meta small {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+.lb-entry-meta {
+  display: grid;
+  justify-items: end;
+  gap: var(--s-2);
+  flex-shrink: 0;
+}
+.lb-entry-row > svg {
+  flex-shrink: 0;
+}
+.lb-profile {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+}
+.lb-profile h2 {
+  margin-top: var(--s-2);
+}
+.lb-profile-avatar {
+  width: var(--s-8);
+  height: var(--s-8);
+  flex-shrink: 0;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  color: var(--text-strong);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.lb-profile-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-4) 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+@media (min-width: 1600px) {
+  .lb-metrics {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .lb-metric {
+    padding: var(--s-4);
+  }
+}
+@media (max-width: 767px) {
+  .lb-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3);
+  }
+  .lb-metric {
+    padding: var(--s-4);
+  }
+  .lb-metric strong {
+    font-size: 24px;
+  }
+  .lb-entry-icon {
+    display: none;
+  }
+  .lb-entry-row > svg {
+    display: none;
+  }
+  .lb-entry-meta {
+    max-width: 100px;
+  }
+  .lb-profile {
+    align-items: flex-start;
+  }
+  .lb-profile-avatar {
+    display: none;
+  }
+}
+
+.lb-status-select {
+  position: relative;
+  flex: 0 0 160px;
+}
+.logbook-scope .lb-search-bar {
+  align-items: center;
+}
+.logbook-scope .lb-search-bar .lb-search,
+.logbook-scope .lb-status-select select {
+  box-sizing: border-box;
+  height: calc(var(--s-6) + var(--s-3));
+  margin: 0;
+}
+.logbook-scope .lb-search-bar .lb-search {
+  padding: 0 var(--s-3);
+}
+.logbook-scope .lb-search-bar .lb-search input {
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+}
+.logbook-scope .lb-status-select select {
+  appearance: none;
+  width: 100%;
+  padding: 0 calc(var(--s-6) + var(--s-2)) 0 var(--s-3);
+  background: var(--activity-card-fill);
+  font-size: 14px;
+  cursor: pointer;
+}
+.lb-status-select > svg {
+  position: absolute;
+  top: 50%;
+  right: var(--s-3);
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.logbook-scope .lb-status-select select:hover {
+  border-color: var(--activity-hover-line);
+}
+@media (max-width: 767px) {
+  .lb-status-select {
+    flex: none;
+    width: 100%;
+  }
+  .logbook-scope .lb-search-bar .lb-search {
+    flex: none;
+    width: 100%;
+  }
+}
+
+.lb-all-entries {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(240px, 3fr);
+  gap: var(--s-3);
+  align-items: start;
+}
+.lb-all-entry-results {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+@media (max-width: 1023px) {
+  .lb-all-entries {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lb-all-entry-results {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+.logbook-scope .lb-search-view {
+  display: grid;
+  gap: var(--s-4);
+  container-type: inline-size;
+}
+.logbook-scope .lb-filter-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)) auto;
+  gap: var(--s-3);
+  align-items: end;
+}
+.logbook-scope .lb-filter-toolbar .lb-field {
+  min-width: 0;
+  gap: var(--s-1);
+  font-size: inherit;
+  font-weight: 600;
+}
+.logbook-scope .lb-filter-toolbar :is(select, .lb-search, .lb-clear-filters) {
+  box-sizing: border-box;
+  height: calc(var(--s-6) + var(--s-3));
+  min-height: calc(var(--s-6) + var(--s-3));
+  margin: 0;
+}
+.logbook-scope.lb-page .lb-filter-toolbar .lb-field > .lb-toolbar-select {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.logbook-scope.lb-page .lb-filter-toolbar .lb-toolbar-select select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  appearance: none;
+  background-image: none;
+  padding: 0 var(--s-6) 0 var(--s-3);
+  font-size: inherit;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.logbook-scope .lb-toolbar-select > svg {
+  position: absolute;
+  right: var(--s-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.logbook-scope .lb-filter-toolbar .lb-search {
+  padding: 0 var(--s-3);
+  gap: var(--s-2);
+  box-shadow: none;
+}
+.logbook-scope .lb-filter-toolbar .lb-search svg {
+  flex-shrink: 0;
+}
+.logbook-scope.lb-page .lb-filter-toolbar .lb-search input {
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: inherit;
+  font-weight: 400;
+  box-shadow: none;
+}
+.logbook-scope .lb-filter-toolbar .lb-clear-filters {
+  padding-inline: var(--s-3);
+  white-space: nowrap;
+}
+@container (max-width: 900px) {
+  .logbook-scope .lb-filter-toolbar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .logbook-scope .lb-toolbar-search {
+    grid-column: 1 / 4;
+  }
+  .logbook-scope .lb-filter-toolbar .lb-clear-filters {
+    grid-column: 4;
+    grid-row: 1;
+  }
+}
+@container (max-width: 540px) {
+  .logbook-scope .lb-filter-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3) var(--s-2);
+    padding: var(--s-4);
+  }
+  .logbook-scope .lb-toolbar-search {
+    grid-column: 1 / -1;
+  }
+  .logbook-scope .lb-filter-toolbar .lb-field {
+    font-size: 13px;
+  }
+  .logbook-scope .lb-filter-toolbar .lb-clear-filters {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+    margin-top: var(--s-1);
+    background: transparent;
+    color: var(--text-brand);
+    border-style: dashed;
+  }
+}
+
+/* ---------- LogbookCategoryMenu.css ---------- */
+.lb-category-sidebar {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: var(--s-9);
+  align-self: start;
+  box-sizing: border-box;
+  max-height: calc(100dvh - var(--s-9) - var(--s-4));
+}
+.lb-category-sidebar nav {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-1);
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.lb-category-sidebar button {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  box-sizing: border-box;
+  padding: 0 var(--s-2);
+  height: calc(var(--s-6) + var(--s-2));
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-body);
+  text-align: left;
+  cursor: pointer;
+}
+.lb-category-sidebar button svg {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+.lb-category-sidebar button > span {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lb-category-sidebar button small {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--s-5);
+  width: var(--s-5);
+  height: var(--s-5);
+  border-radius: var(--r-pill);
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  font-family: var(--f-code);
+  font-size: var(--fs-micro);
+  font-variant-numeric: tabular-nums;
+}
+.lb-page .lb-category-sidebar button:not(:disabled):hover {
+  background: var(--surface-soft);
+  box-shadow: none;
+}
+.lb-page .lb-category-sidebar button[aria-current],
+.lb-page .lb-category-sidebar button[aria-current]:hover {
+  --text-brand: var(--forest);
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--on-brand);
+  font-weight: 600;
+}
+.lb-category-sidebar button[aria-current] svg {
+  color: var(--on-brand);
+}
+.lb-category-sidebar button[aria-current] small {
+  background: var(--surface-card);
+  color: var(--text-brand);
+}
+.lb-category-sidebar button:not(:disabled):active {
+  transform: translateY(1px);
+  transition: none;
+}
+.lb-category-sidebar {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  padding: var(--s-4);
+  border: 1px solid var(--activity-line);
+  border-radius: var(--r);
+  background: var(--activity-card-fill);
+}
+.lb-page .lb-category-sidebar h3 {
+  margin: 0 0 var(--s-3);
+  font-size: 14px;
+  color: var(--text-strong);
+}
+.lb-category-mobile {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .lb-category-sidebar {
+    display: none;
+  }
+  .lb-category-mobile {
+    display: grid;
+    gap: var(--s-2);
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+}
+
+/* ---------- LogbookSelect: styled dropdown replacing native <select> ---------- */
+.lb-select {
+  position: relative;
+  min-width: 0;
+}
+.logbook-scope .lb-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(var(--s-6) + var(--s-3));
+  min-height: 44px;
+  margin: 0;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--activity-line, var(--border));
+  border-radius: var(--r-sm);
+  background: var(--surface-card);
+  color: var(--text-body);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.logbook-scope .lb-select-trigger:hover {
+  border-color: var(--forest-300, var(--border));
+}
+.logbook-scope .lb-select-trigger[aria-expanded="true"] {
+  border-color: var(--forest);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+.logbook-scope button.lb-select-trigger:not(:disabled):active {
+  transform: none;
+}
+.lb-select-trigger > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lb-select-trigger > svg {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 0.16s ease;
+}
+.lb-select-trigger[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+.lb-select-list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 32px));
+  max-height: min(320px, 55vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--s-1);
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-md, 0 10px 24px rgba(0, 0, 0, 0.12));
+  animation: lb-select-in 0.14s ease-out;
+}
+.lb-category-mobile .lb-select-list {
+  width: 100%;
+  max-width: none;
+}
+@media (max-width: 767px) {
+  /* Phones: keep each list inside its own field so it never runs off-screen. */
+  .lb-select-list {
+    width: 100%;
+    max-width: none;
+  }
+}
+@keyframes lb-select-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-select-list {
+    animation: none;
+  }
+}
+.logbook-scope .lb-select-list button {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  width: 100%;
+  min-height: 40px;
+  padding: var(--s-2) var(--s-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.logbook-scope .lb-select-list button:not(:disabled):active {
+  transform: none;
+}
+.lb-select-list button > span {
+  flex: 1;
+  min-width: 0;
+}
+.lb-select-list .lb-select-icon {
+  flex-shrink: 0;
+  color: var(--text-brand);
+}
+.lb-select-list button > small {
+  min-width: 24px;
+  padding: 2px var(--s-2);
+  border-radius: var(--r-pill);
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  font-size: 11px;
+  text-align: center;
+}
+.lb-select-list button.is-empty {
+  color: var(--text-muted);
+}
+.lb-select-list button:hover {
+  background: var(--surface-soft);
+}
+.lb-select-list button[aria-selected="true"] {
+  background: color-mix(in srgb, var(--mint-200) 45%, transparent);
+  color: var(--text-brand);
+  font-weight: 700;
+}
+.lb-select-list .lb-select-check {
+  flex-shrink: 0;
+  visibility: hidden;
+  color: var(--text-brand);
+}
+.lb-select-list button[aria-selected="true"] .lb-select-check {
+  visibility: visible;
+}
+
+/* ---------- LogbookSubjectDetail.css ---------- */
+/* Subject detail workspace: shared card styling, compact header and category sidebar. */
+.lb-subject-workspace {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.lb-detail-header {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  border: 1px solid var(--activity-line);
+  border-radius: var(--r);
+  background: var(--activity-card-fill);
+}
+.lb-detail-icon {
+  display: grid;
+  place-items: center;
+  width: var(--s-7);
+  height: var(--s-7);
+  border-radius: var(--r-pill);
+  background: var(--surface-soft);
+  color: var(--text-brand);
+}
+.lb-detail-title {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex: 1;
+  min-width: 0;
+}
+.lb-detail-subject-copy {
+  min-width: 0;
+}
+.lb-detail-subject-copy > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-2);
+}
+.lb-page .lb-detail-title h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.lb-detail-title span,
+.lb-detail-title small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.lb-detail-title small {
+  display: block;
+  margin-top: var(--s-1);
+}
+.lb-detail-title strong,
+.lb-detail-attempts strong {
+  font-family: var(--f-code);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-strong);
+}
+.lb-detail-header .lb-search {
+  flex: 0 1 360px;
+  padding: 0 var(--s-3);
+  box-shadow: none;
+}
+.lb-detail-header .lb-search {
+  height: calc(var(--s-6) + var(--s-2));
+  box-sizing: border-box;
+}
+.lb-detail-header .lb-search input {
+  padding: 0;
+  height: 100%;
+  font-size: 13px;
+}
+.lb-detail-progress-ring {
+  width: var(--s-7);
+  height: var(--s-7);
+  flex-shrink: 0;
+}
+.lb-detail-progress-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+.lb-detail-ring-track {
+  stroke: var(--activity-line);
+}
+.lb-detail-ring-value {
+  stroke: var(--forest);
+  stroke-linecap: round;
+}
+.lb-detail-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(240px, 3fr);
+  gap: var(--s-3);
+  align-items: start;
+}
+.lb-detail-groups {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.lb-detail-panel {
+  min-width: 0;
+  padding: var(--s-4);
+  border: 1px solid var(--activity-line);
+  border-radius: var(--r);
+  background: var(--activity-card-fill);
+}
+.lb-page .lb-detail-panel h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-3);
+  font-size: 14px;
+  color: var(--text-strong);
+}
+.lb-detail-certification {
+  margin-bottom: var(--s-3);
+}
+.lb-detail-certification:last-child {
+  margin-bottom: 0;
+}
+.lb-detail-groups .lb-entry-row {
+  padding: var(--s-3);
+}
+.lb-detail-groups .lb-entry-icon {
+  flex-basis: var(--s-6);
+  height: var(--s-6);
+}
+.lb-detail-groups .lb-entry-copy {
+  gap: var(--s-1);
+}
+.lb-detail-groups .lb-entry-copy strong {
+  white-space: normal;
+}
+.lb-detail-skills {
+  display: grid;
+  gap: var(--s-2);
+}
+.lb-detail-skill {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: var(--s-6) minmax(0, 1fr) auto auto auto;
+  box-sizing: border-box;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 76px;
+  padding: var(--s-3);
+  border: 1px solid var(--activity-line);
+  border-radius: var(--r);
+  background: var(--activity-card-fill);
+}
+.lb-detail-skill::before {
+  content: "";
+  position: absolute;
+  inset: var(--s-3) auto var(--s-3) 0;
+  width: 3px;
+  border-radius: var(--r-pill);
+  background: var(--activity-chart);
+}
+.lb-detail-skill-icon {
+  display: grid;
+  place-items: center;
+  width: var(--s-6);
+  height: var(--s-6);
+  border-radius: var(--r-sm);
+  background: var(--surface-soft);
+  color: var(--text-brand);
+}
+.lb-detail-skill-name {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-1);
+  min-width: 0;
+}
+.lb-detail-skill-name > strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.lb-detail-attempts {
+  display: grid;
+  gap: var(--s-1);
+  font-size: 13px;
+}
+.lb-detail-attempts small {
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+}
+.lb-detail-skill .lb-status {
+  justify-self: end;
+}
+.lb-detail-skill .lb-btn {
+  justify-self: end;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+@media (max-width: 1023px) {
+  .lb-detail-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .lb-detail-header {
+    flex-wrap: wrap;
+  }
+  .lb-detail-title {
+    flex-basis: calc(100% - var(--s-8));
+  }
+  .lb-detail-header .lb-search {
+    flex: 1;
+  }
+  .lb-detail-panel {
+    padding: var(--s-3);
+  }
+  .lb-detail-skill {
+    grid-template-columns: var(--s-6) minmax(0, 1fr) auto;
+    gap: var(--s-2);
+  }
+  .lb-detail-skill-name {
+    grid-column: 2 / -1;
+  }
+  .lb-detail-skill .lb-status {
+    grid-column: 1 / 3;
+    grid-row: 3;
+    justify-self: start;
+  }
+  .lb-detail-attempts {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .lb-detail-skill .lb-btn {
+    grid-column: 3;
+    grid-row: 3;
+  }
+}
+
+.lb-detail-category-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-3);
+}
+.lb-detail-category-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--s-6);
+  height: var(--s-6);
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--forest) 5%, var(--surface-card));
+  --text-brand: var(--forest);
+  color: var(--text-brand);
+}
+.lb-detail-category-heading > div {
+  min-width: 0;
+}
+.lb-page .lb-detail-category-heading h3 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.lb-detail-category-heading p {
+  margin: var(--s-1) 0 0;
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+}
+.lb-detail-category-heading p span {
+  font-family: var(--f-code);
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-detail-progress-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--s-7);
+  height: var(--s-7);
+  flex-shrink: 0;
+  color: var(--text-brand);
+}
+.lb-detail-progress-icon .lb-detail-progress-ring {
+  position: absolute;
+  inset: 0;
+}
+
+.lb-detail-title .lb-detail-percent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: var(--s-6);
+  padding: var(--s-1) var(--s-2);
+  border: 1px solid var(--activity-line);
+  border-radius: var(--r-sm);
+  background: var(--surface-soft);
+  color: var(--text-strong);
+  font-family: var(--f-code);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  .lb-detail-groups {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+.logbook-scope .lb-detail-header .lb-search {
+  border: 1px solid color-mix(in srgb, var(--forest) 45%, var(--surface-card));
+  background: var(--surface-card);
+  box-shadow: var(--shadow-xs);
+  color: var(--text-strong);
+}
+.lb-detail-header .lb-search input::placeholder {
+  color: var(--text-body);
+  opacity: 1;
+}
+.logbook-scope .lb-detail-header .lb-search:hover {
+  border-color: var(--forest);
+}
+
+/* ---------- LogbookSubjectCard.css ---------- */
+.lb-subject-tile {
+  display: grid;
+  grid-template-columns: calc(var(--s-6) + var(--s-3)) minmax(0, 1fr) var(--s-4);
+  grid-template-rows: minmax(0, 1fr) var(--s-4);
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+  min-width: 0;
+  box-sizing: border-box;
+  height: var(--s-9);
+  padding: var(--s-3);
+  border: 1px solid var(--activity-line);
+  border-radius: var(--r);
+  background: var(--activity-card-fill);
+  color: var(--text-body);
+  box-shadow: var(--activity-shadow);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--dur-hover) var(--ease-standard),
+    box-shadow var(--dur-hover) var(--ease-standard),
+    border-color var(--dur-hover) var(--ease-standard),
+    background var(--dur-hover) var(--ease-standard);
+}
+.lb-subject-tile {
+  --subject-icon-fill: var(--activity-amber-soft);
+  --subject-icon-ink: var(--warn-ink);
+}
+.lb-subject-tile[data-tone="1"] {
+  --subject-icon-fill: var(--activity-green-soft);
+  --subject-icon-ink: var(--forest);
+}
+.lb-subject-tile[data-tone="2"] {
+  --subject-icon-fill: var(--surface-soft);
+  --subject-icon-ink: var(--text-brand);
+}
+.lb-subject-tile[data-tone="3"] {
+  --subject-icon-fill: var(--activity-violet-soft);
+  --subject-icon-ink: var(--activity-violet);
+}
+.lb-subject-tile[data-tone="4"] {
+  --subject-icon-fill: var(--activity-amber-soft);
+  --subject-icon-ink: var(--activity-amber);
+}
+.lb-subject-icon {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: var(--s-6);
+  height: var(--s-6);
+  border-radius: var(--r-sm);
+  background: var(--subject-icon-fill);
+  color: var(--subject-icon-ink);
+}
+.lb-subject-tile-copy {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+.lb-subject-tile-copy strong {
+  color: var(--text-strong);
+  font-size: 13px;
+  line-height: var(--s-4);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lb-subject-tile-copy small,
+.lb-subject-tile-progress {
+  color: var(--text-muted);
+  font-size: var(--fs-micro);
+}
+.lb-subject-tile > svg {
+  color: var(--text-muted);
+}
+.lb-subject-tile-progress {
+  grid-column: 1 / -1;
+  display: grid;
+  align-self: center;
+  min-width: 0;
+  line-height: var(--s-4);
+}
+.lb-subject-tile-progress > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+.lb-subject-tile-progress strong {
+  font-family: var(--f-code);
+  color: var(--text-body);
+}
+.lb-subject-progress-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+.lb-subject-progress-label svg {
+  color: var(--text-brand);
+}
+.lb-subject-tile-progress .lb-subject-unconfigured {
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--s-2);
+}
+.lb-subject-unconfigured svg {
+  flex-shrink: 0;
+}
+.lb-page .lb-subject-tile:hover,
+.lb-page .lb-subject-tile:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--text-brand);
+  background: linear-gradient(
+    135deg,
+    var(--surface-card),
+    color-mix(in srgb, var(--mint-100) 70%, var(--surface-card))
+  );
+  box-shadow: var(--activity-hover-shadow);
+}
+.lb-page .lb-subject-tile:active {
+  transform: translateY(1px);
+  box-shadow: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-page .lb-subject-tile {
+    transition: none;
+    transform: none;
+  }
+}
+.lb-subject-icon.has-progress {
+  position: relative;
+  width: calc(var(--s-6) + var(--s-3));
+  height: calc(var(--s-6) + var(--s-3));
+  border-radius: var(--r-pill);
+  background: transparent;
+}
+.lb-subject-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 3;
+  pointer-events: none;
+}
+.lb-subject-ring-track {
+  stroke: var(--activity-line);
+}
+.lb-subject-ring-value {
+  stroke: var(--forest);
+  stroke-linecap: round;
+}
+.logbook-scope .lb-subject-tile:has(.lb-subject-approval-meta) {
+  height: auto;
+  min-height: var(--s-9);
+  grid-template-rows: auto auto;
+}
+.logbook-scope .lb-subject-tile .lb-subject-approval-meta {
+  color: var(--text-brand);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- LogbookSubjects.css ---------- */
+.lb-subjects-compact {
+  display: grid;
+  gap: var(--s-4);
+}
+.lb-subject-phase-badge strong {
+  font-family: var(--f-code);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--text-body);
+}
+.lb-subject-phase {
+  display: grid;
+  gap: var(--s-3);
+}
+.lb-subject-phase + .lb-subject-phase {
+  margin-top: var(--s-2);
+}
+.lb-subject-phase-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  min-height: var(--s-6);
+}
+.lb-subject-phase-heading::after {
+  content: "";
+  height: 1px;
+  background: var(--activity-line);
+  flex: 1;
+  min-width: var(--s-4);
+}
+.lb-subject-phase-heading h2 {
+  margin: 0;
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-sm);
+  background: var(--surface-soft);
+  color: var(--text-brand);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.lb-subject-phase-description {
+  color: var(--text-body);
+  font-size: 13px;
+}
+.lb-subject-phase-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: var(--s-1) var(--s-2);
+  border: 1px solid var(--activity-line);
+  border-radius: var(--r-pill);
+  background: var(--surface-card);
+  color: var(--text-muted);
+  font-size: var(--fs-micro);
+  white-space: nowrap;
+}
+.lb-subject-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--s-3);
+}
+@media (max-width: 1199px) {
+  .lb-subject-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .lb-subject-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- LogbookInsights.css ---------- */
+.logbook-scope .lb-learning-insights {
+  display: grid;
+  gap: var(--s-3);
+}
+.logbook-scope .lb-insight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+.logbook-scope .lb-insight {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-card);
+  text-align: left;
+  color: var(--text-body);
+  font: inherit;
+  min-width: 0;
+}
+.logbook-scope button.lb-insight {
+  cursor: pointer;
+  transition: background var(--dur-hover) var(--ease-standard);
+}
+.logbook-scope .lb-insight strong {
+  color: var(--text-strong);
+}
+.logbook-scope button.lb-insight:hover {
+  background: var(--surface-soft);
+}
+.logbook-scope button.lb-insight:active {
+  transform: translateY(1px) scale(0.97);
+  transition: none;
+}
+@media (max-width: 767px) {
+  .logbook-scope .lb-insight-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- LogbookDashboard.css ---------- */
+.lb-overview {
+  display: grid;
+  gap: var(--s-4);
+  min-width: 0;
+}
+.lb-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-3);
+  padding: var(--s-1);
+}
+.lb-page .lb-summary-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+  padding: var(--s-3);
+  min-height: 72px;
+  border: 1px solid var(--activity-line);
+  border-radius: var(--r);
+  background: var(--activity-card-fill);
+  box-shadow: var(--activity-shadow);
+  text-align: left;
+  cursor: pointer;
+}
+.lb-page .lb-summary-item .my-skills-metric-card-copy strong {
+  color: var(--text-strong);
+  font-family: var(--f-code);
+  font-size: 18px;
+}
+.lb-page .lb-summary-item .my-skills-metric-card-copy span {
+  color: var(--text-muted);
+  font-size: var(--fs-micro);
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 500;
+}
+.lb-overview-top,
+.lb-overview-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-4);
+}
+.lb-overview-bottom {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+.lb-overview-panel {
+  min-width: 0;
+  padding: var(--s-4);
+  border: 1px solid var(--activity-line);
+  border-radius: var(--r);
+  background: var(--activity-card-fill);
+  box-shadow: var(--activity-shadow);
+}
+.lb-overview-panel .lb-section-head {
+  margin-bottom: var(--s-4);
+  gap: var(--s-2);
+}
+.lb-overview-panel .lb-section-head h2 {
+  font-size: 16px;
+  color: var(--text-strong);
+}
+.lb-overview-panel .lb-text-btn {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.lb-overview-note {
+  color: var(--text-muted);
+  font-size: var(--fs-micro);
+  margin: var(--s-3) 0 0;
+}
+.lb-section-head .lb-overview-note {
+  margin: 0;
+}
+.lb-overview-count {
+  margin-left: var(--s-1);
+  color: var(--text-muted);
+  font: 500 12px var(--f-code);
+}
+.lb-verification-chart {
+  display: grid;
+  gap: var(--s-2);
+}
+.lb-verification-row {
+  --bar-colour: var(--activity-green);
+  display: grid;
+  gap: var(--s-2);
+  width: 100%;
+  padding: var(--s-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-body);
+  cursor: pointer;
+  text-align: left;
+}
+.lb-verification-row.is-pending {
+  --bar-colour: var(--activity-blue);
+}
+.lb-verification-row.is-returned {
+  --bar-colour: var(--activity-amber);
+}
+.lb-verification-row.is-muted {
+  opacity: 0.55;
+}
+.lb-verification-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  font-size: 12px;
+}
+.lb-verification-label strong {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  font-family: var(--f-code);
+  color: var(--text-strong);
+}
+.lb-verification-label small {
+  min-width: 40px;
+  text-align: right;
+  color: var(--text-muted);
+  font-size: var(--fs-micro);
+  font-weight: 400;
+}
+.lb-verification-track {
+  height: var(--s-2);
+  border-radius: var(--r-pill);
+  background: var(--activity-chart-line);
+  overflow: hidden;
+}
+.lb-verification-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bar-colour);
+  transition: width var(--dur-reveal) var(--ease-standard);
+}
+.lb-action-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  margin-top: var(--s-2);
+  border: 1px solid var(--activity-line);
+  border-radius: var(--r-sm);
+  background: var(--activity-chart-fill);
+}
+.lb-action-row > svg {
+  flex-shrink: 0;
+  color: var(--text-brand);
+}
+.lb-action-row > span {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: var(--s-1);
+}
+.lb-action-row strong,
+.lb-recent-name strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lb-action-row small,
+.lb-recent-name small {
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lb-action-link {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  flex-shrink: 0;
+  padding: var(--s-2);
+  border: 1px solid var(--activity-line);
+  border-radius: var(--r-pill);
+  color: var(--text-brand);
+  background: var(--surface-soft);
+  font-size: var(--fs-micro);
+  cursor: pointer;
+}
+.lb-overview-empty {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.lb-recent-row {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  width: 100%;
+  margin-top: var(--s-2);
+  padding: var(--s-3);
+  border: 1px solid var(--activity-line);
+  border-radius: var(--r-sm);
+  background: var(--activity-chart-fill);
+  color: var(--text-body);
+  cursor: pointer;
+  text-align: left;
+}
+.lb-recent-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  background: var(--surface-soft);
+  color: var(--text-brand);
+}
+.lb-recent-name {
+  display: grid;
+  gap: var(--s-1);
+  flex: 1;
+  min-width: 0;
+}
+.lb-recent-meta {
+  display: grid;
+  gap: var(--s-1);
+  justify-items: end;
+  flex-shrink: 0;
+}
+.lb-recent-row time {
+  color: var(--text-muted);
+  font-size: var(--fs-micro);
+  font-family: var(--f-code);
+}
+.lb-recent-row > svg {
+  flex-shrink: 0;
+}
+.lb-page .lb-overview .lb-recent-row:hover {
+  border-color: var(--activity-hover-line);
+  box-shadow: var(--activity-hover-shadow);
+}
+@media (max-width: 1199px) {
+  .lb-overview-top,
+  .lb-overview-bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .lb-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lb-recent-icon,
+  .lb-recent-row > svg {
+    display: none;
+  }
+  .lb-recent-row {
+    gap: var(--s-2);
+  }
+  .lb-overview-panel .lb-section-head {
+    flex-wrap: wrap;
+  }
+  .lb-action-row {
+    padding: var(--s-2);
+  }
+  .lb-action-row > svg {
+    display: none;
+  }
+}
+
+.lb-active-subject-cards {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.lb-page .lb-summary-item {
+  transition:
+    transform var(--dur-hover) var(--ease-standard),
+    border-color var(--dur-hover) var(--ease-standard),
+    box-shadow var(--dur-hover) var(--ease-standard);
+}
+@media (hover: hover) {
+  .lb-page .lb-summary-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--activity-hover-line);
+    box-shadow: var(--activity-hover-shadow);
+  }
+}
+.lb-page .lb-summary-item:active {
+  transform: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-page .lb-summary-item,
+  .lb-page .lb-summary-item:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- LogbookBoundary.css ---------- */
+.lb-boundary {
+  padding: var(--space-6);
+  color: inherit;
+}
+.lb-boundary button {
+  padding: var(--space-3) var(--space-5);
+  cursor: pointer;
+}
+
+/* ---------- LogbookEvidence.css ---------- */
+.lb-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: var(--s-3);
+}
+.lb-evidence-photo {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  background: var(--surface-card);
+  color: var(--text-body);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.lb-evidence-photo img {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+}
+.lb-evidence-photo span {
+  overflow-wrap: anywhere;
+}
+.lb-evidence-full {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ---------- LogbookAccordionSection.css ---------- */
+.lb-accordion {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--surface-card);
+  min-width: 0;
+}
+.lb-accordion.is-open {
+  border-color: var(--activity-hover-line);
+}
+.lb-accordion-heading {
+  margin: 0;
+}
+.logbook-scope .lb-accordion-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  border: 0;
+  border-radius: var(--r);
+  padding: var(--s-4);
+  background: transparent;
+  text-align: left;
+  color: var(--text-strong);
+  cursor: pointer;
+}
+.logbook-scope .lb-accordion-trigger:not(:disabled):active {
+  transform: none;
+  background: var(--surface-soft);
+}
+.lb-step-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  font-family: var(--f-code);
+  font-size: 12px;
+}
+.lb-accordion.is-open .lb-step-number,
+.lb-step-number.is-complete {
+  background: var(--activity-chart);
+  color: var(--on-brand);
+}
+.lb-step-copy {
+  display: grid;
+  gap: var(--s-1);
+  flex: 1;
+  min-width: 0;
+}
+.lb-step-copy strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.lb-step-copy small {
+  color: var(--text-muted);
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.lb-step-chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform var(--dur-control) var(--ease-standard);
+}
+.lb-accordion.is-open .lb-step-chevron {
+  transform: rotate(180deg);
+}
+.lb-accordion-body {
+  display: grid;
+  gap: var(--s-4);
+  padding: 0 var(--s-4) var(--s-4);
+  animation: lb-section-reveal var(--dur-control) var(--ease-standard);
+}
+@keyframes lb-section-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- LogbookPicker.css ---------- */
+.lb-picker {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+}
+.lb-picker > label {
+  color: var(--text-strong);
+  font-weight: 600;
+  font-size: 12px;
+}
+.lb-picker-control {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-card);
+  color: var(--text-muted);
+}
+.lb-picker-control > svg {
+  flex-shrink: 0;
+}
+.lb-picker-control:focus-within {
+  border-color: var(--activity-chart);
+  box-shadow: 0 0 0 var(--s-1) var(--focus-ring);
+}
+.lb-picker-control.is-disabled {
+  background: var(--surface-mist);
+  opacity: 0.7;
+}
+.lb-picker-control.has-error {
+  border-color: var(--danger);
+}
+.logbook-scope .lb-picker-control input {
+  min-width: 0;
+  width: 100%;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-body);
+  font: inherit;
+  outline: none;
+  box-shadow: none;
+}
+.logbook-scope .lb-picker-control input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+.logbook-scope .lb-picker-control input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.logbook-scope .lb-picker-control button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  padding: var(--s-1);
+  box-shadow: none;
+}
+.lb-picker-menu {
+  margin-top: var(--s-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-card);
+  box-shadow: var(--activity-shadow);
+  overflow: hidden;
+}
+.lb-picker-menu-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+.lb-picker-list {
+  max-height: min(280px, 35dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--s-1);
+  scrollbar-gutter: stable;
+}
+.lb-picker-group {
+  padding: var(--s-3) var(--s-2) var(--s-1);
+  color: var(--text-muted);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+}
+.lb-picker-option {
+  display: flex;
+  gap: var(--s-3);
+  justify-content: space-between;
+  align-items: center;
+  min-height: 40px;
+  padding: var(--s-2);
+  border-radius: var(--s-2);
+  color: var(--text-body);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.lb-picker-option svg {
+  flex-shrink: 0;
+}
+.lb-picker-option[data-active="true"],
+.lb-picker-option[aria-selected="true"] {
+  background: var(--surface-soft);
+  color: var(--text-strong);
+}
+.lb-picker-option[aria-selected="true"] {
+  font-weight: 600;
+}
+.lb-picker-option:active {
+  background: var(--surface-soft);
+  transform: translateY(1px);
+}
+.lb-picker-empty {
+  padding: var(--s-4);
+  color: var(--text-muted);
+}
+
+/* ---------- LogbookEntryForm.css ---------- */
+.lb-entry-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.lb-entry-form fieldset {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.lb-entry-form .lb-form-sections {
+  display: grid;
+  gap: var(--s-3);
+  padding: 0;
+}
+.lb-entry-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: var(--s-5);
+  display: grid;
+  align-content: start;
+  gap: var(--s-5);
+  scroll-padding: var(--s-5);
+}
+.lb-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+  align-items: start;
+}
+.lb-field-wide {
+  grid-column: 1 / -1;
+}
+.lb-entry-form .lb-field {
+  font-size: 13px;
+}
+.lb-entry-form .lb-field :is(input, select) {
+  min-height: 44px;
+}
+.lb-entry-form .lb-field textarea {
+  min-height: 88px;
+}
+.lb-entry-form .lb-field > span {
+  font-size: 12px;
+}
+.lb-recent-categories {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+.lb-recent-categories > span {
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+  margin-right: var(--s-1);
+}
+.lb-recent-categories button {
+  display: inline-flex;
+  gap: var(--s-1);
+  align-items: center;
+  padding: var(--s-1) var(--s-2);
+  min-height: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  color: var(--text-muted);
+  background: var(--surface-card);
+  font-size: var(--fs-micro);
+}
+.lb-recent-categories button[aria-pressed="true"] {
+  border-color: var(--activity-chart);
+  color: var(--text-brand);
+  background: var(--surface-soft);
+}
+.lb-form-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-micro);
+}
+.lb-form-hint svg {
+  flex-shrink: 0;
+}
+.lb-more {
+  border: 1px dashed var(--border);
+  border-radius: var(--r-sm);
+  padding: var(--s-3);
+}
+.lb-more summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  cursor: pointer;
+  color: var(--text-brand);
+  list-style: none;
+  font-weight: 500;
+}
+.lb-more summary::-webkit-details-marker {
+  display: none;
+}
+.lb-more summary > span {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: var(--fs-micro);
+  font-weight: 400;
+}
+.lb-more[open] > summary svg {
+  transform: rotate(45deg);
+}
+.lb-more .lb-form-grid {
+  margin-top: var(--s-4);
+}
+.lb-check {
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  cursor: pointer;
+  color: var(--text-body);
+}
+.lb-check input {
+  margin-top: var(--s-1);
+  width: var(--s-4);
+  height: var(--s-4);
+  flex: 0 0 auto;
+  accent-color: var(--forest);
+}
+.lb-attachment {
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.lb-entry-footer {
+  position: static;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  box-shadow: var(--shadow-xs);
+}
+.lb-entry-save-hint {
+  color: var(--text-muted);
+  font-size: var(--fs-micro);
+  flex: 1;
+}
+.lb-entry-footer .lb-btn {
+  min-height: 40px;
+  border-radius: var(--r-pill);
+  padding-inline: var(--s-4);
+}
+.lb-form-notices {
+  display: grid;
+  gap: var(--s-3);
+  outline: none;
+}
+.lb-form-notices .lb-actions {
+  margin-top: var(--s-3);
+}
+@media (max-width: 767px) {
+  .lb-entry-scroll {
+    padding: var(--s-4);
+  }
+  .lb-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lb-entry-save-hint {
+    display: none;
+  }
+  .lb-entry-footer .lb-actions {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+  .lb-entry-footer .lb-btn {
+    padding-inline: var(--s-3);
+  }
+  .lb-entry-footer .lb-primary {
+    flex: 1;
+  }
+  .lb-entry-footer {
+    padding: var(--s-3) var(--s-4) max(var(--s-3), env(safe-area-inset-bottom));
+  }
+}
+
+.lb-schema-group {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.lb-schema-group h4 {
+  margin: 0;
+  color: var(--text-strong);
+}
+
+.logbook-scope .lb-required {
+  color: var(--danger-ink);
+  font-weight: 700;
+}
+
+.lb-entry-select {
+  display: block;
+  position: relative;
+  min-width: 0;
+}
+.logbook-scope .lb-entry-form .lb-entry-select select {
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--s-7);
+  margin: 0;
+  padding: 0 var(--s-7) 0 var(--s-3);
+  font: inherit;
+  cursor: pointer;
+}
+.lb-entry-select > svg {
+  position: absolute;
+  right: var(--s-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.logbook-scope .lb-entry-select select:not(:disabled):hover {
+  border-color: var(--activity-hover-line);
+}
+.logbook-scope .lb-entry-select select:disabled {
+  cursor: default;
+}
+
+/* ---------- LogbookSkillRecord.css ---------- */
+.lb-skill-record section {
+  display: grid;
+  gap: var(--s-3);
+}
+.lb-skill-record h3,
+.lb-skill-record p {
+  margin: 0;
+}
+.lb-skill-history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.lb-skill-history [aria-current] {
+  border-color: var(--forest);
+  background: var(--surface-soft);
+}
+.lb-skill-performance {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.lb-skill-performance li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border: 1px solid var(--activity-line);
+  border-radius: var(--r-sm);
+}
+.lb-skill-performance strong {
+  font-family: var(--f-code);
+  font-variant-numeric: tabular-nums;
+}
+.lb-skill-performance p {
+  flex-basis: 100%;
+  color: var(--text-muted);
+}
+
+/* ---------- LogbookCommentMessage.css ---------- */
+.logbook-scope .lb-comment.is-new-comment {
+  background: var(--surface-soft);
+  border: 1px solid var(--forest-300);
+  border-left: var(--s-1) solid var(--forest);
+  border-radius: var(--r-sm);
+  padding: var(--s-3);
+}
+.lb-new-comment-label {
+  display: inline-block;
+  margin-left: var(--s-2);
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-micro);
+  background: var(--forest);
+  color: var(--on-brand);
+}
+
+/* ---------- LogbookEntryDetail.css ---------- */
+.lb-record {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+}
+.lb-record > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(0, 2fr);
+  gap: var(--s-4);
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: var(--s-3);
+}
+.lb-record dt {
+  color: var(--text-muted);
+}
+.lb-record dd {
+  color: var(--text-strong);
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lb-feedback {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  padding: var(--s-4);
+  border-radius: var(--r);
+}
+.lb-feedback p {
+  margin-bottom: 0;
+  white-space: pre-wrap;
+}
+.lb-comment {
+  display: flex;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.lb-comment > div:last-child {
+  min-width: 0;
+}
+.lb-comment small {
+  display: block;
+  color: var(--text-muted);
+  margin-top: var(--s-1);
+}
+.lb-comment p {
+  margin-bottom: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lb-comment-avatar {
+  flex: 0 0 var(--s-6);
+  height: var(--s-6);
+  display: grid;
+  place-items: center;
+  background: var(--surface-soft);
+  border-radius: var(--r-pill);
+  color: var(--text-strong);
+}
+
+/* ---------- FacultyReview.css ---------- */
+.faculty-review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--s-3);
+}
+
+/* ---------- question-sort-tokens.css ---------- */
+/* Medsy source tokens, scoped to question-bank controls, exams, and competency analytics. */
+:is(.logbook-scope) {
+  --white: #ffffff;
+  --mist: #f5f5f5;
+
+  --forest: #0f6844;
+  --forest-rgb: 15, 104, 68;
+  --forest-900: #063a28;
+  --forest-700: #0b5238;
+  --forest-400: #2b805a;
+  --forest-300: #5aa886;
+
+  --mint: #5fe8b1;
+  --mint-rgb: 95, 232, 177;
+  --mint-400: #82edc4;
+  --mint-300: #a6f2d6;
+  --mint-200: #c9f8e7;
+  --mint-100: #e7fcf3;
+  --mint-50: #f3fdf9;
+
+  --ink: #333333;
+  --ink-soft: #565a58;
+  --ink-faint: #626a65;
+
+  --peach: #ffd8c4;
+  --coral: #ffc3b4;
+  --lilac: #e3dcff;
+  --butter: #fbf1c2;
+  --sky: #cfebff;
+
+  --danger: #e5484d;
+  --danger-ink: #b42318;
+  --danger-soft: #fdecea;
+  --danger-line: rgba(229, 72, 77, 0.32);
+  --warn-ink: #7d6317;
+  --info-ink: #1f5d8a;
+
+  --line: rgba(var(--forest-rgb), 0.12);
+  --line-soft: rgba(var(--forest-rgb), 0.07);
+  --line-mint: rgba(var(--mint-rgb), 0.45);
+
+  --bg: var(--white);
+  --surface: var(--white);
+  --surface-mist: var(--mist);
+  --surface-card: var(--white);
+  --surface-soft: var(--mint-50);
+  --text-strong: var(--forest-900);
+  --text-body: var(--ink);
+  --text-muted: var(--ink-soft);
+  --text-faint: var(--ink-faint);
+  --text-brand: var(--forest);
+  --surface-glass: rgba(255, 255, 255, 0.72);
+  --glass-rim: rgba(255, 255, 255, 0.7);
+  --shimmer: rgba(255, 255, 255, 0.7);
+  --on-brand: #ffffff;
+  --border: var(--line);
+  --border-soft: var(--line-soft);
+  --focus-ring: rgba(var(--mint-rgb), 0.4);
+  --selection-bg: var(--mint);
+
+  --grad-primary: linear-gradient(
+    135deg,
+    #0f6844 0%,
+    #1a875a 48%,
+    #5fe8b1 100%
+  );
+  --grad-text: linear-gradient(135deg, #0f6844 0%, #12855b 52%, #17a173 100%);
+  --grad-btn-primary: linear-gradient(
+    180deg,
+    #17855b 0%,
+    #0f6844 52%,
+    #0b5638 100%
+  );
+  --grad-btn-secondary: linear-gradient(180deg, #71edbd 0%, #54e4a9 100%);
+  --grad-deep: linear-gradient(150deg, #063a28 0%, #0f6844 60%, #1a875a 100%);
+  --grad-mint: linear-gradient(135deg, #5fe8b1 0%, #a6f2d6 100%);
+  --grad-soft: linear-gradient(160deg, #e7fcf3 0%, #ffffff 70%);
+  --grad-peach: linear-gradient(135deg, #ffd8c4 0%, #fbf1c2 100%);
+  --grad-lilac: linear-gradient(135deg, #e3dcff 0%, #cfebff 100%);
+  --grad-spark: linear-gradient(120deg, #5fe8b1 0%, #cfebff 50%, #e3dcff 100%);
+
+  --on-dark-text: #ffffff;
+  --on-dark-muted: rgba(255, 255, 255, 0.72);
+  --on-dark-faint: rgba(255, 255, 255, 0.58);
+  --on-dark-line: rgba(255, 255, 255, 0.18);
+  --on-dark-chip: rgba(255, 255, 255, 0.14);
+}
+:is(.logbook-scope) {
+  --mint: oklch(87.5% 0.205 163);
+  --grad-primary: linear-gradient(
+    135deg,
+    #0f6844 0%,
+    #1a875a 48%,
+    oklch(87.5% 0.205 163) 100%
+  );
+  --grad-mint: linear-gradient(135deg, oklch(87.5% 0.205 163) 0%, #a6f2d6 100%);
+  --selection-bg: oklch(87.5% 0.205 163);
+}
+.logbook-scope[data-theme="dark"],
+.logbook-scope[data-theme="oled"],
+.theme-dark :is(.logbook-scope),
+[data-theme="dark"] :is(.logbook-scope),
+.logbook-scope[data-theme="oled"],
+[data-theme="oled"] :is(.logbook-scope) {
+  --forest: oklch(75% 0.16 162);
+  --text-brand: oklch(84% 0.17 163);
+}
+:is(.logbook-scope) {
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  --r-sm: 12px;
+  --r: 18px;
+  --r-lg: 28px;
+  --r-xl: 40px;
+  --r-pill: 999px;
+
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+
+  --maxw: 1180px;
+  --gut: clamp(20px, 5vw, 64px);
+}
+:is(.logbook-scope) {
+  --shadow-xs: 0 1px 3px rgba(var(--forest-rgb), 0.06);
+  --shadow-sm: 0 4px 14px -6px rgba(var(--forest-rgb), 0.12);
+  --shadow-md: 0 16px 38px -14px rgba(var(--forest-rgb), 0.22);
+  --shadow-lg: 0 36px 70px -26px rgba(var(--forest-rgb), 0.34);
+  --shadow-mint: 0 18px 44px -16px rgba(var(--mint-rgb), 0.55);
+
+  --motion: 1;
+
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --inout: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --spring-bounce: linear(
+    0,
+    0.008,
+    0.031 2.9%,
+    0.12 6.1%,
+    0.559 18.8%,
+    0.735 25%,
+    0.856 31.3%,
+    0.937 38.1%,
+    0.977 43.7%,
+    1.002 50.1%,
+    1.014 58.4%,
+    1.014 69.1%,
+    1.004 84%,
+    1
+  );
+  --spring-snap: linear(
+    0,
+    0.014,
+    0.054 3.2%,
+    0.199 6.9%,
+    0.79 19.5%,
+    0.951 25.5%,
+    1.052 32.4%,
+    1.084 39.7%,
+    1.075 46.5%,
+    1.03 57.9%,
+    1.005 68.3%,
+    0.998 78.5%,
+    1
+  );
+
+  --dur-fast: calc(0.2s * var(--motion));
+  --dur: calc(0.3s * var(--motion));
+  --dur-slow: calc(0.45s * var(--motion));
+  --dur-slower: calc(0.7s * var(--motion));
+
+  --ease-standard: var(--out);
+  --ease-spring: var(--spring);
+  --ease-emphasized: var(--inout);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --dur-hover: calc(0.18s * var(--motion));
+  --dur-press: calc(0.12s * var(--motion));
+  --dur-control: calc(0.3s * var(--motion));
+  --dur-overlay: calc(0.42s * var(--motion));
+  --dur-entrance: calc(0.55s * var(--motion));
+  --dur-reveal: calc(1s * var(--motion));
+}
+:is(.logbook-scope) {
+  --surface-inverse: var(--ink);
+  --text-on-inverse: #ffffff;
+}
+.logbook-scope[data-theme="dark"],
+.logbook-scope[data-theme="oled"],
+.theme-dark :is(.logbook-scope),
+[data-theme="dark"] :is(.logbook-scope),
+[data-theme="oled"] :is(.logbook-scope) {
+  color-scheme: dark;
+
+  --bg: #0b1712;
+  --surface: #0f1d16;
+  --surface-card: #12211b;
+  --surface-mist: #0d1a14;
+  --surface-soft: #123024;
+  --mist: #152a21;
+
+  --ink: #deeae4;
+  --ink-soft: #aec3b8;
+  --ink-faint: #8aa396;
+  --text-strong: #f2faf6;
+  --text-brand: #6fe3b0;
+
+  --forest: #3bc98f;
+  --forest-700: #57d8a6;
+  --forest-400: #5fc496;
+  --forest-300: #39775c;
+  --forest-rgb: 95, 232, 177;
+
+  --mint-50: #10241b;
+  --mint-100: #153226;
+  --mint-200: #1c4531;
+
+  --line: rgba(95, 232, 177, 0.17);
+  --line-soft: rgba(95, 232, 177, 0.09);
+  --line-mint: rgba(95, 232, 177, 0.32);
+
+  --danger: #f3595e;
+  --danger-soft: #3b1a17;
+  --danger-ink: #ffa39c;
+  --danger-line: rgba(243, 89, 94, 0.42);
+
+  --focus-ring: rgba(95, 232, 177, 0.3);
+
+  --grad-soft: linear-gradient(160deg, #132a20 0%, #0f1d16 70%);
+
+  --grad-text: linear-gradient(135deg, #57d8a6 0%, #7ce9bf 52%, #a6f2d6 100%);
+
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.42);
+  --shadow-sm: 0 4px 14px -6px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 16px 38px -14px rgba(0, 0, 0, 0.58);
+  --shadow-lg: 0 36px 70px -26px rgba(0, 0, 0, 0.66);
+  --shadow-mint: 0 18px 44px -16px rgba(95, 232, 177, 0.22);
+
+  --text-body: var(--ink);
+  --text-muted: var(--ink-soft);
+  --text-faint: var(--ink-faint);
+  --border: var(--line);
+  --border-soft: var(--line-soft);
+
+  --surface-glass: rgba(18, 33, 27, 0.72);
+
+  --glass-rim: rgba(95, 232, 177, 0.16);
+  --shimmer: rgba(174, 195, 184, 0.14);
+
+  --on-brand: #07130d;
+
+  --surface-inverse: #e7f4ed;
+  --text-on-inverse: #0b1712;
+}
+[data-theme="oled"] :is(.logbook-scope) {
+  --bg: #000000;
+  --surface: #070d0a;
+  --surface-card: #0a130e;
+  --surface-mist: #050908;
+  --surface-soft: #0c2118;
+  --mist: #0e1d16;
+  --mint-50: #0a1b14;
+  --mint-100: #10271d;
+  --line: rgba(95, 232, 177, 0.2);
+  --line-soft: rgba(95, 232, 177, 0.11);
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 4px 14px -6px rgba(0, 0, 0, 0.7);
+  --shadow-md: 0 16px 38px -14px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 36px 70px -26px rgba(0, 0, 0, 0.85);
+}
+[data-density="compact"] :is(.logbook-scope) {
+  --fs-body: 1rem;
+  --s-3: 10px;
+  --s-4: 14px;
+  --s-5: 20px;
+  --s-6: 26px;
+  --s-7: 38px;
+  --s-8: 52px;
+}
+
+/* ---------- activity-visual-tokens.css ---------- */
+/* Shared values from My Skill Activity and its embedded analytics dashboard. */
+:is(.logbook-scope) {
+  --activity-text-strong: #101716;
+  --activity-text-body: #2c3633;
+  --activity-text-muted: #6d7a76;
+  --activity-surface: #ffffff;
+  --activity-line: #d7e6de;
+  --activity-chart-line: rgba(18, 31, 27, 0.1);
+  --activity-card-fill: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.98),
+    rgba(247, 252, 249, 0.98)
+  );
+  --activity-chart-fill: rgba(255, 255, 255, 0.82);
+  --activity-shadow: 0 10px 24px rgba(10, 46, 33, 0.05);
+  --activity-chart-shadow: 0 24px 70px rgba(17, 24, 39, 0.09);
+  --activity-hover-shadow: 0 14px 24px rgba(13, 55, 38, 0.07);
+  --activity-hover-line: #cfe4d8;
+  --activity-chart: #0f9f8f;
+  --activity-green: #13a77b;
+  --activity-blue: #5870f6;
+  --activity-amber: #f3a331;
+  --activity-violet: #9b5cf6;
+  --activity-blue-soft: #edf0ff;
+  --activity-amber-soft: #fff2df;
+  --activity-green-soft: #e5fbf2;
+  --activity-violet-soft: #f3edff;
+  --activity-ease-hover: ease;
+  --activity-ease-chart: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --activity-dur-chart: 900ms;
+  --activity-dur-bar: 760ms;
+}
+
+.logbook-scope[data-theme="dark"],
+.logbook-scope[data-theme="oled"],
+:is(.theme-dark, [data-theme="dark"], [data-theme="oled"]) :is(.logbook-scope) {
+  --activity-text-strong: #f7fbf9;
+  --activity-text-body: #d9e5df;
+  --activity-text-muted: #9cadab;
+  --activity-surface: #132238;
+  --activity-line: rgba(95, 232, 177, 0.12);
+  --activity-chart-line: rgba(148, 163, 184, 0.16);
+  --activity-card-fill:
+    radial-gradient(
+      circle at top right,
+      rgba(95, 232, 177, 0.06),
+      transparent 28%
+    ),
+    linear-gradient(180deg, #111c30, #0d1627);
+  --activity-chart-fill: rgba(17, 28, 48, 0.84);
+  --activity-shadow: 0 10px 24px rgba(4, 16, 28, 0.22);
+  --activity-hover-shadow: 0 14px 24px rgba(4, 16, 28, 0.22);
+  --activity-hover-line: rgba(95, 232, 177, 0.34);
+}
+
+@keyframes activity-radar-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------- LogbookPage.css ---------- */
+.logbook-scope {
+  --f-code: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --fs-micro: 11px;
+  font-family: var(--font-family-base);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-body);
+}
+.logbook-scope *,
+.logbook-scope *::before,
+.logbook-scope *::after {
+  box-sizing: border-box;
+}
+.lb-page {
+  max-width: var(--maxw);
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  padding: var(--s-5);
+}
+.logbook-scope :is(h1, h2, h3, p) {
+  overflow-wrap: anywhere;
+}
+.logbook-scope h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: var(--text-strong);
+}
+.logbook-scope h2 {
+  font-size: 18px;
+  font-weight: 650;
+  color: var(--text-strong);
+  margin: 0;
+}
+.logbook-scope h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-strong);
+  margin: 0;
+}
+.logbook-scope small {
+  font-size: var(--fs-micro);
+}
+.logbook-scope button,
+.logbook-scope input,
+.logbook-scope select,
+.logbook-scope textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+.logbook-scope button {
+  transition:
+    background var(--dur-hover) var(--ease-standard),
+    border-color var(--dur-hover) var(--ease-standard),
+    box-shadow var(--dur-hover) var(--ease-standard);
+}
+.logbook-scope button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.logbook-scope button:not(:disabled):hover {
+  box-shadow: var(--shadow-xs);
+  background-color: var(--surface-soft);
+}
+.logbook-scope button:not(:disabled):active {
+  transform: translateY(1px) scale(0.97);
+  transition: none;
+}
+.logbook-scope :is(button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--focus-ring);
+}
+.lb-page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-4);
+  margin: var(--s-5) 0;
+}
+.lb-page-head p {
+  color: var(--text-muted);
+  margin: var(--s-2) 0 0;
+}
+.lb-sample {
+  display: inline-flex;
+  font-size: var(--fs-micro);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: var(--s-1) var(--s-2);
+  white-space: nowrap;
+}
+.lb-btn,
+.lb-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  border: 1px solid var(--border);
+  background: var(--surface-card);
+  color: var(--text-strong);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-pill);
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 40px;
+  text-decoration: none;
+}
+.lb-icon-btn {
+  padding: var(--s-2);
+  width: 40px;
+  flex-shrink: 0;
+  border-radius: var(--r-sm);
+}
+.logbook-scope .lb-primary {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--on-brand);
+  box-shadow: var(--shadow-sm);
+}
+.logbook-scope .lb-primary:not(:disabled):hover {
+  background: var(--forest-700);
+  color: var(--on-brand);
+}
+.lb-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-1);
+  border: 0;
+  background: transparent;
+  color: var(--text-brand);
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: var(--r-sm);
+}
+.lb-navigation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--s-4);
+  margin-bottom: var(--s-5);
+}
+.lb-navigation button {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lb-navigation button > span {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  background: var(--surface-card);
+  border-radius: var(--r-pill);
+  font-family: var(--f-code);
+  font-size: var(--fs-micro);
+}
+.lb-content,
+.lb-stack {
+  display: grid;
+  gap: var(--s-5);
+  min-width: 0;
+}
+.lb-section-stack {
+  gap: var(--s-6);
+}
+.lb-card {
+  min-width: 0;
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--s-5);
+  box-shadow: var(--shadow-xs);
+}
+.lb-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-3);
+}
+.lb-section-head p {
+  margin-bottom: 0;
+}
+.lb-eyebrow {
+  font-size: var(--fs-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.lb-muted {
+  color: var(--text-muted);
+}
+.lb-mono,
+.lb-code {
+  font-family: var(--f-code);
+  font-variant-numeric: tabular-nums;
+}
+.lb-code {
+  font-size: var(--fs-micro);
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-pill);
+  background: var(--surface-soft);
+  color: var(--text-strong);
+}
+.lb-field {
+  display: grid;
+  gap: var(--s-2);
+  color: var(--text-strong);
+}
+.lb-field > span {
+  font-weight: 600;
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+}
+.lb-field small {
+  color: var(--text-muted);
+}
+.logbook-scope
+  :is(
+    .lb-field input,
+    .lb-field select,
+    .lb-field textarea,
+    .lb-search-bar select
+  ) {
+  width: 100%;
+  min-width: 0;
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--text-body);
+  background: var(--surface-card);
+}
+.logbook-scope option {
+  background: var(--surface-card);
+  color: var(--text-body);
+}
+.logbook-scope textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+.logbook-scope [aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.lb-alert {
+  padding: var(--s-4);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--text-body);
+}
+.lb-alert p {
+  margin: var(--s-2) 0;
+}
+.lb-sample-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  border-color: var(--warn-ink);
+  color: var(--warn-ink);
+}
+.logbook-scope .lb-error {
+  color: var(--danger-ink);
+}
+.lb-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+.lb-empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--s-3);
+  text-align: center;
+  padding: var(--s-6);
+  min-height: 140px;
+  color: var(--text-muted);
+}
+.lb-search-bar {
+  display: flex;
+  gap: var(--s-3);
+}
+.lb-search {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex: 1;
+  min-width: 0;
+  padding: var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--text-muted);
+  background: var(--surface-card);
+}
+.lb-search input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: var(--text-body);
+}
+
+.lb-spin {
+  animation: lb-spin var(--dur-reveal) linear infinite;
+}
+@keyframes lb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.lb-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .lb-page {
+    padding: var(--s-4);
+  }
+  .lb-page-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .lb-navigation {
+    gap: var(--s-1);
+  }
+  .lb-navigation button {
+    padding: var(--s-2) var(--s-3);
+  }
+  .lb-card {
+    padding: var(--s-4);
+  }
+  .lb-search-bar {
+    flex-direction: column;
+  }
+  .lb-page-head .lb-btn {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logbook-scope *,
+  .logbook-scope *::before,
+  .logbook-scope *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Consume the My Skill Activity visual system across the page and portalled drawers. */
+.vx-content.logbook-scope.lb-page,
+.vx-content.logbook-scope.correlation-rating-page,
+.vx-content.logbook-scope.start-practice-page,
+dialog.logbook-scope.lb-drawer {
+  --text-strong: var(--activity-text-strong);
+  --text-body: var(--activity-text-body);
+  --text-muted: var(--activity-text-muted);
+  --surface: var(--activity-surface);
+  --surface-card: var(--activity-surface);
+  --border: var(--activity-line);
+  --border-soft: var(--activity-line);
+  --text-brand: var(--activity-chart);
+  --surface-soft: color-mix(
+    in srgb,
+    var(--activity-chart) 6%,
+    var(--activity-surface)
+  );
+  --shadow-xs: var(--activity-shadow);
+}
+.vx-content.lb-page {
+  max-width: none;
+  margin: 0;
+  padding: var(--s-4);
+}
+.lb-shell {
+  width: 100%;
+  min-width: 0;
+}
+.lb-page .lb-page-head {
+  display: grid;
+  align-items: stretch;
+  margin: 0;
+}
+.lb-page .my-skills-overview-copy h1 {
+  font-size: clamp(1.7rem, 2vw, 2.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+  color: var(--text-strong);
+}
+.lb-page .my-skills-overview-copy p {
+  margin: 0;
+  color: var(--text-muted);
+}
+.lb-page .my-skills-overview-inline strong {
+  font-family: var(--f-code);
+  font-variant-numeric: tabular-nums;
+}
+.lb-page .my-skills-overview-inline span {
+  background: var(--surface-card);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+.lb-page .my-skills-overview-inline strong {
+  color: var(--text-strong);
+}
+.lb-page .lb-create-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  align-content: start;
+  cursor: pointer;
+  transition:
+    transform var(--dur-control) var(--ease-spring),
+    box-shadow var(--dur-control) var(--ease-standard);
+}
+.lb-page .lb-create-card > * {
+  position: relative;
+  z-index: 1;
+}
+.lb-page .lb-create-card .my-skills-live-card-body {
+  min-height: auto;
+}
+.lb-page .lb-create-card .my-skills-live-card-body p {
+  margin: 0;
+  color: var(--on-dark-muted);
+}
+.lb-page .lb-create-card .lb-new-entry-btn {
+  justify-self: start;
+  min-height: 44px;
+  margin-top: auto;
+  padding: var(--s-3) var(--s-5);
+  gap: var(--s-2);
+  border: 1px solid var(--mint-200);
+  border-radius: var(--r-pill);
+  background: linear-gradient(110deg, var(--mint-100), var(--mint-200));
+  color: var(--text-strong);
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition:
+    transform var(--dur-hover) var(--ease-spring),
+    background var(--dur-hover) var(--ease-standard),
+    box-shadow var(--dur-hover) var(--ease-standard);
+}
+.lb-page .lb-create-card .lb-new-entry-btn svg {
+  width: var(--s-4);
+  height: var(--s-4);
+  transition: transform var(--dur-control) var(--ease-spring);
+}
+.lb-page
+  .lb-create-card
+  .lb-new-entry-btn:not(:disabled):is(:hover, :focus-visible) {
+  background: linear-gradient(110deg, var(--mint-200), var(--mint-100));
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+.lb-page
+  .lb-create-card
+  .lb-new-entry-btn:not(:disabled):is(:hover, :focus-visible)
+  svg {
+  transform: rotate(90deg) scale(1.12);
+}
+.lb-page .lb-create-card .lb-new-entry-btn:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: var(--s-1);
+  box-shadow: 0 0 0 5px var(--focus-ring);
+}
+.lb-page .lb-create-card .lb-new-entry-btn:not(:disabled):active {
+  transform: translateY(1px) scale(0.97);
+  transition: none;
+}
+.lb-page .lb-create-card .lb-new-entry-btn:disabled {
+  cursor: not-allowed;
+  box-shadow: none;
+}
+/* "Upcoming" tooltip for the disabled create-entry button. */
+.lb-page .lb-create-card .lb-upcoming-tip {
+  position: relative;
+  display: grid;
+  width: 100%;
+  margin-top: auto;
+}
+.lb-page .lb-create-card .lb-upcoming-tip::before,
+.lb-page .lb-create-card .lb-upcoming-tip::after {
+  position: absolute;
+  left: 50%;
+  z-index: 5;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease,
+    visibility 0s linear 0.16s;
+}
+.lb-page .lb-create-card .lb-upcoming-tip::after {
+  content: attr(data-tooltip);
+  bottom: calc(100% + 8px);
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #0b2a20;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  transform: translate(-50%, 4px);
+}
+.lb-page .lb-create-card .lb-upcoming-tip::before {
+  content: "";
+  bottom: calc(100% + 3px);
+  border: 5px solid transparent;
+  border-top-color: #0b2a20;
+  border-bottom-width: 0;
+  transform: translate(-50%, 4px);
+}
+.lb-page .lb-create-card .lb-upcoming-tip:hover::before,
+.lb-page .lb-create-card .lb-upcoming-tip:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-page .lb-create-card .lb-upcoming-tip::before,
+  .lb-page .lb-create-card .lb-upcoming-tip::after {
+    transition: none;
+  }
+}
+:is([data-theme="dark"], [data-theme="oled"], .theme-dark)
+  .lb-page
+  .lb-create-card
+  .lb-new-entry-btn {
+  background: linear-gradient(110deg, var(--mint-100), var(--mint-200));
+  color: var(--text-strong);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-page
+    .lb-create-card
+    .lb-new-entry-btn:not(:disabled):is(:hover, :focus-visible, :active),
+  .lb-page
+    .lb-create-card
+    .lb-new-entry-btn:not(:disabled):is(:hover, :focus-visible)
+    svg {
+    transform: none;
+  }
+}
+.lb-page .lb-navigation {
+  position: relative;
+  z-index: 1;
+  justify-content: flex-start;
+  align-self: end;
+  margin: var(--s-2) 0 0;
+  gap: var(--s-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.lb-page .lb-navigation button {
+  min-height: 32px;
+  padding: 0 var(--s-3);
+  border-color: var(--border);
+  background: var(--surface-card);
+  font-size: 12px;
+  font-weight: 600;
+}
+.lb-page .lb-navigation button.is-active,
+.lb-page .lb-navigation button.is-active:hover {
+  background: var(--forest);
+  color: var(--on-brand);
+  border-color: var(--forest);
+}
+.lb-page .lb-navigation button.is-active > svg {
+  color: inherit;
+}
+.lb-page .lb-navigation button.is-active > span {
+  background: var(--surface-card);
+  color: var(--text-brand);
+}
+.lb-page .lb-content,
+.lb-page .lb-stack {
+  gap: var(--s-4);
+}
+.lb-page :is(.lb-card, .lb-metric) {
+  background: var(--activity-card-fill);
+  border-color: var(--activity-line);
+  box-shadow: var(--activity-shadow);
+}
+.lb-page .lb-card {
+  padding: var(--s-4);
+  border-radius: var(--r);
+}
+.lb-page .lb-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+.lb-page .lb-metric {
+  padding: var(--s-3);
+  gap: var(--s-2) var(--s-3);
+  min-height: 72px;
+  border-radius: var(--s-4);
+}
+.lb-page .lb-metric .my-skills-metric-card-copy strong {
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--text-strong);
+}
+.lb-page .lb-metric .my-skills-metric-card-copy span {
+  font-size: var(--fs-micro);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.lb-page .lb-metric > small {
+  grid-column: 2;
+}
+.lb-page .lb-metric > strong {
+  font-size: 22px;
+}
+.lb-page .lb-metric .my-skills-metric-card-icon {
+  background: var(--surface-soft);
+  color: var(--text-brand);
+}
+.lb-page .lb-metric.is-assigned .my-skills-metric-card-icon {
+  background: var(--activity-amber-soft);
+  color: var(--warn-ink);
+}
+.lb-page .lb-metric.is-results .my-skills-metric-card-icon {
+  background: var(--activity-violet-soft);
+  color: var(--activity-violet);
+}
+.lb-page :is(.lb-metric):hover {
+  border-color: var(--activity-hover-line);
+  box-shadow: var(--activity-hover-shadow);
+}
+.lb-page .lb-section-head h2 {
+  font-size: 16px;
+  letter-spacing: -0.03em;
+}
+.lb-page .lb-entry-list {
+  gap: var(--s-2);
+}
+.lb-page .lb-entry-row {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: var(--s-3);
+  background: var(--activity-card-fill);
+}
+.lb-page .lb-entry-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--mint-200), var(--activity-chart));
+}
+.lb-page .lb-entry-icon {
+  flex-basis: var(--s-6);
+  height: var(--s-6);
+}
+.lb-page .lb-entry-copy strong {
+  font-size: 13px;
+}
+.logbook-scope .lb-btn,
+.logbook-scope .lb-icon-btn {
+  min-height: 36px;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+}
+.logbook-scope .lb-primary {
+  background: var(--activity-chart);
+  border-color: var(--activity-chart);
+}
+.logbook-scope .lb-primary:not(:disabled):hover {
+  background: var(--forest);
+}
+.logbook-scope .lb-search {
+  background: var(--activity-card-fill);
+  box-shadow: var(--activity-shadow);
+}
+.lb-drawer.logbook-scope {
+  background: var(--activity-card-fill);
+}
+@media (min-width: 1600px) {
+  .lb-page .lb-metrics {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1023px) {
+  .lb-page .lb-page-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .vx-content.lb-page {
+    padding: var(--s-3);
+  }
+  .lb-page .lb-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lb-page .lb-page-head .my-skills-overview-main,
+  .lb-page .lb-create-card {
+    padding: var(--s-4);
+  }
+  .lb-page .lb-navigation {
+    gap: var(--s-2);
+  }
+}
+
+.lb-page .lb-create-card .lb-card-profile {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  padding: var(--s-2);
+  border: 1px solid var(--on-dark-line);
+  border-radius: var(--r-pill);
+  background: var(--on-dark-chip);
+  color: var(--on-dark-text);
+  cursor: pointer;
+  transition:
+    background var(--dur-hover) var(--ease-standard),
+    transform var(--dur-hover) var(--ease-spring);
+}
+.lb-page .lb-create-card .lb-card-profile:is(:hover, [aria-current="page"]) {
+  background: color-mix(in srgb, var(--mint) 24%, transparent);
+  border-color: var(--mint);
+  color: var(--on-dark-text);
+}
+.lb-page .lb-create-card .lb-card-profile:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: var(--s-1);
+}
+.lb-page .lb-create-card .lb-card-profile:active {
+  transform: scale(0.95);
+  transition: none;
+}
+
+/* Search focus belongs to the rounded composite control, including its icon. */
+.logbook-scope .lb-search input:focus {
+  outline: none;
+  box-shadow: none;
+}
+.logbook-scope .lb-search:focus-within {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--focus-ring);
+}
+
+.lb-page .lb-page-head .my-skills-overview-main {
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: var(--s-2);
+  padding: var(--s-4);
+}
+.lb-page .lb-page-head .ospe-kicker {
+  align-self: start;
+  justify-self: start;
+  box-sizing: border-box;
+  height: var(--s-6);
+  min-height: 0;
+  padding: 0 var(--s-3);
+  line-height: 1;
+  font-size: var(--fs-micro);
+}
+
+.lb-page .lb-page-head .my-skills-overview-copy {
+  gap: var(--s-2);
+}
+.lb-page .lb-page-head .my-skills-overview-copy p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.lb-page .lb-create-card {
+  align-self: stretch;
+  min-height: 0;
+  padding: var(--s-4);
+  gap: var(--s-2);
+}
+.lb-page .lb-create-card .my-skills-live-card-body {
+  gap: var(--s-1);
+}
+.lb-page .lb-create-card .my-skills-live-card-body strong {
+  max-width: none;
+  font-size: 16px;
+}
+.lb-page .lb-create-card .lb-new-entry-btn {
+  justify-self: stretch;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: var(--s-7);
+  padding: var(--s-3) var(--s-4);
+  margin-top: var(--s-1);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+@media (max-width: 479px) {
+  .lb-page .lb-navigation {
+    gap: var(--s-1);
+  }
+  .lb-page .lb-navigation button {
+    gap: var(--s-1);
+    padding-inline: var(--s-2);
+    font-size: var(--fs-micro);
+  }
+}
+
+.lb-page .lb-create-card .lb-new-entry-btn:not(:disabled) {
+  animation: lb-entry-pulse calc(var(--dur-reveal) * 2) var(--ease-standard)
+    infinite;
+}
+.lb-page .lb-create-card .lb-new-entry-btn:is(:hover, :focus-visible, :active) {
+  animation: none;
+}
+@keyframes lb-entry-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--mint) 45%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 var(--s-2) color-mix(in srgb, var(--mint) 0%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-page .lb-create-card .lb-new-entry-btn:not(:disabled) {
+    animation: none;
+  }
+}
+
+/* From Sathish my-skills.css (missing in this repo's copy). */
+.logbook-scope .my-skills-live-card-body {
+  display: grid;
+  gap: 10px;
+  min-height: 88px;
+}
+
+/* Globals from Sathish's index.css that the Logbook relies on. */
+.logbook-scope {
+  --font-family-base:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+}
+
+/* ---------- LogbookStatus.css ---------- */
+/* One palette for entry and competency statuses, including portalled drawers. */
+.logbook-scope .lb-status {
+  --lb-status-accent: var(--activity-line);
+  --lb-status-tint: 18%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-strong);
+  background: color-mix(
+    in srgb,
+    var(--lb-status-accent) var(--lb-status-tint),
+    var(--surface-card)
+  );
+  border: 1px solid
+    color-mix(in srgb, var(--lb-status-accent) 40%, var(--activity-line));
+}
+.logbook-scope .lb-status.is-draft {
+  --lb-status-accent: var(--activity-violet);
+  --lb-status-tint: 14%;
+}
+.logbook-scope .lb-status.is-pending {
+  --lb-status-accent: var(--activity-amber);
+}
+.logbook-scope .lb-status.is-to-do {
+  --lb-status-accent: var(--activity-blue);
+  --lb-status-tint: 14%;
+}
+.logbook-scope .lb-status.is-approved {
+  --lb-status-accent: var(--activity-green);
+}
+.logbook-scope .lb-status.is-returned {
+  --lb-status-accent: var(--coral);
+  --lb-status-tint: 45%;
+}
+.logbook-scope .lb-status.is-not-started {
+  --lb-status-accent: var(--activity-line);
+  --lb-status-tint: 25%;
+}
+.logbook-scope .lb-status.is-in-progress {
+  --lb-status-accent: var(--activity-blue);
+  --lb-status-tint: 14%;
+}
+.logbook-scope .lb-status.is-certified {
+  --lb-status-accent: var(--mint);
+  --lb-status-tint: 25%;
+}
+.logbook-scope .lb-status.is-remedial-due {
+  --lb-status-accent: var(--peach);
+  --lb-status-tint: 45%;
+}
+
+.logbook-scope .lb-status.is-completed {
+  --lb-status-accent: var(--activity-green);
+}
+.logbook-scope .lb-status.is-awaiting-evaluation {
+  --lb-status-accent: var(--activity-amber);
+}
+.logbook-scope .lb-status:is(.is-repeat, .is-remedial) {
+  --lb-status-accent: var(--peach);
+  --lb-status-tint: 45%;
+}
+
+/* ---------- LogbookPolish.css ---------- */
+/* Shared Logbook composition and controls consume the existing Medsy token palette. */
+.vx-content.logbook-scope.lb-page,
+dialog.logbook-scope.lb-drawer {
+  --text-brand: var(--forest);
+}
+.logbook-scope.lb-page .lb-primary,
+.logbook-scope.lb-drawer .lb-primary {
+  background: var(--forest);
+  color: var(--on-brand);
+  border-color: var(--forest);
+  border-radius: var(--r-pill);
+  animation: none;
+  min-height: 44px;
+}
+.logbook-scope.lb-page .lb-primary:not(:disabled):hover,
+.logbook-scope.lb-drawer .lb-primary:not(:disabled):hover {
+  background: var(--forest-700);
+  color: var(--on-brand);
+  transform: none;
+}
+.logbook-scope.lb-page .lb-create-card::before,
+.logbook-scope.lb-page .lb-create-card::after {
+  display: none;
+}
+.logbook-scope .admin-quick-search-label {
+  color: var(--text-strong);
+}
+.logbook-scope :is(.lb-btn, .lb-icon-btn, .lb-action-link, .lb-text-btn) {
+  min-height: 44px;
+}
+.logbook-scope :is(.lb-icon-btn) {
+  min-width: 44px;
+}
+.logbook-scope :is(.lb-category-sidebar button, .lb-category-mobile select) {
+  min-height: 44px;
+  height: auto;
+  padding-block: var(--s-2);
+}
+.logbook-scope .lb-category-sidebar button > span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.logbook-scope.lb-page .lb-create-card:is(:hover, :focus-within, :active) {
+  transform: none;
+}
+dialog.logbook-scope.lb-drawer {
+  background: var(--surface);
+}
+.logbook-scope
+  :is(
+    .lb-action-row strong,
+    .lb-action-row small,
+    .lb-recent-name strong,
+    .lb-recent-name small,
+    .lb-entry-copy strong
+  ) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.logbook-scope .page-navigation-parent {
+  border: 0;
+  background: transparent;
+  color: var(--text-brand);
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  padding-inline: var(--s-1);
+}
+.logbook-scope .lb-overview-top > :nth-child(2) {
+  order: -1;
+}
+.logbook-scope .faculty-dashboard-charts {
+  order: 4;
+}
+.logbook-scope .lb-overview-top {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+.logbook-scope .lb-verification-row.is-pending {
+  --bar-colour: var(--activity-amber);
+}
+.logbook-scope .lb-verification-row.is-returned {
+  --bar-colour: var(--coral);
+}
+.logbook-scope .faculty-chart [data-tone="violet"] {
+  --chart-colour: var(--coral);
+}
+.logbook-scope .faculty-day {
+  color: var(--text-body);
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-sm);
+  padding: var(--s-1);
+  cursor: default;
+}
+.logbook-scope
+  .faculty-stage-chart:has(:focus-visible)
+  button:not(:focus-visible),
+.logbook-scope
+  .faculty-week-chart:has(:focus-visible)
+  button:not(:focus-visible) {
+  opacity: 0.6;
+}
+.logbook-scope
+  :is(.lb-btn, .lb-new-entry-btn, .my-skills-filter-chip):not(
+    :disabled
+  ):active {
+  transform: translateY(1px) scale(0.97);
+  transition: none;
+}
+@media (max-width: 1023px) {
+  .logbook-scope .lb-overview-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .logbook-scope .lb-action-row {
+    flex-wrap: wrap;
+  }
+  .logbook-scope .lb-action-link {
+    margin-left: auto;
+  }
+  .logbook-scope .admin-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Breadcrumb stays on one line: drop the root crumb when the trail is long,
+     shorten parent crumbs with an ellipsis, keep the current page readable. */
+  .logbook-scope .page-navigation-header {
+    gap: var(--s-2);
+  }
+  .logbook-scope .page-navigation-crumbs {
+    flex: 1;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  .logbook-scope .page-navigation-crumbs li {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    flex: 0 1 auto;
+    white-space: nowrap;
+  }
+  .logbook-scope .page-navigation-crumbs li:first-child:nth-last-child(n + 4) {
+    display: none;
+  }
+  .logbook-scope .page-navigation-crumbs li:first-child:nth-last-child(n + 4) + li::before {
+    content: none;
+  }
+  .logbook-scope .page-navigation-crumbs li.is-current {
+    flex: 0 0 auto;
+    max-width: 55%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .logbook-scope .page-navigation-crumbs .page-navigation-parent {
+    min-width: 0;
+    min-height: 32px;
+    padding-inline: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logbook-scope *,
+  .logbook-scope *::before,
+  .logbook-scope *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Keep the supplied full header composition in every Logbook view. */
+.logbook-scope.lb-page .lb-page-head {
+  grid-template-columns: minmax(0, 2.08fr) minmax(320px, 1fr);
+  gap: var(--s-4);
+}
+.logbook-scope.lb-page .lb-create-card {
+  cursor: default;
+}
+.logbook-scope.lb-page .lb-create-card .lb-new-entry-btn {
+  animation: none;
+}
+.logbook-scope.admin-logbook-page .admin-page-head .my-skills-overview-main {
+  grid-template-rows: auto auto 1fr;
+}
+@media (max-width: 1023px) {
+  .logbook-scope.lb-page .lb-page-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- LogbookReadability.css ---------- */
+/* Readable supporting copy across both Logbooks and their portalled drawers. */
+.vx-content.logbook-scope.lb-page,
+dialog.logbook-scope.lb-drawer {
+  --text-muted: color-mix(
+    in srgb,
+    var(--activity-text-body) 75%,
+    var(--activity-text-muted)
+  );
+}
+.logbook-scope:is(.lb-page, .lb-drawer)
+  :is(
+    p,
+    small,
+    .lb-muted,
+    .lb-overview-note,
+    .lb-overview-empty,
+    .lb-subject-tile-progress,
+    .lb-recent-row time,
+    .lb-entry-copy > span,
+    .faculty-chart-title > span,
+    .faculty-chart-legend > span,
+    .faculty-signoff-grid span,
+    .admin-category-footer,
+    .admin-student-foot,
+    .admin-student-progress,
+    .admin-student-subject-heading > span,
+    .admin-skill-stats,
+    .lb-step-copy small,
+    .lb-form-hint,
+    .lb-entry-save-hint
+  ) {
+  font-size: var(--fs-small, 0.875rem);
+  line-height: 1.5;
+}
+.logbook-scope.lb-page .lb-summary-item .my-skills-metric-card-copy span,
+.logbook-scope.lb-page .lb-metric .my-skills-metric-card-copy span {
+  font-size: var(--fs-small, 0.875rem);
+  line-height: 1.5;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  display: block;
+  -webkit-line-clamp: unset;
+  max-height: none;
+}
+.logbook-scope.lb-page .my-skills-metric-card-copy {
+  min-width: 0;
+}
+.logbook-scope.lb-page .lb-summary-item {
+  height: auto;
+}
+.logbook-scope.lb-page .lb-subject-tile {
+  height: auto;
+  min-height: var(--s-9);
+  grid-template-rows: auto auto;
+}
+.logbook-scope.lb-page .lb-subject-tile-progress {
+  line-height: 1.5;
+}
+.logbook-scope.lb-page .admin-entry-open > span:first-child small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.logbook-scope.lb-page .my-skills-overview-copy p {
+  color: var(--text-muted);
+}
+.logbook-scope:is(.lb-page, .lb-drawer) :is(input, textarea)::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+/* ---------- Skill questions (real Skill Assessment data) ---------- */
+.lb-skill-questions { display: grid; gap: var(--s-3); }
+.lb-skill-question-group { display: grid; gap: var(--s-2); }
+.lb-skill-question-group h4 { display: flex; align-items: center; gap: var(--s-2); margin: 0; font-size: 13px; font-weight: 600; color: var(--text-strong); }
+.lb-skill-question-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 var(--s-1); border-radius: var(--r-pill); background: var(--surface-soft); color: var(--text-brand); font-family: var(--f-code); font-size: var(--fs-micro); }
+.lb-skill-question-group ol.lb-skill-performance { padding-left: 0; list-style: none; }
+
+/* Drawer / dialog close: plain red X, no box, border or focus ring. */
+.logbook-scope .lb-drawer-head .lb-icon-btn.lb-drawer-close {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  color: var(--danger);
+  padding: 0;
+  min-width: 36px;
+  min-height: 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 0;
+}
+.logbook-scope .lb-drawer-head .lb-icon-btn.lb-drawer-close:not(:disabled):is(:hover, :focus-visible) {
+  background: transparent;
+  color: var(--danger-ink);
+  outline: none;
+  box-shadow: none;
+}
+
+/* Mobile: create card grows with its content so wrapped text never slides under the button. */
+@media (max-width: 767px) {
+  .logbook-scope.lb-page .lb-create-card {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: auto auto auto;
+  }
+  .logbook-scope.lb-page .lb-create-card .my-skills-live-card-body {
+    min-height: 0;
+  }
+}
+
+/* Mobile: entry cards get a header line — status on the left, attempt · date on
+   the right — then the title and a two-line description. */
+@media (max-width: 767px) {
+  .logbook-scope .lb-entry-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    row-gap: var(--s-2);
+    padding: var(--s-3) var(--s-3) var(--s-3) calc(var(--s-3) + 3px);
+  }
+  .logbook-scope .lb-entry-meta {
+    order: -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-1) var(--s-2);
+    width: 100%;
+    max-width: none;
+    padding-bottom: var(--s-2);
+    border-bottom: 1px dashed var(--border-soft);
+  }
+  .logbook-scope .lb-entry-meta .lb-status {
+    order: -1;
+    margin-right: auto;
+    white-space: nowrap;
+  }
+  .logbook-scope .lb-entry-meta small {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .logbook-scope .lb-entry-meta small ~ small::before {
+    content: "·";
+    margin-right: var(--s-2);
+  }
+  .logbook-scope .lb-entry-copy {
+    flex: 1 1 100%;
+    gap: var(--s-1);
+  }
+  .logbook-scope .lb-entry-copy strong {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .logbook-scope .lb-entry-copy > small {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    line-height: 1.45;
+  }
+}
+
+/* Mobile drawer footer: primary action full width on top, the rest share one row. */
+@media (max-width: 767px) {
+  .logbook-scope .lb-drawer-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    padding: var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom, 0px));
+  }
+  .logbook-scope .lb-drawer-foot > .lb-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .logbook-scope .lb-drawer-foot > .lb-btn.lb-primary {
+    flex-basis: 100%;
+    order: -1;
+  }
+}
+
+/* ---------- LogbookPhotoPicker: styled upload area replacing the native file input ---------- */
+.lb-photo-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border: 1.5px dashed color-mix(in srgb, var(--forest) 35%, var(--border));
+  border-radius: var(--r);
+  background: color-mix(in srgb, var(--mint-200) 14%, var(--surface-card));
+  color: var(--text-strong);
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.lb-photo-picker:hover,
+.lb-photo-picker.is-dragging {
+  border-color: var(--forest);
+  background: color-mix(in srgb, var(--mint-200) 32%, var(--surface-card));
+}
+.lb-photo-picker.is-dragging {
+  border-style: solid;
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+.lb-photo-picker:has(.lb-photo-input:focus-visible) {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+.lb-photo-picker.is-disabled {
+  cursor: not-allowed;
+  border-color: var(--border);
+  background: var(--surface-soft);
+  color: var(--text-muted);
+}
+/* Native input stays in the DOM for keyboard + screen readers, but is invisible. */
+.logbook-scope .lb-photo-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.lb-photo-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  color: var(--text-brand);
+  box-shadow: var(--shadow-xs, none);
+}
+.lb-photo-picker.is-disabled .lb-photo-icon {
+  color: var(--text-muted);
+}
+.lb-photo-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.lb-photo-copy strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.logbook-scope .lb-photo-copy small {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.lb-photo-link {
+  color: var(--text-brand);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lb-photo-mobile {
+  display: none;
+}
+@media (hover: none), (max-width: 767px) {
+  .lb-photo-desktop {
+    display: none;
+  }
+  .lb-photo-mobile {
+    display: inline;
+  }
+  .lb-photo-link {
+    text-decoration: none;
+  }
+}
+@media (max-width: 767px) {
+  .lb-photo-picker {
+    padding: var(--s-3);
+  }
+  .lb-photo-icon {
+    flex-basis: 40px;
+    height: 40px;
+  }
+}
+
+/* Attached photo rows under the picker. */
+.logbook-scope .lb-attachment {
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-card);
+  font-size: 13px;
+}
+.logbook-scope .lb-attachment > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.logbook-scope .lb-attachment .lb-icon-btn {
+  border: 0;
+  background: transparent;
+  color: var(--danger);
+}

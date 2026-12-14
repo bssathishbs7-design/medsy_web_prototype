@@ -1,0 +1,32 @@
+.common-success-popup-wrapper {
+  padding: 100px 150px 92px 150px;
+  border-radius: 10px;
+  background: var(--background-color);
+  height: fit-content;
+  outline: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 21px;
+
+  .common-success-popup-inner-text {
+    color: var(--savedDropDownTextColor);
+    text-align: center;
+    font-size: 34px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    width: 514px;
+    text-wrap: wrap;
+    text-align: center;
+    font-size: 34px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+  }
+}

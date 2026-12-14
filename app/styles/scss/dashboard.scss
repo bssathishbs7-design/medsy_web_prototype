@@ -1,0 +1,117 @@
+.dashboard-main-container {
+  padding: 24px;
+  gap: 40px;
+  height: calc(100vh - 86px);
+  overflow-y: auto;
+}
+
+.dashboard-top-cards-container {
+  display: flex;
+  gap: 16px;
+
+  .mcq-cards-container,
+  .test-series-cards-container {
+    display: flex;
+    gap: 16px;
+    width: 50%;
+
+    .left-side-cards-wrapper,
+    .right-side-cards-wrapper {
+      width: 50%;
+    }
+  }
+}
+
+.mastery-score-page {
+  display: flex;
+  gap: 48px !important;
+}
+
+@media (max-width: 390px) {
+  .dashboard-main-container {
+    padding: 16px;
+    gap: 20px;
+    .dashboard-sub-container {
+      flex-direction: column !important;
+    }
+    .contine-learn {
+      width: 100%;
+    }
+    .course-completion-main {
+      width: 100%;
+    }
+    .total-time-spent-main {
+      width: 100%;
+    }
+    .engagement-score-main {
+      width: 100%;
+    }
+    .progression-score-main {
+      width: 100%;
+    }
+    .overall-score-main {
+      width: 100%;
+    }
+    .year-overview-body {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-main-container {
+    padding: 16px;
+    gap: 20px;
+    .dashboard-sub-container {
+      flex-direction: column !important;
+    }
+    .contine-learn {
+      width: 100%;
+    }
+    .course-completion-main {
+      width: 100%;
+    }
+    .total-time-spent-main {
+      width: 100%;
+    }
+    .engagement-score-main {
+      width: 100%;
+    }
+    .progression-score-main {
+      width: 100%;
+    }
+    .overall-score-main {
+      width: 100%;
+    }
+    .year-overview-body {
+      width: 100%;
+    }
+  }
+
+  .dashboard-top-cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    .mcq-cards-container,
+    .test-series-cards-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+
+      .left-side-cards-wrapper,
+      .right-side-cards-wrapper {
+        width: 100%;
+      }
+    }
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 769px) {
+  .dashboard-top-cards-container .mcq-cards-container,
+  .dashboard-top-cards-container .test-series-cards-container {
+    display: flex;
+    gap: 8px;
+  }
+}

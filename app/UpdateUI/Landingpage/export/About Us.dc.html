@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/tokens/themes.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/base.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/components.css">
+  <link rel="stylesheet" href="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/styles.css">
+  <link rel="stylesheet" href="site.css?v=20261202">
+  <style>
+    /* Link colour, inline and first. It is declared properly in site.css, but that
+       is an external stylesheet: until it arrives, every anchor on the page paints
+       at the UA default — and on these pages the loudest anchors are the on-dark
+       hero CTAs, so the flash is #0000EE on deep forest, about 1.4:1. An inline
+       rule in the parent helmet applies at first paint, so there is no window in
+       which a link is unstyled. Kept to the two declarations that cause the flash;
+       site.css still owns hover, focus and every component treatment. */
+    a { color: var(--text-brand); text-decoration: none; }
+    .btn-onDark, [data-band="deep"] a.btn, footer a.btn { color: var(--on-dark-text, #fff); }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/_ds_bundle.js"></script>
+  <style>
+    .ab-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      gap: clamp(28px, 4vw, 64px); align-items: center; }
+    @media (max-width: 979px) { .ab-hero { grid-template-columns: minmax(0, 1fr); } }
+    .ab-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(20px, 3vw, 44px); align-items: center; }
+    @media (max-width: 899px) { .ab-two { grid-template-columns: minmax(0, 1fr); } }
+    .ab-card { background: var(--surface-card); border: 1px solid var(--line-soft); border-radius: var(--r-lg);
+      padding: clamp(20px, 2.4vw, 28px); box-shadow: var(--shadow-md);
+      transition: transform var(--dur-hover) var(--ease-standard), box-shadow var(--dur-hover) var(--ease-standard), border-color var(--dur-hover) var(--ease-standard); }
+    .ab-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--line-mint); }
+    .ab-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-family: var(--f-caps);
+      font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+    .ab-eyebrow::before { content: ''; width: 30px; height: 2px; border-radius: 2px; background: currentColor; opacity: .75; }
+    /* The node graph runs its dash animation only when motion is welcome; the
+       lines are drawn regardless, so the diagram is complete either way. */
+    .ab-edge { stroke-dasharray: 5 7; animation: dashRun 9s linear infinite; }
+    .ab-node { transition: transform var(--dur-hover) var(--ease-standard); transform-origin: center; transform-box: fill-box; }
+    .ab-graph:hover .ab-node { transform: scale(1.09); }
+    .ab-num { font-family: var(--f-display); font-size: clamp(30px, 3.4vw, 40px); font-weight: 850;
+      letter-spacing: -.04em; line-height: 1; -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; background-clip: text; background-image: var(--grad-text); }
+    /* Declared fold steps (the footers' own rule): three pillars balance at
+       3, at 2 + the odd card full-row, or at 1; four principles at 4, 2 or 1.
+       Auto-fit passed both through a ragged 3+1 / 2+1 across the tablet range. */
+    .ab-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 939px) { .ab-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ab-pillars > :last-child { grid-column: 1 / -1; } }
+    @media (max-width: 639px) { .ab-pillars { grid-template-columns: minmax(0, 1fr); }
+      .ab-pillars > :last-child { grid-column: auto; } }
+    .ab-principles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 1239px) { .ab-principles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 619px) { .ab-principles { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</helmet>
+
+<dc-import name="Site Header" current="about" title="About us" description="Why Medsy exists: a learning experience system that reads how medical students reason, not just what they scored. Built in Chennai by Blue Silicon Infotech." cta-label="Request demo" skip-to="#main" hint-size="100%,72px"></dc-import>
+
+<main id="main" style="display:block;">
+
+  <section data-band="deep" style="position:relative;overflow:hidden;background:var(--grad-deep);color:var(--on-dark-text);padding:clamp(52px,7vw,104px) clamp(16px,4vw,64px) clamp(56px,7vw,96px);">
+    <div aria-hidden="true" style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:26px 26px;opacity:.5;pointer-events:none;"></div>
+    <div aria-hidden="true" class="sp-slow" style="position:absolute;top:-260px;left:-180px;width:620px;height:620px;border-radius:50%;border:1px solid rgba(95,232,177,.13);pointer-events:none;"></div>
+    <div style="position:relative;max-width:1180px;margin:0 auto;">
+      <nav aria-label="Breadcrumb" style="margin-bottom:clamp(22px,3vw,34px);">
+        <ol style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:13px;color:var(--on-dark-muted);">
+          <li><a href="/" style="color:var(--on-dark-muted);" target="_top">Home</a></li>
+          <li aria-hidden="true" style="opacity:.5;">&rsaquo;</li>
+          <li aria-current="page" style="color:var(--mint);font-weight:650;">About us</li>
+        </ol>
+      </nav>
+      <div class="ab-hero">
+        <div>
+          <span class="ab-eyebrow" style="color:var(--mint);animation:riseIn var(--dur-entrance) var(--ease-spring) both;">About Medsy</span>
+          <h1 style="margin:16px 0 0;font-family:var(--f-display);font-size:clamp(34px,5.6vw,62px);line-height:1.03;letter-spacing:-.035em;font-weight:850;color:var(--white);text-wrap:pretty;animation:riseIn calc(var(--dur-entrance)*1.2) var(--ease-spring) .08s both;">Medical education was never short of content. It was short of&nbsp;insight.</h1>
+          <p style="margin:20px 0 0;font-size:clamp(16px,2vw,19px);line-height:1.62;color:var(--on-dark-muted);max-width:34em;text-wrap:pretty;animation:riseIn calc(var(--dur-entrance)*1.2) var(--ease-spring) .18s both;">Every college already measures its students. Almost none can say <em style="font-style:normal;color:var(--white);font-weight:650;">how</em> a student reached an answer &mdash; which is the only thing that tells you what to teach next. Medsy was built to close that gap.</p>
+          <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;animation:riseIn calc(var(--dur-entrance)*1.2) var(--ease-spring) .28s both;">
+            <sc-for list="{{ heroChips }}" as="c" hint-placeholder-count="3">
+              <span style="display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:var(--r-pill);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);font-size:13.5px;font-weight:600;color:var(--on-dark-text);white-space:nowrap;">
+                <span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:var(--mint);flex-shrink:0;"></span>{{ c }}
+              </span>
+            </sc-for>
+          </div>
+        </div>
+        <div class="ab-graph" aria-hidden="true" style="position:relative;min-height:clamp(260px,32vw,360px);display:flex;align-items:center;justify-content:center;animation:fadeIn calc(var(--dur-entrance)*1.6) var(--ease-standard) .2s both;">
+          <div class="sp-back" style="position:absolute;width:min(88%,330px);aspect-ratio:1;border-radius:50%;border:1px dashed rgba(95,232,177,.22);"></div>
+          <div style="position:absolute;width:min(64%,238px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(95,232,177,.16);"></div>
+          <svg viewBox="0 0 340 340" style="position:relative;width:min(100%,360px);height:auto;overflow:visible;">
+            <g stroke="rgba(95,232,177,.42)" stroke-width="1.4" fill="none">
+              <path class="ab-edge" d="M170 170 L 76 96"></path>
+              <path class="ab-edge" d="M170 170 L 268 108" style="animation-delay:-2s"></path>
+              <path class="ab-edge" d="M170 170 L 60 214" style="animation-delay:-4s"></path>
+              <path class="ab-edge" d="M170 170 L 252 250" style="animation-delay:-6s"></path>
+              <path class="ab-edge" d="M170 170 L 158 292" style="animation-delay:-1s"></path>
+              <path d="M76 96 L 268 108" stroke="rgba(95,232,177,.16)"></path>
+              <path d="M60 214 L 158 292" stroke="rgba(95,232,177,.16)"></path>
+              <path d="M252 250 L 268 108" stroke="rgba(95,232,177,.16)"></path>
+            </g>
+            <g>
+              <circle class="ab-node" cx="76" cy="96" r="9" fill="var(--mint)" opacity=".9"></circle>
+              <circle class="ab-node" cx="268" cy="108" r="7" fill="var(--mint)" opacity=".72"></circle>
+              <circle class="ab-node" cx="60" cy="214" r="6" fill="var(--white)" opacity=".55"></circle>
+              <circle class="ab-node" cx="252" cy="250" r="8" fill="var(--mint)" opacity=".8"></circle>
+              <circle class="ab-node" cx="158" cy="292" r="6" fill="var(--white)" opacity=".5"></circle>
+            </g>
+          </svg>
+          <span class="bob plinth-d" style="position:absolute;width:clamp(76px,9vw,96px);height:clamp(76px,9vw,96px);border-radius:28px;display:flex;align-items:center;justify-content:center;">
+            <img src="_ds/medsy-design-system-0007106b-6564-4bb8-84de-662d15293de7/assets/medsy-icon-white.svg" alt="" style="width:52%;height:auto;display:block;">
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:clamp(52px,6.5vw,92px) clamp(16px,4vw,64px);background:var(--surface);">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="max-width:44em;margin-bottom:clamp(30px,4vw,48px);" data-rv="">
+        <span class="ab-eyebrow" style="color:var(--text-brand);">Why we exist</span>
+        <h2 style="margin:15px 0 0;font-family:var(--f-display);font-size:clamp(26px,3.6vw,42px);line-height:1.1;letter-spacing:-.032em;font-weight:800;color:var(--text-strong);text-wrap:pretty;">A mark tells you where a student landed. It never tells you how they got there.</h2>
+        <p style="margin:16px 0 0;font-size:clamp(15px,1.9vw,17.5px);line-height:1.65;color:var(--text-muted);text-wrap:pretty;">Two students score 68. One reasoned through every question and made two careless slips. The other memorised enough to guess well. The transcript records them as identical &mdash; and the teaching that follows treats them as identical too.</p>
+      </div>
+      <div class="ab-two">
+        <div class="ab-card" data-rv="l" style="background:var(--surface-mist);box-shadow:none;">
+          <div style="font-family:var(--f-caps);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--text-faint);margin-bottom:20px;">What a score says</div>
+          <div class="figs" style="font-family:var(--f-display);font-size:clamp(52px,7vw,76px);font-weight:850;letter-spacing:-.05em;line-height:.9;color:var(--ink-faint);">68<span style="font-size:.44em;letter-spacing:0;">%</span></div>
+          <div aria-hidden="true" style="margin-top:22px;height:12px;border-radius:var(--r-pill);background:rgba(51,51,51,.1);overflow:hidden;">
+            <div style="height:100%;width:68%;border-radius:var(--r-pill);background:var(--ink-faint);opacity:.55;"></div>
+          </div>
+          <p style="margin:20px 0 0;font-size:14.5px;line-height:1.6;color:var(--text-muted);">One number, standing in for nineteen subjects, five cognitive levels and every skill in between.</p>
+        </div>
+        <div class="ab-card" data-rv="r" style="background:var(--forest);border-color:rgba(255,255,255,.16);color:var(--on-brand);box-shadow:var(--shadow-mint);position:relative;overflow:hidden;">
+          <div aria-hidden="true" class="sp-slow" style="position:absolute;top:-90px;right:-90px;width:250px;height:250px;border-radius:50%;border:1px dashed rgba(255,255,255,.16);"></div>
+          <div style="position:relative;font-family:var(--f-caps);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--mint-400);margin-bottom:20px;">What a map says</div>
+          <div style="position:relative;display:flex;flex-direction:column;gap:11px;">
+            <sc-for list="{{ mapRows }}" as="m" hint-placeholder-count="5">
+              <div>
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px;">
+                  <span style="font-size:13.5px;font-weight:650;color:var(--on-dark-text);">{{ m.label }}</span>
+                  <span class="figs" style="font-size:13px;font-weight:800;color:var(--mint-400);">{{ m.pct }}</span>
+                </div>
+                <div style="height:7px;border-radius:var(--r-pill);background:rgba(255,255,255,.18);overflow:hidden;">
+                  <div style="height:100%;border-radius:var(--r-pill);background:var(--white);width:{{ m.w }}"></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <p style="position:relative;margin:20px 0 0;font-size:14.5px;line-height:1.6;color:var(--on-dark-muted);">The same attempt, read across Bloom&rsquo;s ladder &mdash; where reasoning holds, and where it stops.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:clamp(52px,6.5vw,92px) clamp(16px,4vw,64px);background:var(--surface-soft);">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="max-width:42em;margin-bottom:clamp(28px,3.6vw,44px);" data-rv="">
+        <span class="ab-eyebrow" style="color:var(--text-brand);">What we built</span>
+        <h2 style="margin:15px 0 0;font-family:var(--f-display);font-size:clamp(26px,3.6vw,42px);line-height:1.1;letter-spacing:-.032em;font-weight:800;color:var(--text-strong);text-wrap:pretty;">Not a learning management system. A learning <em style="font-style:normal;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-image:var(--grad-text);">experience</em> system.</h2>
+        <p style="margin:16px 0 0;font-size:clamp(15px,1.9vw,17.5px);line-height:1.65;color:var(--text-muted);text-wrap:pretty;">An LMS stores and delivers. It counts what was completed. Medsy is built the other way round &mdash; it reads what happened, and reshapes what comes next.</p>
+      </div>
+      <div data-rv-stagger="" class="ab-pillars" style="display:grid;gap:clamp(14px,1.8vw,20px);">
+        <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="3">
+          <div class="ab-card" data-lift="true" style="display:flex;flex-direction:column;gap:14px;">
+            <span class="plinth" style="width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <x-import component-from-global-scope="VerdantDesignSystem_000710.Icon" name="{{ p.icon }}" size="{{ 24 }}" hint-size="24px,24px"></x-import>
+            </span>
+            <div>
+              <div style="font-family:var(--f-display);font-size:19px;font-weight:750;letter-spacing:-.02em;color:var(--text-strong);margin-bottom:8px;">{{ p.title }}</div>
+              <p style="margin:0;font-size:14.5px;line-height:1.62;color:var(--text-muted);text-wrap:pretty;">{{ p.body }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:clamp(52px,6.5vw,92px) clamp(16px,4vw,64px);background:var(--surface);">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="max-width:40em;margin-bottom:clamp(28px,3.6vw,44px);" data-rv="">
+        <span class="ab-eyebrow" style="color:var(--text-brand);">How we think</span>
+        <h2 style="margin:15px 0 0;font-family:var(--f-display);font-size:clamp(26px,3.6vw,42px);line-height:1.1;letter-spacing:-.032em;font-weight:800;color:var(--text-strong);text-wrap:pretty;">Four commitments we design against.</h2>
+      </div>
+      <div data-rv-stagger="" class="ab-principles" style="display:grid;gap:clamp(16px,2vw,26px);">
+        <sc-for list="{{ principles }}" as="p" hint-placeholder-count="4">
+          <div style="padding-top:20px;border-top:2px solid var(--line);">
+            <div class="ab-num">{{ p.n }}</div>
+            <div style="margin-top:14px;font-family:var(--f-display);font-size:18px;font-weight:750;letter-spacing:-.018em;color:var(--text-strong);">{{ p.title }}</div>
+            <p style="margin:8px 0 0;font-size:14.5px;line-height:1.62;color:var(--text-muted);text-wrap:pretty;">{{ p.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:clamp(52px,6.5vw,92px) clamp(16px,4vw,64px);background:var(--surface-mist);">
+    <div style="max-width:1180px;margin:0 auto;" class="ab-two">
+      <div data-rv="l">
+        <span class="ab-eyebrow" style="color:var(--text-brand);">The company</span>
+        <h2 style="margin:15px 0 0;font-family:var(--f-display);font-size:clamp(24px,3.2vw,36px);line-height:1.12;letter-spacing:-.03em;font-weight:800;color:var(--text-strong);text-wrap:pretty;">Medsy is built and operated by Blue Silicon Infotech Private Limited.</h2>
+        <p style="margin:16px 0 0;font-size:clamp(15px,1.9vw,17px);line-height:1.65;color:var(--text-muted);max-width:34em;text-wrap:pretty;">An engineering company based in Chennai, India. Medsy is our medical education platform &mdash; the product this site describes.</p>
+        <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:11px;">
+          <x-import component-from-global-scope="VerdantDesignSystem_000710.Button" variant="outline" size="md" href="https://www.bluesiliconinfotech.com/" hint-size="auto,44px">Blue Silicon Infotech</x-import>
+          <x-import component-from-global-scope="VerdantDesignSystem_000710.Button" variant="ghost" size="md" href="mailto:info@medsy.ai" hint-size="auto,44px">info@medsy.ai</x-import>
+        </div>
+      </div>
+      <div class="ab-card" data-rv="r" style="background:var(--surface-card);">
+        <div style="display:flex;flex-direction:column;gap:0;">
+          <sc-for list="{{ companyRows }}" as="c" hint-placeholder-count="4">
+            <div style="display:flex;flex-wrap:wrap;gap:6px 18px;padding:15px 0;border-top:1px solid var(--line-soft);">
+              <span style="flex:0 0 128px;font-family:var(--f-caps);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--text-faint);padding-top:2px;">{{ c.label }}</span>
+              <span style="flex:1 1 190px;min-width:0;font-size:14.5px;line-height:1.6;color:var(--text-body);">{{ c.value }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-band="deep" style="position:relative;overflow:hidden;background:var(--grad-deep);color:var(--on-dark-text);padding:clamp(52px,6.5vw,92px) clamp(16px,4vw,64px);">
+    <div aria-hidden="true" class="sp-slow" style="position:absolute;bottom:-280px;right:-160px;width:600px;height:600px;border-radius:50%;border:1px dashed rgba(95,232,177,.14);pointer-events:none;"></div>
+    <div style="position:relative;max-width:1180px;margin:0 auto;text-align:center;" data-rv="s">
+      <h2 style="margin:0;font-family:var(--f-display);font-size:clamp(28px,4.2vw,48px);line-height:1.06;letter-spacing:-.034em;font-weight:850;color:var(--white);max-width:18em;margin-inline:auto;text-wrap:pretty;">See what the platform actually reads.</h2>
+      <p style="margin:16px auto 0;font-size:clamp(15px,1.9vw,17.5px);line-height:1.62;color:var(--on-dark-muted);max-width:34em;text-wrap:pretty;">Answer one question on the main site and watch the four tags Medsy records about how you thought.</p>
+      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:11px;justify-content:center;">
+        <x-import component-from-global-scope="VerdantDesignSystem_000710.Button" variant="secondary" size="lg" href="/" hint-size="auto,52px" target="_top">See how it thinks</x-import>
+        <a class="btn btn-lg btn-onDark" href="/our-team" target="_top">Meet the team</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<dc-import name="Site Footer" current="about" hint-size="100%,420px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      heroChips: ['19 MBBS subjects', 'NMC CBME aligned', 'Built in Chennai'],
+      /* Deliberately the SAME five values the main site's cognitive-domain
+         station reports (86/74/61/49/37), so the two pages can never quote
+         different mastery for the same level — the last two had drifted. */
+      mapRows: [
+        { label: 'Remember', pct: '86%', w: '86%' },
+        { label: 'Understand', pct: '74%', w: '74%' },
+        { label: 'Apply', pct: '61%', w: '61%' },
+        { label: 'Analyse', pct: '49%', w: '49%' },
+        { label: 'Evaluate', pct: '37%', w: '37%' }
+      ],
+      pillars: [
+        { icon: 'book-open', title: 'Content that adapts', body: 'NMC CBME-mapped modules that reshape around the gaps a student actually has \u2014 not a fixed syllabus playing back at everyone.' },
+        { icon: 'brain', title: 'Assessment that reasons', body: 'Ten question formats, from recall drills to bedside decisions, with every item tagged on four cognitive axes.' },
+        { icon: 'shield-check', title: 'Evidence that files', body: 'Accreditation-ready reporting generated from the same data students learn on \u2014 no parallel record-keeping.' }
+      ],
+      principles: [
+        { n: '01', title: 'Cognition over completion', body: 'Progress is measured by how a student reasons, never by how many modules they ticked off.' },
+        { n: '02', title: 'Aligned, not adjacent', body: 'CBME mapping is the spine of the content, not a compliance layer bolted on at the end.' },
+        { n: '03', title: 'Faculty are the authors', body: 'AI drafts blueprints and papers in minutes. A teacher approves every one of them before it reaches a student.' },
+        { n: '04', title: 'Evidence a Dean can file', body: 'If a report cannot go into an inspection folder as it stands, it is not finished.' }
+      ],
+      companyRows: [
+        { label: 'Legal entity', value: 'Blue Silicon Infotech Private Limited' },
+        { label: 'Product', value: 'Medsy \u2014 medsy.ai' },
+        { label: 'Registered office', value: 'No. 8/11, 3rd Floor, Platinum Tower-1, Old Trunk Road, Pallavaram, Chennai \u2013 600 043, India' },
+        { label: 'Contact', value: 'info@medsy.ai \u00b7 +91 996 200 1111' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+.page-content-list-container {
+  width: 49.6%;
+  align-items: center;
+  justify-content: center;
+  height: 374px;
+
+  .page-content-select-text {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.25px;
+    text-align: left;
+    color: var(--blackTextColor);
+  }
+
+  .page-content-card-wrapper {
+    height: 354px;
+    padding: 16px;
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    background-color: var(--analyticsCalenderSelectedTextColor);
+
+    .page-content-data {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 20px;
+
+      .single-page-content-card {
+        padding: 8px 12px;
+        display: flex;
+        justify-content: space-between;
+        background-color: var(--yearCardIconBackgroundColor);
+        border-radius: 8px;
+
+        .page-content-name {
+          font-weight: 400;
+        }
+
+        .page-content-count {
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .page-content-list-container {
+    width: 100%;
+  }
+}

@@ -1,0 +1,457 @@
+.analytics-result-page {
+  height: calc(100vh - 106px);
+  overflow: auto;
+
+  .info-text-wrapper {
+    padding: 10px;
+    background: var(--background-color);
+    border-radius: 8px;
+    border: 1px solid var(--coursePageBorder);
+    margin: 8px 16px;
+
+    .backBtn {
+      padding: 5px 27px 5px 15px;
+      border-radius: 3px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      background-color: var(--back-to-screen-icon-color);
+      color: var(--secondary-background);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .type-total-mark {
+      padding: 7px 23px;
+      border: 1px solid var(--total-mark-box-border);
+      background: var(--total-mark-box-bg);
+      color: var(--secondaryBorderColor);
+      .stat-label {
+        color: var(--secondaryTextColor);
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+      }
+      .stat-value {
+        color: var(--secondaryBorderColor);
+      }
+    }
+
+    .backArrow {
+      width: 24px;
+      height: 24px;
+    }
+    .assessment-header-status-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .assessment-header-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      .evaluation-status-section {
+        padding: 6px 16px;
+        white-space: nowrap;
+        background: var(--assessment-btn-color);
+        padding: 7px 17px;
+        color: var(--header-text);
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: normal;
+        margin: unset;
+        border-radius: 3px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .in-progress-status {
+          background: var(--evaluation-progress-bg) !important;
+          color: var(--evaluation-progress-color) !important;
+        }
+
+        .evaluation-completed-text {
+          color: var(--evaluation-status-completed-color);
+          font-size: 10px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: normal;
+          padding: 5px 19px;
+          border-radius: 5px;
+          background: var(--evaluation-status-completed-bg);
+        }
+      }
+    }
+
+    .assessment-name {
+      color: var(--evaluation-header-text-color);
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+      text-transform: uppercase;
+      border: 1px solid var(--no-of-question-card-border);
+      background: var(--student-data-bg-color);
+      text-align: center;
+      padding: 7.5px;
+      width: 100%;
+      border-radius: 3px;
+    }
+
+    .btn-edit-assessments {
+      display: flex;
+      width: 176px;
+      height: 31px;
+      padding: 8px 12px;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      border-radius: 5px;
+      border: 1px solid var(--header-edit-assessment-border);
+      background: var(--header-edit-assessment-bg);
+
+      span {
+        color: var(--secondary-bule-color);
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 16px;
+      }
+
+      .icon {
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+
+    .student-assessment-status {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 11px;
+
+      .student-name-label {
+        min-width: 314px;
+      }
+
+      .student-id-label {
+        min-width: 173px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .total-questions-label {
+        min-width: 232px;
+      }
+
+      .mcq-label {
+        min-width: 126px;
+      }
+
+      .descriptive-label {
+        min-width: 111px;
+      }
+
+      .stat-item {
+        border-radius: 3px;
+        border: 1px solid var(--total-mark-box-border);
+        background: var(--no-of-question-card-bg);
+        padding: 7.5px 21px;
+        text-align: start;
+
+        .stat-label {
+          color: var(--secondaryTextColor);
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: normal;
+        }
+
+        .stat-value {
+          color: var(--secondaryBorderColor);
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: normal;
+        }
+
+        .present-text {
+          color: var(--navbar-text-active);
+        }
+        .absent-text {
+          color: var(--wrong-selected-icon-bg);
+        }
+      }
+    }
+
+    .assessment-stats {
+      display: grid;
+      grid-template-columns: 19.5% auto 11.5% 11.8% 8.6% 11.5% auto;
+      gap: 7px;
+      width: 100%;
+
+      .totalstudent-label {
+        padding: 7px 22px;
+        background: #e5f0ff;
+        color: var(--secondary-bule-color);
+        width: auto;
+        overflow: auto;
+        text-overflow: ellipsis;
+      }
+
+      .type-label {
+        padding: 7px 23px;
+        color: var(--type-label-color);
+        background: var(--type-label-bg);
+      }
+
+      .duration-label {
+        padding: 7px 17.5px;
+        color: var(--duration-label-color);
+        background: var(--duration-label-bg);
+      }
+
+      .total-mark-label {
+        padding: 7px 17.5px;
+        color: var(--navbar-text-active);
+        background: var(--total-mark-label-bg);
+      }
+
+      .mcq-label {
+        padding: 7px 23px;
+        color: var(--table-assigned-bg);
+        background: var(--mcq-label-bg);
+      }
+
+      .descriptive-label {
+        padding: 7px 40px;
+        color: var(--secondary-bule-color);
+        background: var(--descriptive-label-bg);
+      }
+
+      .total-question-label {
+        padding: 7px 24px;
+        color: var(--total-mark-label-color);
+        background: var(--totable-mark-label-bg);
+      }
+    }
+
+    .stat-item {
+      text-align: center;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: normal;
+      border-radius: 3px;
+      white-space: nowrap;
+      height: fit-content;
+    }
+  }
+
+  .summary-section {
+    padding: 16px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--table-secondary-bg);
+    background: var(--background-color);
+    display: flex;
+    gap: 14px;
+    margin: 0 16px;
+
+    .summary-left-section {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      width: 274px;
+
+      .summary-text {
+        color: var(--table-header-bg);
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: normal;
+        text-transform: capitalize;
+        text-align: start;
+      }
+
+      .summary-score-section {
+        border-radius: 8px;
+        border: 1px solid var(--summary-card-border);
+        background: var(--summary-card-bg);
+        display: flex;
+        padding: 18px 17px 18px 29px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 10px;
+
+        .total-avg-text {
+          color: var(--blackTextColor);
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: 21px;
+          text-transform: capitalize;
+          white-space: nowrap;
+          min-width: 228px;
+          text-align: start;
+        }
+
+        .summary-score-text {
+          color: var(--secondaryBorderColor);
+          font-size: 34px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: normal;
+          text-transform: capitalize;
+        }
+      }
+    }
+
+    .summary-right-section {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 10px;
+      flex: 1;
+      max-height: 155px;
+      overflow: auto;
+
+      .summary-data-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        row-gap: 13px;
+        column-gap: 10px;
+        height: auto;
+        align-self: start;
+        width: 100%;
+      }
+
+      .single-summary-data {
+        display: flex;
+        flex-direction: row;
+        border-radius: 5px;
+        border: 1px solid var(--summary-card-border);
+        background: var(--summary-card-bg);
+        padding: 10px 22px;
+        height: fit-content;
+        width: 45%;
+        gap: 5px;
+
+        .summary-text {
+          color: var(--table-secondary-text);
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: normal;
+          text-transform: capitalize;
+        }
+
+        .summary-score {
+          color: var(--table-header-bg);
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 700;
+          line-height: normal;
+          text-transform: capitalize;
+        }
+      }
+    }
+  }
+
+  .analytics-mastry-score {
+    margin: 7px 16px 0 16px;
+    display: flex;
+    gap: 13px;
+
+    .analytics-mastry-left-section {
+      width: 60%;
+    }
+
+    .analytics-mastry-right-section {
+      width: 36.5%;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .overall-score-main {
+      height: unset;
+      position: relative;
+      width: 100%;
+
+      .overall-score-header {
+        position: absolute;
+        top: 10px;
+      }
+
+      .overall-score-body {
+        width: 56%;
+        height: 357px !important;
+        margin-top: 30px;
+
+        .overall-score-body-bottom .doughnut-chart {
+          height: 330px !important;
+        }
+      }
+
+      .overall-score-cards {
+        display: flex;
+        flex-direction: column;
+        padding-top: unset;
+        gap: 5px;
+        width: 40%;
+
+        .single-mastery-card {
+          padding: 15px 19px;
+          height: fit-content;
+          width: -webkit-fill-available !important;
+
+          .single-mastery-card-value {
+            line-height: 26px;
+          }
+        }
+      }
+    }
+  }
+
+  .cognitive-function-tag-chart {
+    display: flex;
+    gap: 16px;
+    margin: 15px 16px;
+    max-height: 402px;
+    min-height: 402px;
+
+    .cognitive-chart-wrapper {
+      width: 50%;
+      border-radius: 8px;
+      border: 1px solid var(--table-secondary-bg);
+      background: var(--secondary-background);
+    }
+
+    .function-tag-chart-wrapper {
+      width: 50%;
+      border-radius: 8px;
+      border: 1px solid var(--table-secondary-bg);
+      background: var(--secondary-background);
+    }
+  }
+
+  .skill-focus-chart-container {
+    margin: 7px 16px 0 16px;
+    display: flex;
+    border-radius: 8px;
+    border: 1px solid var(--table-secondary-bg);
+    background: var(--secondary-background);
+  }
+
+  .analytics-page-created-question {
+    padding: 34px 16px 0px 16px;
+  }
+}

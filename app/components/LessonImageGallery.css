@@ -1,0 +1,75 @@
+.lesson-image-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.lesson-image-preview {
+  position: relative;
+  min-width: 0;
+  height: min(40vh, 360px);
+  height: min(40dvh, 360px);
+  overflow: hidden;
+  border: 1px solid var(--primaryBorderColor);
+  border-radius: 8px;
+  background: var(--commonContainerBackground);
+}
+
+.lesson-image-preview > img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+
+.lesson-image-preview.is-loaded > img {
+  opacity: 1;
+}
+
+.lesson-image-preview-skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--secondaryBackgroundColor) 25%, var(--commonContainerBackground) 50%, var(--secondaryBackgroundColor) 75%);
+  background-size: 200% 100%;
+  animation: lesson-image-loading 1.25s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes lesson-image-loading {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-image-preview-skeleton { animation: none; }
+}
+
+.lesson-image-expand {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border: 1px solid var(--primaryBorderColor);
+  border-radius: 6px;
+  color: var(--primaryTextColor);
+  background: var(--commonContainerBackground);
+  cursor: pointer;
+}
+
+.lesson-image-preview:not(.is-loaded) .lesson-image-expand {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lesson-image-expand:focus-visible {
+  outline: 2px solid var(--primaryTextColor);
+  outline-offset: -3px;
+}

@@ -1,0 +1,58 @@
+.function-tags-container {
+  max-width: 620px;
+  margin: 17px 24px;
+  height: 402px;
+}
+
+.chart-title {
+  color: var(--table-header-bg);
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  text-align: start;
+  margin: unset;
+  padding-bottom: 17px;
+}
+
+.chart-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  height: 80%;
+  min-height: 80%;
+}
+
+.chart-wrapper {
+  width: 280px;
+  height: 280px;
+  position: relative;
+}
+
+.custom-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.legend-text {
+  color: rgba(0, 0, 0, 0.7);
+  font-family: Inter;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}

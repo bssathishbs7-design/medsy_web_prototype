@@ -1,0 +1,78 @@
+.notes-card {
+  padding: 16px;
+  border: 1px solid var(--collapseBorderColor);
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: var(--commonContainerBackground);
+  box-shadow: 0px 7px 14px 0px var(--cardShadow1),
+    0px 26px 26px 0px var(--cardShadow2), 0px 59px 35px 0px var(--cardShadow3),
+    0px 104px 42px 0px var(--cardShadow4), 0px 163px 46px 0px var(--cardShadow5);
+
+  .title-div {
+    p {
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 21px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      color: var(--cardTitleColor);
+      text-align: left;
+      text-underline-position: from-font;
+      text-decoration-skip-ink: none;
+    }
+    .notes-title-menu {
+      img {
+        width: 16px;
+        height: 16px;
+      }
+      cursor: pointer;
+    }
+  }
+  .notes-content {
+    p {
+      font-weight: 400;
+      font-size: 14px;
+      color: var(--cardTitleColor);
+      line-height: 21px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      text-align: left;
+      text-underline-position: from-font;
+      text-decoration-skip-ink: none;
+    }
+  }
+  .notes-content-list {
+    p {
+      font-weight: 400;
+      font-size: 14px;
+      color: var(--cardTitleColor);
+      line-height: 21px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      text-align: left;
+      text-underline-position: from-font;
+      text-decoration-skip-ink: none;
+    }
+  }
+  .notes-date {
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
+    color: var(--secondaryTextColor);
+  }
+}
+
+.MuiTooltip-tooltip {
+  max-height: 200px;
+  overflow: auto;
+}

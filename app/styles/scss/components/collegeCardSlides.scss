@@ -1,0 +1,118 @@
+.mou-header {
+  text-align: center;
+  margin-bottom: 60px;
+  width: fit-content;
+
+  h3 {
+    text-align: center;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 75px;
+    color: var(--headerNormalTabColor);
+
+    .mou-title {
+      color: var(--light-green-text);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 75px;
+      position: relative;
+
+      .mou-underline-image {
+        position: absolute;
+        left: 0;
+        top: 48px;
+      }
+    }
+  }
+
+  .mou-scroll {
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .mou-partners {
+    display: flex;
+    gap: 20px;
+    margin-top: 40px;
+    flex-wrap: nowrap;
+    max-width: 984px;
+    will-change: transform;
+    transition: none;
+    animation: none;
+
+    .partner-card {
+      padding: 11px 15px 11px 11px;
+      min-width: 309px;
+      max-width: 32%;
+      min-height: 77px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border-radius: 15px;
+      border: 1px solid var(--card-secondary-bg);
+      background: var(--card-secondary-bg);
+
+      img {
+        width: 73px;
+        height: 73px;
+        object-fit: contain;
+      }
+
+      p {
+        color: var(--primaryGreenBtnColor);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 19px;
+        max-width: 199px;
+        text-align: start;
+        word-break: break-word;
+      }
+    }
+  }
+
+  .partner-card {
+    flex: 0 0 calc(100% / 3);
+  }
+}
+
+@media (max-width: 768px) {
+  .mou-header {
+    width: 100%;
+
+    .mou-underline-image {
+      top: 35px !important;
+    }
+
+    h3 {
+      font-size: 30px;
+      color: #333;
+
+      .mou-title {
+        color: #00c274;
+        font-size: 30px;
+      }
+    }
+
+    .mou-scroll {
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    .mou-partners {
+      margin-top: 25px !important;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      padding: 0 17px;
+      width: max-content;
+      transition: none;
+      animation: none;
+
+      .partner-card {
+        min-width: 316px;
+        max-width: 316px;
+        flex: none !important;
+      }
+    }
+  }
+}

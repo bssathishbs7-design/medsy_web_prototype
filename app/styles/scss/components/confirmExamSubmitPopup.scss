@@ -1,0 +1,87 @@
+.confirm-exam-submit-model {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  .confirm-exam-submit {
+    height: max-content;
+    width: 370px;
+    border-radius: 14px;
+    background: var(--commonContainerBackground);
+    border: 1px solid var(--primaryBorderColor);
+    .cancel-btn {
+      align-items: center;
+      padding: 10px 15px;
+      justify-content: flex-end;
+    }
+    p {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 18px 12px 12px 12px;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 22px;
+      letter-spacing: 0.5px;
+      color: var(--cardTitleColor);
+      background: var(--commonContainerBackground);
+    }
+    .confirm-btn {
+      padding: 28px 24px 24px 24px;
+      width: 100%;
+      display: flex;
+      gap: 16px;
+      .cancel-btn {
+        width: 50%;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0.2px;
+        padding: 10px 0px;
+        color: var(--cardTitleColor);
+        background: var(--commonContainerBackground);
+        border: 1px solid var(--primaryBorderColor);
+        border-radius: 8px;
+        justify-content: center;
+        &:hover {
+          background: var(--primaryBorderColor);
+          color: var(--primaryButtonTextColor);
+        }
+      }
+      .submit-btn {
+        width: 50%;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0.2px;
+        padding: 10px 0px;
+        color: var(--primaryButtonTextColor);
+        background-color: var(--commonContainerBackground);
+        border: none;
+        border-radius: 8px;
+        justify-content: center;
+        border: 1px solid var(--primaryBorderColor);
+        &:hover {
+          background-color: var(--primaryButtonTextColor);
+          color: var(--commonContainerBackground);
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 500px) {
+    .confirm-exam-submit {
+      width: 90vw !important;
+    }
+  }
+}
+
+.confirm-exam-submit-model.subject-submit-dialog .confirm-exam-submit { box-sizing: border-box; position: relative; width: min(460px, calc(100vw - 32px)); padding: 28px; gap: 12px; border-radius: 20px; }
+.subject-submit-dialog .confirm-exam-submit > .cancel-btn { position: absolute; top: 12px; right: 12px; padding: 6px; }
+.subject-submit-dialog .subject-dialog-eyebrow { margin-top: 8px; color: var(--primaryButtonTextColor); font-size: 11px; font-weight: 700; letter-spacing: 1.3px; }
+.subject-submit-dialog .confirm-exam-submit > p { justify-content: flex-start; padding: 0; margin: 0; font-size: 24px; line-height: 1.3; letter-spacing: 0; }
+.subject-submit-dialog .subject-dialog-description { color: var(--secondaryTextColor); font-size: 14px; line-height: 1.7; }
+.subject-submit-dialog .confirm-exam-submit .confirm-btn { box-sizing: border-box; padding: 16px 0 0; gap: 10px; }
+.subject-submit-dialog .confirm-exam-submit .confirm-btn button { min-height: 44px; }
+.subject-submit-dialog .confirm-exam-submit .confirm-btn .submit-btn { background: var(--primaryButtonTextColor); color: var(--primaryBackgroundColor); }

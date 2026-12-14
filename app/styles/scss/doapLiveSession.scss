@@ -1,0 +1,418 @@
+/* Live exam session — white card header with shadow; question area is tan below */
+.doap-live-session-header {
+  width: 95%;
+  background: #fff;
+  border-radius: 25px;
+  padding: 10px 16px 10px;
+  border: 1px solid #e8eaed;
+  margin-inline: auto;
+  box-shadow:
+    0 4px 20px rgba(15, 23, 42, 0.07),
+    0 1px 2px rgba(15, 23, 42, 0.05);
+  margin-top: 10px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+/* Left: title + copy. Right: LIVE MONITORING + 2×2 student grid (reduces header height) */
+.doap-live-session-header__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 38%);
+  gap: 10px 16px;
+  align-items: start;
+}
+
+.doap-live-session-header__left {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.doap-live-session-header__right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.doap-live-session-header__right-head {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.doap-live-session-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #166534;
+  background: #d1fae5;
+  border: 1px solid rgba(22, 101, 52, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.doap-live-session-title {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: #1a1d1c;
+  line-height: 1.2;
+  max-width: 100%;
+}
+
+.doap-live-session-desc {
+  margin: 0 0 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #5c6368;
+  max-width: 100%;
+}
+
+.doap-live-type-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.doap-live-type-chip--interpretation {
+  background: #fff1e5;
+  color: #c2410c;
+  border: 1px solid #ffedd5;
+}
+
+.doap-live-type-chip__ic {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.doap-live-type-chip--image {
+  background: #ede9fe;
+  color: #5b21b6;
+  border: 1px solid #ddd6fe;
+}
+
+.doap-live-type-chip--osce,
+.doap-live-type-chip--osce-activity {
+  background: #f3e8ff;
+  color: #7c3aed;
+  border: 1px solid #e9d5ff;
+}
+
+.doap-live-type-chip--ospe,
+.doap-live-type-chip--ospe-activity {
+  background: #e0f7f7;
+  color: #0d9488;
+  border: 1px solid #ccfbf1;
+}
+
+.doap-live-monitoring-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #166534;
+  background: #d1fae5;
+  border: 1px solid rgba(22, 101, 52, 0.18);
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.doap-live-monitoring-pill__live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff3b30;
+  box-shadow: 0 0 0 2px rgba(255, 59, 48, 0.35);
+}
+
+.doap-live-session-header__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 0;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .doap-live-session-header__columns {
+    grid-template-columns: 1fr;
+  }
+
+  .doap-live-session-header__right-head {
+    justify-content: flex-start;
+  }
+}
+
+.doap-live-mini-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px 10px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.doap-live-mini-card__ic {
+  display: inline-flex;
+  color: #64748b;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.doap-live-mini-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.doap-live-mini-card__label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.doap-live-mini-card__value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.doap-live-rules-link {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #157347;
+  background: transparent;
+  border: 1px solid rgba(21, 115, 71, 0.35);
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.doap-live-rules-link:hover {
+  background: rgba(21, 115, 71, 0.08);
+  border-color: #157347;
+}
+
+/* Main question area — warm tan (mock ~#F7F3ED), visually distinct from header */
+.doap-activity-detail .doap-detail-body {
+  background: #f7f3ed;
+  border-radius: 25px;
+  margin-top: 20px;
+  width: 75%;
+  margin-inline: auto;
+  border: 1px solid rgba(190, 175, 150, 0.35);
+  padding: 18px 18px 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.doap-activity-detail .doap-detail-question-card {
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+.doap-activity-detail .doap-answer-input {
+  border-radius: 16px;
+  border: 1px solid #d1d5db;
+  min-height: 160px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.doap-activity-detail .doap-detail-footer {
+  border-top: 1px solid #e8ebe9;
+  padding-top: 12px;
+  margin-top: 8px;
+}
+
+.doap-activity-detail .submit-button,
+.doap-activity-detail .prev-button {
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-weight: 700;
+}
+
+.doap-activity-detail .submit-button {
+  background: #157347 !important;
+  border-color: #157347 !important;
+  color: #fff !important;
+}
+
+/* Live question domain / marks tag strip */
+.doap-live-q-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.doap-live-q-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+}
+
+.doap-live-q-tag__abbr {
+  opacity: 0.85;
+  font-weight: 800;
+}
+
+.doap-live-q-tag__val {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.doap-live-q-tag--cog {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+.doap-live-q-tag--aff {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #bae6fd;
+}
+
+.doap-live-q-tag--psy {
+  background: #ede9fe;
+  color: #6d28d9;
+  border-color: #ddd6fe;
+}
+
+.doap-live-q-tag--crit {
+  background: #ffedd5;
+  color: #c2410c;
+  border-color: #fdba74;
+}
+
+.doap-live-q-tag--crit .doap-live-q-tag__crit-label {
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.doap-live-q-tag--crit .doap-live-q-tag__val {
+  margin-left: 2px;
+}
+
+.doap-live-q-tag__warn-ic {
+  flex-shrink: 0;
+}
+
+.doap-live-q-tag--marks {
+  background: #f3f4f6;
+  color: #4b5563;
+  border-color: #e5e7eb;
+  gap: 6px;
+}
+
+.doap-live-q-tag__marks-num {
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.doap-live-q-tag__marks-lbl {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.9;
+}
+
+.doap-live-q-instruction {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.45;
+}
+
+.doap-live-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.doap-live-progress {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.doap-live-footer-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.doap-activity-detail .doap-live-footer-btns .prev-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f3f4f6 !important;
+  color: #374151 !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+}
+
+.doap-activity-detail .doap-live-footer-btns .submit-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 12px !important;
+}
+
+/* Single question flow: scroll only the middle panel; footer stays visible */
+.doap-interpretation-activity .doap-live-session-shell,
+.doap-image-activity .doap-live-session-shell {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
+}
+
+.doap-interpretation-activity .doap-live-session-shell>.doap-detail-body,
+.doap-image-activity .doap-live-session-shell>.doap-detail-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}

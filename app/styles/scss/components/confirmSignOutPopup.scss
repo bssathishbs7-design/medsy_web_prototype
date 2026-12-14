@@ -1,0 +1,70 @@
+.confirm-sign-out-model {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  .confirm-sign-out {
+    height: max-content;
+    width: 350px;
+    border-radius: 8px;
+    background-color: var(--commonContainerBackground);
+    .cancel-btn {
+      align-items: center;
+      padding: 10px 15px;
+      justify-content: flex-end;
+    }
+    p {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 18px;
+      letter-spacing: 0%;
+      color: var(--cardTitleColor);
+      background-color: var(--commonContainerBackground);
+    }
+    .confirm-btn {
+      padding: 24px 24px;
+      width: 100%;
+      .cancel-btn {
+        width: 45%;
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 18px;
+        letter-spacing: 0%;
+        padding: 6px 0px;
+        color: var(--cardTitleColor);
+        background-color: var(--commonContainerBackground);
+        border: 1px solid var(--primaryBorderColor);
+        border-radius: 8px;
+        justify-content: center;
+      }
+      .log-out-btn {
+        width: 45%;
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 18px;
+        letter-spacing: 0%;
+        padding: 6px 0px;
+        color: var(--primaryButtonTextColor);
+        background-color: var(--commonContainerBackground);
+        border: 1px solid var(--primaryBorderColor);
+        border-radius: 8px;
+        justify-content: center;
+        &:hover {
+          background-color: var(--primaryButtonTextColor);
+          color: var(--commonContainerBackground);
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 500px) {
+    .confirm-sign-out {
+      width: 300px !important;
+    }
+  }
+}

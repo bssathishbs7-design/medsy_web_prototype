@@ -1,0 +1,127 @@
+.active-recall-tracking-main {
+  width: 49.2%;
+  height: 374px;
+
+  .active-recall-tracking-header {
+    .active-recall-tracking-header-text {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.25px;
+      text-align: left;
+      color: var(--blackTextColor);
+    }
+  }
+
+  .active-recall-tracking-body {
+    width: 100%;
+    height: 354px;
+    border: 1px solid var(--primaryBorderColor);
+    border-radius: 8px;
+    background-color: var(--primaryBackgroundColor);
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+
+    .custom-timeline {
+      padding: 30px 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .custom-timeline-item {
+      display: flex;
+      align-items: center;
+      min-height: 50px;
+      min-width: 380px;
+
+      .timeline-separator {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 20px;
+        margin-right: 12px;
+
+        .timeline-dotted {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background-color: var(--greenText);
+        }
+
+        .line-top,
+        .line-bottom {
+          width: 2px;
+          height: 25px;
+          background-color: var(--primaryBorderColor);
+        }
+
+        .invisible {
+          visibility: hidden;
+        }
+      }
+
+      .timeline-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+
+        .timeline-time {
+          font-size: 14px;
+          min-width: 135px;
+          color: var(--activeRecallTextColor);
+          text-align: left;
+        }
+
+        .timeline-status {
+          padding: 6px 12px;
+          border-radius: 8px;
+          font-size: 14px;
+          font-weight: 500;
+          display: inline-block;
+        }
+      }
+    }
+
+    .status-completed {
+      background-color: var(--activeCompletedRecallBg);
+      color: var(--activeRecallTextColor);
+      text-align: left;
+    }
+
+    .status-incomplete {
+      background-color: var(--activeNotCompletedRecallBg);
+      color: var(--activeRecallTextColor);
+      text-align: left;
+    }
+  }
+}
+
+.empty-data-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .empty-data-found {
+    font-weight: 400;
+  }
+}
+
+@media (max-width: 768px) {
+  .active-recall-tracking-main {
+    width: 100%;
+
+    .custom-timeline-item {
+      min-width: unset !important;
+    }
+
+    .timeline-status {
+      width: 98% !important;
+      margin-right: 5px !important;
+    }
+  }
+}

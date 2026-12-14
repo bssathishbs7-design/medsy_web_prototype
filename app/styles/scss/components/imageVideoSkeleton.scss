@@ -1,0 +1,18 @@
+.skeleton-loader {
+  .left-skeleton-loader {
+    width: 65%;
+    height: 24.66vh;
+    border-radius: 8px;
+    .MuiSkeleton-root {
+      border-radius: 8px;
+    }
+  }
+  .right-skeleton-loader {
+    width: 35%;
+    height: 24.66vh;
+    border-radius: 8px;
+    .MuiSkeleton-root {
+      border-radius: 8px;
+    }
+  }
+}

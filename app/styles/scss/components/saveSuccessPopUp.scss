@@ -1,0 +1,22 @@
+.save-success-modal-container {
+  justify-content: center;
+  .save-success-popup-container {
+    width: 25%;
+    justify-content: center;
+    background-color: var(--commonContainerBackground);
+    padding: 64px 64px 64px 64px;
+    border-radius: 8px;
+    gap: 26px;
+
+    .saved-to-text {
+      font-size: 16px;
+      text-align: center;
+      text-transform: capitalize;
+      color: var(--commonBlackTextColor);
+    }
+  }
+}
+
+.subject-submit-success .save-success-popup-container { box-sizing: border-box; width: min(420px, calc(100vw - 32px)); min-height: 0; height: auto; padding: 32px 24px; gap: 16px; border: 1px solid var(--primaryBorderColor); border-radius: 20px; text-align: center; }
+.subject-submit-success .save-success-popup-container .saved-to-text { font-size: 20px; font-weight: 700; }
+.subject-submit-success .save-success-popup-container p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--secondaryTextColor); }
